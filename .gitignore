@@ -1,0 +1,33 @@
+# Environments and caches
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.log
+
+# Ollama portable binaries and models (GBs; reinstall with graphify/ollama/pull-models.bat)
+Code/graphify/ollama/lib/
+Code/graphify/ollama/models/
+Code/graphify/ollama/*.exe
+
+# Workspace-wide graphify build output (regenerable with /graphify)
+/graphify-out/
+
+# Nested repositories' git metadata (graphify/ and HAFT-Trucking/ keep their own .git)
+.git_hold/
+
+# Private isolated IT5440 experiment, including pilot data and grading keys
+/research-5tt-80/
+
+# Reports, course materials, and nested project (not part of the graph-guided-code-qa codebase)
+/docs/
+/HAFT_BaoCao_2_Case_80_Cau/
+/HAFT_BaoCao_Claude_80_Cau/
+/Code/experiment/docs/
+
+# Real company repo — never push to our public thesis repo
+/HAFT-Trucking/
+/Code/experiment/corpus/haft/
+
+# Internal working notes, not for the public thesis repo
+/GHI_CHU_TONG_HOP.md

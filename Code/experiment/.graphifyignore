@@ -1,0 +1,5 @@
+corpus/
+cache/
+results/
+graphify-out/
+cache_catalog.txt

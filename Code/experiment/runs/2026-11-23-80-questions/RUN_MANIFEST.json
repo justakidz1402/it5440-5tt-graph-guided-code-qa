@@ -1,0 +1,89 @@
+{
+  "created_utc": "2026-11-23T13:03:38+00:00",
+  "corpus_commit": "7ffab7dac5f9557e61bd7e8576c7f9b2568b2748",
+  "corpus_files": 151,
+  "graph": {
+    "nodes": 1682,
+    "edges": 5343,
+    "graphify_version": "0.9.105"
+  },
+  "units": {
+    "symbols": 1190,
+    "chunks": 936
+  },
+  "models": {
+    "mxbai-embed-large": "468836162de7f81e041c43663fedbbba921dcea9b9fefea135685a39b2d83dd8",
+    "qwen2.5-coder:3b": "f72c60cabf6237b07f6e632b2c48d533cef25eda2efbd34bed21c5e9c01e6225",
+    "llama3.1:8b": null
+  },
+  "params": {
+    "SOURCE_EXTS": [
+      ".py",
+      ".ts",
+      ".tsx"
+    ],
+    "EXCLUDE_DIRS": [
+      "__pycache__",
+      "graphify-out",
+      "node_modules"
+    ],
+    "OLLAMA_URL": "http://127.0.0.1:11434",
+    "EMBED_MODEL": "mxbai-embed-large",
+    "CHAT_MODEL": "qwen2.5-coder:3b",
+    "JUDGE_MODEL": "llama3.1:8b",
+    "QUERY_PREFIX": "Represent this sentence for searching relevant passages: ",
+    "CHUNK_LINES": 40,
+    "CHUNK_OVERLAP": 10,
+    "UNIT_MAX_LINES": 80,
+    "TOKEN_BUDGET": 3000,
+    "CHARS_PER_TOKEN": 4,
+    "NUM_CTX": 8192,
+    "TEMPERATURE": 0.0,
+    "SEED": 42,
+    "B3_SEEDS": 5,
+    "B3_HOPS": 2,
+    "B3_ALPHA": 0.5,
+    "B3_GAMMA": 0.5,
+    "B3_DENSE_POOL": 50,
+    "B3_RELATIONS": [
+      "calls",
+      "indirect_call",
+      "inherits",
+      "method",
+      "references",
+      "uses"
+    ]
+  },
+  "questions": 80,
+  "python": "3.11.9",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "status": "provisional/awaiting company validation",
+  "question_sha256": "f0d2eb509365c895c7a83a08d47cbdcf95d11a8b45ca1eda586d7f7a5bc69952",
+  "source_snapshot": "151/151 equivalent to both bundled full snapshot and tracked HAFT-Trucking tree, normalized line endings",
+  "corpus_commit_independently_verified": false,
+  "ollama_version": "0.40.17",
+  "ollama_repeat_penalty": "server/model default",
+  "answer_attempts": {
+    "verified_rows": 400,
+    "stored_rows": 400,
+    "repeat_limit_recoveries_logged": 3,
+    "excluded_repeat_penalty_1_1_rows": 29
+  },
+  "tests_full_passed": 42,
+  "results": {
+    "retrieval": 400,
+    "answers": 400,
+    "graded_pairs": 0,
+    "judge": 0,
+    "sensitivity": 36
+  },
+  "backup_files_verified": 129,
+  "hashes": {
+    "experiment/data/questions.json": "f0d2eb509365c895c7a83a08d47cbdcf95d11a8b45ca1eda586d7f7a5bc69952",
+    "experiment/corpus/COMMIT": "874b99c7e656594d6a79a3d16bf5bfdd467defbaf93d870349b698db24629814",
+    "experiment/corpus/code/graphify-out/graph.json": "fadf82debc9673d4392cbbee82af8b867dbe2fce1d87895eb31da1fda6635335",
+    "experiment/results/b3_sensitivity.jsonl": "9737f6a62f7ef7b8c124b024b9f8953c9ea087d19954d466510c7e7971ca4f1b",
+    "experiment/results/REPORT.md": "e6218900708973b154534c7d47aadfc3d13142118db357de01f0a7edec3baa01",
+    "experiment/results/retrieval.jsonl": "73a1d3068ed5836b3dbf8d05b1e02bbecd042f729dd4de91bdf8f5279842f66c"
+  }
+}
