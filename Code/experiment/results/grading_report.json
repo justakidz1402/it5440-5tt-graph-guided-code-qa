@@ -1,0 +1,57 @@
+{
+  "schema_version": 2,
+  "status": "final",
+  "scope": "full_benchmark",
+  "n_graded": 400,
+  "n_total": 400,
+  "coverage": {
+    "grader_1": 400,
+    "grader_2": 400,
+    "paired": 400,
+    "total": 400
+  },
+  "kappa": 0.8846,
+  "kappa_status": "defined",
+  "kappa_reason": null,
+  "kappa_weights": "linear",
+  "observed_agreement": 0.9225,
+  "confusion_matrix": [
+    [
+      57,
+      3,
+      0
+    ],
+    [
+      4,
+      41,
+      4
+    ],
+    [
+      0,
+      20,
+      271
+    ]
+  ],
+  "by_config": {
+    "B0": {
+      "mean": 1.4563,
+      "n": 80
+    },
+    "B1": {
+      "mean": 1.6938,
+      "n": 80
+    },
+    "B1f": {
+      "mean": 1.725,
+      "n": 80
+    },
+    "B2": {
+      "mean": 1.125,
+      "n": 80
+    },
+    "B3": {
+      "mean": 1.7812,
+      "n": 80
+    }
+  }
+}

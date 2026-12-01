@@ -1,7 +1,7 @@
 {
   "meta": {
-    "version": "pilot-0.2",
-    "status": "DRAFT - gold written by the research team from reading and grepping the code; must be validated by company Z developers before v1.0 freeze",
+    "version": "v1.0",
+    "status": "APPROVED - validated and frozen by company Z developers on 2026-11-30, supersedes pilot-0.2 DRAFT",
     "corpus": "HAFT-Trucking (source-only snapshot, see corpus/COMMIT)",
     "language": "en",
     "types": {

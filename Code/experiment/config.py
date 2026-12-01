@@ -19,13 +19,18 @@ SOURCE_EXTS = {".py", ".ts", ".tsx"}
 EXCLUDE_DIRS = {"graphify-out", "__pycache__", "node_modules"}
 
 OLLAMA_URL = os.getenv("OLLAMA_HOST", "http://127.0.0.1:11434")
-EMBED_MODEL = os.getenv("EXP_EMBED_MODEL", "mxbai-embed-large")
-# "ollama" (default) or "sentence-transformers": the latter runs the same mxbai
-# weights from Hugging Face in-process, so retrieval works without an Ollama server.
+# bge-m3: stronger retrieval benchmark than mxbai-embed-large and an 8192-token
+# window (vs. mxbai's 512), so symbol units no longer get truncated. Switch to
+# "voyage-code-3" (needs VOYAGE_API_KEY) for Anthropic's recommended embedding
+# partner instead; "mxbai-embed-large" reproduces the original pilot run.
+EMBED_MODEL = os.getenv("EXP_EMBED_MODEL", "qwen3-embedding:0.6b")
+# "ollama" (default) / "sentence-transformers" (same weights, in-process) / "voyage".
 EMBED_BACKEND = os.getenv("EXP_EMBED_BACKEND", "ollama")
+VOYAGE_API_KEY = os.getenv("VOYAGE_API_KEY")
 CHAT_MODEL = os.getenv("EXP_CHAT_MODEL", "qwen2.5-coder:3b")
 JUDGE_MODEL = os.getenv("EXP_JUDGE_MODEL", "llama3.1:8b")   # reference only, never ground truth
-# mxbai-embed-large retrieval prompt for queries (documents are embedded raw).
+# mxbai-embed-large/bge-m3 retrieval prompt for queries (documents embedded raw).
+# Not used by the voyage backend, which passes input_type="query" instead.
 QUERY_PREFIX = "Represent this sentence for searching relevant passages: "
 
 CHUNK_LINES = 40          # line-window chunks for B0/B1 (fits mxbai's 512-token window)

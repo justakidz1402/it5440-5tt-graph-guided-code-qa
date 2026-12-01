@@ -1,5 +1,5 @@
 {
-  "created_utc": "2026-11-28T05:50:27+00:00",
+  "created_utc": "2026-11-30T13:26:33+00:00",
   "corpus_commit": "7ffab7dac5f9557e61bd7e8576c7f9b2568b2748",
   "corpus_files": 151,
   "graph": {
@@ -12,12 +12,12 @@
     "chunks": 936
   },
   "models": {
-    "mixedbread-ai/mxbai-embed-large-v1": null,
-    "claude-sonnet": null,
-    "claude-opus": null
+    "qwen3-embedding:0.6b": "ac6da0dfba84a81fdbfbaf330198c33cd77c4cdfc53e8bc50eb581914a15621d",
+    "qwen2.5-coder:3b": "f72c60cabf6237b07f6e632b2c48d533cef25eda2efbd34bed21c5e9c01e6225",
+    "llama3.1:8b": "46e0c10c039e019119339687c3c1757cc81b9da49709a3b3924863ba87ca666e"
   },
   "params": {
-    "ROOT": "D:\\Tool\\it5440-5tt-graph-guided-code-qa\\experiment",
+    "ROOT": "D:\\HUST\\2026\\IT5440\\Code_BTL\\experiment",
     "SOURCE_EXTS": [
       ".py",
       ".ts",
@@ -29,10 +29,11 @@
       "node_modules"
     ],
     "OLLAMA_URL": "http://127.0.0.1:11434",
-    "EMBED_MODEL": "mixedbread-ai/mxbai-embed-large-v1",
-    "EMBED_BACKEND": "sentence-transformers",
-    "CHAT_MODEL": "claude-sonnet",
-    "JUDGE_MODEL": "claude-opus",
+    "EMBED_MODEL": "qwen3-embedding:0.6b",
+    "EMBED_BACKEND": "ollama",
+    "VOYAGE_API_KEY": null,
+    "CHAT_MODEL": "qwen2.5-coder:3b",
+    "JUDGE_MODEL": "llama3.1:8b",
     "QUERY_PREFIX": "Represent this sentence for searching relevant passages: ",
     "CHUNK_LINES": 40,
     "CHUNK_OVERLAP": 10,
@@ -58,6 +59,6 @@
     "B3_IMPACT_CALLER_BOOST": false
   },
   "questions": 80,
-  "python": "3.12.6",
-  "platform": "Windows-11-10.0.26100-SP0"
+  "python": "3.11.9",
+  "platform": "Windows-10-10.0.26200-SP0"
 }

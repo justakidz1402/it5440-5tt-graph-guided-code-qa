@@ -34,7 +34,18 @@ def _st_model():
     return model
 
 
-def _embed_batch(texts: list[str]) -> np.ndarray:
+@lru_cache(maxsize=1)
+def _voyage_client():
+    import voyageai
+    if not C.VOYAGE_API_KEY:
+        raise RuntimeError("EXP_EMBED_BACKEND=voyage requires VOYAGE_API_KEY")
+    return voyageai.Client(api_key=C.VOYAGE_API_KEY)
+
+
+def _embed_batch(texts: list[str], input_type: str = "document") -> np.ndarray:
+    if C.EMBED_BACKEND == "voyage":
+        r = _voyage_client().embed(texts, model=C.EMBED_MODEL, input_type=input_type)
+        return np.asarray(r.embeddings, dtype=np.float32)
     if C.EMBED_BACKEND == "sentence-transformers":
         return np.asarray(_st_model().encode(texts, batch_size=len(texts)), dtype=np.float32)
     r = requests.post(f"{C.OLLAMA_URL}/api/embed",
@@ -49,8 +60,9 @@ def _normalise(v: np.ndarray) -> np.ndarray:
     return v / np.where(n == 0, 1.0, n)
 
 
-def embed_texts(texts: list[str], batch: int = 32) -> np.ndarray:
-    return _normalise(np.vstack([_embed_batch(texts[i:i + batch]) for i in range(0, len(texts), batch)]))
+def embed_texts(texts: list[str], batch: int = 32, input_type: str = "document") -> np.ndarray:
+    return _normalise(np.vstack([_embed_batch(texts[i:i + batch], input_type)
+                                  for i in range(0, len(texts), batch)]))
 
 
 def _cached_matrix(name: str, items: tuple[U.Unit, ...]) -> np.ndarray:
@@ -76,6 +88,8 @@ def symbol_matrix() -> np.ndarray:
 
 @lru_cache(maxsize=512)
 def query_vector(question: str) -> np.ndarray:
+    if C.EMBED_BACKEND == "voyage":
+        return embed_texts([question], input_type="query")[0]
     return embed_texts([C.QUERY_PREFIX + question])[0]
 
 

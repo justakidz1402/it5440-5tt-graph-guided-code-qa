@@ -28,6 +28,7 @@ Code/graphify/ollama/*.exe
 # Real company repo — never push to our public thesis repo
 /HAFT-Trucking/
 /Code/experiment/corpus/haft/
+/Code/experiment/corpus/code/
 
 # Internal working notes, not for the public thesis repo
 /GHI_CHU_TONG_HOP.md
