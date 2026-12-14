@@ -1,0 +1,63 @@
+{
+  "created_utc": "2026-11-28T05:50:27+00:00",
+  "corpus_commit": "7ffab7dac5f9557e61bd7e8576c7f9b2568b2748",
+  "corpus_files": 151,
+  "graph": {
+    "nodes": 1682,
+    "edges": 5343,
+    "graphify_version": "0.9.105"
+  },
+  "units": {
+    "symbols": 1190,
+    "chunks": 936
+  },
+  "models": {
+    "mixedbread-ai/mxbai-embed-large-v1": null,
+    "claude-sonnet": null,
+    "claude-opus": null
+  },
+  "params": {
+    "ROOT": "D:\\Tool\\it5440-5tt-graph-guided-code-qa\\experiment",
+    "SOURCE_EXTS": [
+      ".py",
+      ".ts",
+      ".tsx"
+    ],
+    "EXCLUDE_DIRS": [
+      "__pycache__",
+      "graphify-out",
+      "node_modules"
+    ],
+    "OLLAMA_URL": "http://127.0.0.1:11434",
+    "EMBED_MODEL": "mixedbread-ai/mxbai-embed-large-v1",
+    "EMBED_BACKEND": "sentence-transformers",
+    "CHAT_MODEL": "claude-sonnet",
+    "JUDGE_MODEL": "claude-opus",
+    "QUERY_PREFIX": "Represent this sentence for searching relevant passages: ",
+    "CHUNK_LINES": 40,
+    "CHUNK_OVERLAP": 10,
+    "UNIT_MAX_LINES": 80,
+    "TOKEN_BUDGET": 3000,
+    "CHARS_PER_TOKEN": 4,
+    "NUM_CTX": 8192,
+    "TEMPERATURE": 0.0,
+    "SEED": 42,
+    "B3_SEEDS": 5,
+    "B3_HOPS": 2,
+    "B3_ALPHA": 0.5,
+    "B3_GAMMA": 0.5,
+    "B3_DENSE_POOL": 50,
+    "B3_RELATIONS": [
+      "calls",
+      "indirect_call",
+      "inherits",
+      "method",
+      "references",
+      "uses"
+    ],
+    "B3_IMPACT_CALLER_BOOST": false
+  },
+  "questions": 80,
+  "python": "3.12.6",
+  "platform": "Windows-11-10.0.26100-SP0"
+}

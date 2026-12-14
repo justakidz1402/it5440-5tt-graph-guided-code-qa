@@ -1,0 +1,74 @@
+{
+  "created_utc": "2026-12-05T04:26:17+00:00",
+  "corpus_commit": "7ffab7dac5f9557e61bd7e8576c7f9b2568b2748",
+  "corpus_files": 151,
+  "graph": {
+    "nodes": 1682,
+    "edges": 5343,
+    "graphify_version": "0.9.105"
+  },
+  "units": {
+    "symbols": 1190,
+    "chunks": 936
+  },
+  "models": {
+    "qwen3-embedding:0.6b": "ac6da0dfba84a81fdbfbaf330198c33cd77c4cdfc53e8bc50eb581914a15621d",
+    "qwen2.5-coder:3b": null,
+    "llama3.1:8b": null
+  },
+  "params": {
+    "ROOT": "D:\\HUST\\2026\\IT5440\\Code_BTL\\experiment",
+    "SOURCE_EXTS": [
+      ".py",
+      ".ts",
+      ".tsx"
+    ],
+    "EXCLUDE_DIRS": [
+      "__pycache__",
+      "graphify-out",
+      "node_modules"
+    ],
+    "OLLAMA_URL": "http://127.0.0.1:11434",
+    "EMBED_MODEL": "qwen3-embedding:0.6b",
+    "EMBED_BACKEND": "ollama",
+    "VOYAGE_API_KEY": null,
+    "CHAT_MODEL": "qwen2.5-coder:3b",
+    "JUDGE_MODEL": "llama3.1:8b",
+    "QUERY_PREFIX": "Represent this sentence for searching relevant passages: ",
+    "CHUNK_LINES": 40,
+    "CHUNK_OVERLAP": 10,
+    "UNIT_MAX_LINES": 80,
+    "TOKEN_BUDGET": 3000,
+    "CHARS_PER_TOKEN": 4,
+    "NUM_CTX": 8192,
+    "TEMPERATURE": 0.0,
+    "SEED": 42,
+    "B3_SEEDS": 5,
+    "B3_HOPS": 2,
+    "B3_ALPHA": 0.5,
+    "B3_GAMMA": 0.5,
+    "B3_DENSE_POOL": 50,
+    "B3_RELATIONS": [
+      "calls",
+      "indirect_call",
+      "inherits",
+      "method",
+      "references",
+      "uses"
+    ],
+    "B3_IMPACT_CALLER_BOOST": false
+  },
+  "questions": 80,
+  "python": "3.12.10",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "models_used": {
+    "embedding": "mxbai-embed-large",
+    "answer": [
+      "claude-sonnet"
+    ],
+    "judge": [
+      "claude-opus"
+    ]
+  },
+  "correction_2026_12_08": "params.EMBED_MODEL/ANSWER_MODEL/JUDGE_MODEL were rewritten after the switch to qwen3-embedding and are wrong for this run; retrieval.jsonl matches the 2026-11-28 mxbai run, answers by Claude Sonnet, judge by Claude Opus (as recorded in answers/judge files). Use models_used."
+}

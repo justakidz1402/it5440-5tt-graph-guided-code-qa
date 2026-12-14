@@ -1,0 +1,201 @@
+{
+  "schema_version": 1,
+  "status": "final",
+  "n_graded": 48,
+  "n_total": 48,
+  "primary_reviewer": "reviewer_1",
+  "design": {
+    "run_dir": "2026-12-05-80q-qwen3-claude",
+    "seed": 42,
+    "per_type": 6,
+    "configs": [
+      "B1f",
+      "B3"
+    ],
+    "primary": [
+      "B1f",
+      "B3"
+    ],
+    "questions": [
+      "L01",
+      "L03",
+      "L04",
+      "L08",
+      "L09",
+      "L17",
+      "H01",
+      "H02",
+      "H03",
+      "H04",
+      "H14",
+      "H18",
+      "T01",
+      "T03",
+      "T07",
+      "T08",
+      "T09",
+      "T17",
+      "I07",
+      "I08",
+      "I10",
+      "I14",
+      "I15",
+      "I18"
+    ],
+    "overlap_questions": [
+      "H02",
+      "I08",
+      "L09",
+      "L17",
+      "T17"
+    ],
+    "overlap_share": 0.2,
+    "rubric": "docs/rubric-bang-chung-du.md",
+    "questions_hash": "c6962f7b358467ff"
+  },
+  "label_overrides": [],
+  "per_config": {
+    "B1f": {
+      "n": 24,
+      "prop_sufficient": 0.5,
+      "prop_sufficient_ci95": [
+        0.2917,
+        0.7083
+      ],
+      "prop_at_least_partial": 0.9583,
+      "mean_point_fraction": 0.7347,
+      "labels": {
+        "đủ": 12,
+        "một phần": 11,
+        "thiếu": 1
+      },
+      "by_type": {
+        "locate": {
+          "n": 6,
+          "prop_sufficient": 0.8333
+        },
+        "behavior": {
+          "n": 6,
+          "prop_sufficient": 0.3333
+        },
+        "trace": {
+          "n": 6,
+          "prop_sufficient": 0.3333
+        },
+        "impact": {
+          "n": 6,
+          "prop_sufficient": 0.5
+        }
+      }
+    },
+    "B3": {
+      "n": 24,
+      "prop_sufficient": 0.6667,
+      "prop_sufficient_ci95": [
+        0.4583,
+        0.8333
+      ],
+      "prop_at_least_partial": 0.9583,
+      "mean_point_fraction": 0.8524,
+      "labels": {
+        "đủ": 16,
+        "một phần": 7,
+        "thiếu": 1
+      },
+      "by_type": {
+        "locate": {
+          "n": 6,
+          "prop_sufficient": 0.8333
+        },
+        "behavior": {
+          "n": 6,
+          "prop_sufficient": 0.6667
+        },
+        "trace": {
+          "n": 6,
+          "prop_sufficient": 0.3333
+        },
+        "impact": {
+          "n": 6,
+          "prop_sufficient": 0.8333
+        }
+      }
+    }
+  },
+  "paired": {
+    "B3-B1f": {
+      "n_questions": 24,
+      "primary": true,
+      "diff_prop_sufficient": 0.1667,
+      "discordant": {
+        "B3_only_sufficient": 5,
+        "B1f_only_sufficient": 1
+      },
+      "mcnemar_exact_p": 0.2188,
+      "diff_mean_point_fraction": 0.1177,
+      "diff_mean_point_fraction_ci95": [
+        0.0083,
+        0.2406
+      ],
+      "wilcoxon_point_fraction_p": 0.0576,
+      "wilcoxon_label_p": 0.2059
+    }
+  },
+  "vs_sym_recall": {
+    "n": 48,
+    "table": {
+      "sym_recall=1": {
+        "đủ": 24,
+        "một phần": 7,
+        "thiếu": 1
+      },
+      "sym_recall=<1": {
+        "đủ": 4,
+        "một phần": 11,
+        "thiếu": 1
+      }
+    },
+    "recall1_not_sufficient": 8,
+    "recall1_not_sufficient_rate": 0.25,
+    "recall_lt1_but_sufficient": 4,
+    "binary_agreement": 0.75,
+    "examples_recall1_not_sufficient": [
+      "H04/B1f",
+      "H14/B1f",
+      "H14/B3",
+      "H18/B1f",
+      "H18/B3",
+      "L03/B1f",
+      "L03/B3",
+      "T03/B3"
+    ]
+  },
+  "agreement_overlap": {
+    "n_rows": 10,
+    "n_points": 14,
+    "label_exact_agreement": 0.9,
+    "label_kappa_linear": 0.6154,
+    "label_confusion": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        1,
+        8
+      ]
+    ],
+    "point_kappa_linear": 0.6316
+  },
+  "files_read": {
+    "reviewer_1": "reviewer_1_result.csv",
+    "reviewer_2": "reviewer_2_result.csv"
+  }
+}

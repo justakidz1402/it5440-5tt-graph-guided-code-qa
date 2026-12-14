@@ -1,0 +1,122 @@
+{
+  "B0": {
+    "mean": {
+      "sym_recall": 0.8271,
+      "all_found": 0.625,
+      "file_recall": 0.8646,
+      "ctx_precision": 0.2041,
+      "mrr": 0.6917,
+      "hit@1": 0.5,
+      "hit@3": 0.875,
+      "hit@5": 1.0,
+      "ctx_tokens": 2915.25,
+      "n_units": 7.75
+    },
+    "sym_recall_by_question": {
+      "D-L01": 1.0,
+      "D-L02": 1.0,
+      "D-B01": 1.0,
+      "D-B02": 1.0,
+      "D-T01": 0.75,
+      "D-T02": 0.6667,
+      "D-I01": 0.2,
+      "D-I02": 1.0
+    }
+  },
+  "B2": {
+    "mean": {
+      "sym_recall": 0.6813,
+      "all_found": 0.5,
+      "file_recall": 0.8646,
+      "ctx_precision": 0.1277,
+      "mrr": 0.4932,
+      "hit@1": 0.375,
+      "hit@3": 0.5,
+      "hit@5": 0.625,
+      "ctx_tokens": 2451.875,
+      "n_units": 17.625
+    },
+    "sym_recall_by_question": {
+      "D-L01": 1.0,
+      "D-L02": 1.0,
+      "D-B01": 1.0,
+      "D-B02": 1.0,
+      "D-T01": 0.75,
+      "D-T02": 0.1667,
+      "D-I01": 0.2,
+      "D-I02": 0.3333
+    }
+  },
+  "B1": {
+    "mean": {
+      "sym_recall": 0.8271,
+      "all_found": 0.625,
+      "file_recall": 0.8646,
+      "ctx_precision": 0.1981,
+      "mrr": 0.9167,
+      "hit@1": 0.875,
+      "hit@3": 1.0,
+      "hit@5": 1.0,
+      "ctx_tokens": 2934.875,
+      "n_units": 8.25
+    },
+    "sym_recall_by_question": {
+      "D-L01": 1.0,
+      "D-L02": 1.0,
+      "D-B01": 1.0,
+      "D-B02": 1.0,
+      "D-T01": 0.75,
+      "D-T02": 0.6667,
+      "D-I01": 0.2,
+      "D-I02": 1.0
+    }
+  },
+  "B1f": {
+    "mean": {
+      "sym_recall": 0.8729,
+      "all_found": 0.625,
+      "file_recall": 0.8958,
+      "ctx_precision": 0.1052,
+      "mrr": 0.8125,
+      "hit@1": 0.75,
+      "hit@3": 0.75,
+      "hit@5": 1.0,
+      "ctx_tokens": 2951,
+      "n_units": 19.75
+    },
+    "sym_recall_by_question": {
+      "D-L01": 1.0,
+      "D-L02": 1.0,
+      "D-B01": 1.0,
+      "D-B02": 1.0,
+      "D-T01": 0.75,
+      "D-T02": 0.8333,
+      "D-I01": 0.4,
+      "D-I02": 1.0
+    }
+  },
+  "B3": {
+    "mean": {
+      "sym_recall": 0.8938,
+      "all_found": 0.75,
+      "file_recall": 0.9375,
+      "ctx_precision": 0.1078,
+      "mrr": 0.8125,
+      "hit@1": 0.75,
+      "hit@3": 0.75,
+      "hit@5": 1.0,
+      "ctx_tokens": 2944.625,
+      "n_units": 20.75
+    },
+    "sym_recall_by_question": {
+      "D-L01": 1.0,
+      "D-L02": 1.0,
+      "D-B01": 1.0,
+      "D-B02": 1.0,
+      "D-T01": 0.75,
+      "D-T02": 1.0,
+      "D-I01": 0.4,
+      "D-I02": 1.0
+    }
+  }
+}

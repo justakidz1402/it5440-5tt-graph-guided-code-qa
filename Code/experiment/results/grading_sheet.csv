@@ -1,0 +1,727 @@
+﻿row,question_id,question,reference_answer,system_answer,grader_1 (0/1/2),grader_2 (0/1/2),note
+a2856243,I06,What is affected if LoginRateLimiter.consume changes the meaning of its boolean return value?,"LoginRateLimiter.consume and its only caller create_auth_router.activate_account, which returns 429 AUTH_RATE_LIMITED when consume returns False.","If `LoginRateLimiter.consume` changes the meaning of its boolean return value, it would affect the logic in the `rate_limit.py` file, specifically in the `consume` method. This method is responsible for checking if a login attempt should be allowed based on the rate limit and window settings. If the return value is changed, it would need to be updated in the rest of the code that uses this method to determine whether to allow a login attempt or not.",,,
+894790ad,I02,Which code is affected if build_daily_windows starts returning UTC day windows instead of Vietnam-time windows?,"build_daily_windows and every caller: EupfinRepository.claim_next_job/earliest_retry_at/_date_bounds, BackfillService.run, MapBuildRepository.load_source_points/replace_vehicle_day, MapQueries.summary/_point_parameters, CommandRepository._create_run/_request_map_refresh, OperationsRepository.schedule_daily_reconciliation/_enqueue_vehicle_lookback/_enqueue_reconciliation_gap.","The code affected by this change is:
+
+- `src/gps_density/eupfin/repository.py L745-747`
+- `src/gps_density/map_api/build_repository.py L299-349`
+- `src/gps_density/operations/live_windows.py L56-58`
+- `src/gps_density/operations/repository.py L205-284`
+- `src/gps_density/eupfin/repository.py L631-649`
+- `src/gps_density/eupfin/repository.py L615-629`
+- `web/src/features/operations/runs/run-form-modal.tsx L24-35`
+- `src/gps_density/map_api/builder.py L128-189`
+- `src/gps_density/operations/live_windows.py L8-12`",,,
+a06829e0,H01,What happens when a refresh token that has already been rotated is presented again?,"Reuse detection: rotate_refresh sees a non-ACTIVE token, revokes the whole session family (_revoke_family), writes an auth.refresh.reuse audit event and returns 'reused'; AuthService.refresh raises AUTH_REFRESH_REUSED (401).","When a refresh token that has already been rotated is presented again, the `refresh` method in the `auth.service.py` file raises an `AuthFailure` with the error code ""AUTH_REFRESH_REUSED"". This indicates that the refresh token has been used to generate a new access token and refresh token pair, and the old refresh token is no longer valid.",,,
+bb98368b,H03,"How does the GPS provider client classify HTTP and API errors into retryable, fatal and job-level errors?","Network errors, HTTP 429 and 5xx -> RetryableEupfinError (with Retry-After); 401/403 -> FatalEupfinError; other non-2xx or malformed payload -> JobEupfinError; API status 4 -> fatal, status 2 -> retryable, other non-1 -> job error.","The GPS provider client classifies HTTP and API errors into retryable, fatal, and job-level errors by checking the HTTP status code and raising the appropriate exception. Here's a breakdown of how it does this:
+
+1. **RetryableEupfinError**: This exception is raised for transient failures that may succeed on a later attempt. It includes a `status_code` and `retry_after_seconds` attribute.
+
+2. **FatalEupfinError**: This exception is raised for configuration or account failures that should stop the run.
+
+3. **JobEupfinError**: This exception is raised for non-retryable failures limited to one ingestion job.
+
+The client checks the HTTP status code in the `_request_result` method:
+- If the status code is 429 or 500, it raises a `RetryableEupfinError` with the status code and retry-after seconds.
+- If the status code is 401 or 403, it raises a `FatalEupfinError`.
+- If the status code is not successful, it raises a `JobEupfinError`.
+
+This classification helps in handling errors appropriately based on their nature and impact on the application.",,,
+df3bbef2,H08,"What does the backend check before accepting a state-changing request, to protect against cross-site request forgery?","CsrfOriginMiddleware.dispatch: for unsafe methods, rejects an Origin not in the allowed list (SECURITY_ORIGIN_INVALID), then unless the path is exempt requires the haft_csrf cookie to equal the X-CSRF-Token header (constant-time compare), else SECURITY_CSRF_INVALID.",The backend checks the `X-CSRF-Token` header in the request to ensure it matches the `haft_csrf` cookie before accepting a state-changing request.,,,
+c87857be,T06,Trace how an account activation email is queued when an account is created and later delivered by the email worker.,AccountService.create_account -> AccountRepository.create_pending_account with an encrypted payload from OutboxPayloadCodec.encrypt -> EmailOutboxWorker.run_once -> EmailOutboxRepository.claim_next -> _build_message (OutboxPayloadCodec.decrypt) -> provider send -> EmailOutboxRepository.mark_sent.,"To trace how an account activation email is queued when an account is created and later delivered by the email worker, we need to follow the sequence of function calls and classes involved in this process.
+
+1. **Account Creation**:
+   - The `create_pending_account` method in `accounts/repository.py` is called when a new account is created.
+   - This method creates a new `User` and `AccountActivationToken` in the database.
+   - It also adds an `EmailOutbox` record to the database with the `template` set to ""account_activation"".
+
+2. **Email Outbox Creation**:
+   - The `EmailOutbox` record is created with the `status` set to `EmailOutboxStatus.PENDING`.
+   - This record includes the `user_id`, `recipient`, `template`, `encrypted_payload`, and other necessary fields.
+
+3. **Email Worker Initialization**:
+   - The `EmailOutboxWorker` is initialized with the necessary parameters, including the `EmailOutboxRepository` and `SMTPMailProvider`.
+   - The `EmailOutboxWorker` is responsible for processing the `EmailOutbox` records.
+
+4. **Email Worker Execution**:
+   - The `run_once` method of the `EmailOutboxWorker` is called to process the next `EmailOutbox` record.
+   - The `claim_next` method of the `EmailOutboxRepository` is called to claim the next `EmailOutbox` record for processing.
+   - If a record is claimed, the `build_message` method is called to construct the email message.
+   - The `send` method of the `SMTPMailProvider` is called to send the email message.
+   - If the email is sent successfully, the `mark_sent` method of the `EmailOutboxRepository` is called to update the `EmailOutbox` record to `EmailOutboxStatus.SENT`.
+   - If the email fails to send, the `",,,
+aee65bcd,L06,Where is the Retry-After header returned by the GPS provider parsed?,"eupfin/api.py _parse_retry_after: accepts seconds or an HTTP date (converted to seconds from now, UTC assumed), never negative, None if unparsable.",The Retry-After header returned by the GPS provider is parsed in the `_parse_retry_after` function located in `src/gps_density/eupfin/api.py` at lines 148-161.,,,
+335c3d3a,H04,How is the estimated remaining time of a running backfill computed for the dashboard?,"estimate_eta_seconds = round(elapsed / completed_jobs * remaining_jobs); returns None when elapsed < 0, no job completed yet, or nothing remains. Used by DashboardQueries._active_run.","The estimated remaining time of a running backfill is computed using the `estimate_eta_seconds` function in the `src/gps_density/operations/repository.py` file. This function takes the elapsed seconds, the number of completed jobs, and the total number of jobs as input and returns the estimated remaining time in seconds.",,,
+fd5f2725,H01,What happens when a refresh token that has already been rotated is presented again?,"Reuse detection: rotate_refresh sees a non-ACTIVE token, revokes the whole session family (_revoke_family), writes an auth.refresh.reuse audit event and returns 'reused'; AuthService.refresh raises AUTH_REFRESH_REUSED (401).","When a refresh token that has already been rotated is presented again, the `rotate_refresh` method in the `auth/repository.py` file will return a `RotationResult` with the status ""rotated"". This indicates that the refresh token has been successfully rotated and is valid.",,,
+e59921c6,L03,Where does the web frontend attach the X-CSRF-Token header to outgoing API requests?,"web/src/lib/api-client.ts buildRequestInit sets X-CSRF-Token (except CSRF-exempt paths) using ensureCsrfToken, which caches/fetches the token from /api/v1/auth/csrf.","The web frontend attaches the X-CSRF-Token header to outgoing API requests in the `buildRequestInit` function, which is called by the `apiRequest` function.",,,
+27e60d84,I07,"If normalize_driver changes how blank driver names are handled, which map derivation code is affected?","normalize_driver and its users in map_api/derive.py: _pair_dict and derive_vehicle_day (driver stats, driver-boundary breaks).","The code affected by changes to `normalize_driver` is in the `derive.py` file, specifically in the `derive_vehicle_day` function.",,,
+39f1404f,H05,How are requests to the GPS provider throttled and spaced out across all workers?,"ProviderGate.request_slot takes one of N Postgres advisory-lock slots (N = configured max concurrency, capped), reserves a time = max(now, next_request_at, cooldown_until), advances next_request_at by the minimum spacing, sleeps until the reservation, and refuses when the circuit is open.","Requests to the GPS provider are throttled and spaced out across all workers by the `ProviderGate` class in the `gps_density/operations/provider.py` file. The `request_slot` method of the `ProviderGate` class is used to acquire a slot for a worker to make a request. If the slot is not available, the method waits for the next available slot. The `ProviderGate` class also manages the reservation of requests and the release of active requests, ensuring that the provider does not exceed its concurrency cap and that requests are spaced out according to the minimum request spacing floor.",,,
+470158b2,T08,Trace how the dashboard endpoint builds its list of vehicles that need attention.,"create_dashboard_router.dashboard -> DashboardQueries.snapshot -> DashboardQueries._attention_vehicles -> attention_reason per vehicle, sorted by ATTENTION_PRIORITY.","The dashboard endpoint builds its list of vehicles that need attention by calling the `_attention_vehicles` function from the `src/gps_density/dashboard/queries.py` file. This function takes a list of vehicle dictionaries and a `stale_after_seconds` parameter, and returns a list of vehicles that meet certain criteria. The criteria are determined by the `attention_reason` function, which checks the vehicle's sync status, sync age, and GPS age against the `stale_after_seconds` parameter. If a vehicle meets the criteria, it is added to the list of attention vehicles. The list of attention vehicles is then sorted by priority, GPS age, and plate number before being returned.",,,
+91647b8f,T03,How does a 401 response in the web app lead to a session refresh and a retried request?,apiRequest sees 401 -> refreshSession (single in-flight promise) -> performRefresh POSTs /api/v1/auth/refresh -> backend create_auth_router.refresh rotates tokens -> apiRequest retries the original request once.,"A 401 response in the web app leads to a session refresh and a retried request through the following sequence of events:
+
+1. The `apiRequest` function in `web/src/lib/api-client.ts` checks if the response status is 401 and if the method is in the `REFRESHABLE_METHODS` set.
+2. If both conditions are met, it checks if the path is not in the `REFRESH_EXEMPT_PATHS` set.
+3. If the conditions are satisfied, it calls the `refreshSession` function.
+4. The `refreshSession` function checks if a refresh is already in flight. If not, it starts a new refresh by calling `performRefresh`.
+5. The `performRefresh` function sends a POST request to the `REFRESH_PATH` and checks if the response status is 401.
+6. If the response status is 401, it clears the CSRF token.
+7. If the response is successful, it returns `true`; otherwise, it returns `false`.
+8. If the `performRefresh` function returns `true`, the `apiRequest` function retries the original request by calling `send` again with the updated options.",,,
+d8b0bf23,L01,Where is the HMAC-SHA256 hashing of opaque tokens with a server-side pepper implemented?,"core/security.py hash_token: hmac.new(pepper, raw_token, sha256).hexdigest().","The HMAC-SHA256 hashing of opaque tokens with a server-side pepper is implemented in the `hash_token` function located in the `src/gps_density/core/security.py` file, lines 62-67.",,,
+629e88a1,I01,"If the signature of hash_token changes, which functions must be updated?","hash_token and its callers: AccountService.create_account, AccountService.activate, AccountService.resend_activation, LoginRateLimiter.identity_hash, LoginRateLimiter.consume, AuthService._token_hash.","If the signature of `hash_token` changes, the following functions must be updated:
+
+- `generate_opaque_token`
+- `_token_hash` in `auth/service.py`
+- `identity_hash` in `auth/rate_limit.py`
+- `_add_audit` in `accounts/repository.py`
+- `_write_audit` in `operations/command_repository.py`
+- `_auth_response` in `auth/router.py`",,,
+867903d2,L01,Where is the HMAC-SHA256 hashing of opaque tokens with a server-side pepper implemented?,"core/security.py hash_token: hmac.new(pepper, raw_token, sha256).hexdigest().",The HMAC-SHA256 hashing of opaque tokens with a server-side pepper is implemented in the `hash_token` function in the `src/gps_density/map_api/builder.py` file.,,,
+4b48ae9e,T02,"Trace what the reconciliation worker does for one job, from claiming it to storing the fetched GPS history.",ReconciliationWorker._run_once -> OperationsRepository.claim_reconciliation_job -> _LeaseKeeper thread renews the lease -> ProviderGate.request_slot -> EupfinClient.get_history -> OperationsRepository.complete_reconciliation_job (or retry/fail on errors).,"The reconciliation worker performs the following steps for one job:
+
+1. **Claim the Job**: It attempts to claim a reconciliation job using the `_claim_job` method. If the job is claimed, it proceeds to the next step.
+
+2. **Fetch GPS History**: It uses the `_client.get_history` method to fetch the GPS history for the claimed job. If the vehicle number in the history does not match the claimed job, it raises a `JobEupfinError`.
+
+3. **Normalize Points**: It normalizes the points in the history using the `normalize_point` function and stores them in a tuple.
+
+4. **Complete the Job**: It completes the reconciliation job using the `_repository.complete_reconciliation_job` method, passing the job ID, vehicle ID, points, and the current time as parameters.
+
+5. **Return the Result**: It returns a `ReconciliationWorkerResult` indicating that the job was claimed, completed, and providing the job ID and the number of points received and changed.
+
+6. **Handle Errors**: If a `FatalEupfinError` or `RetryableEupfinError` occurs, it handles the error by stopping the lease keeper, scheduling a retry, and opening a provider circuit. If a `JobEupfinError` occurs, it handles the error by stopping the lease keeper, failing the reconciliation job, and returning a failed result.",,,
+836eea49,T05,Trace how an HTTP 429 from the GPS provider during reconciliation results in a provider-wide cooldown that delays later requests.,"EupfinClient._request_result raises RetryableEupfinError(429, retry_after from _parse_retry_after) -> ReconciliationWorker._apply_rate_limit_cooldown -> OperationsRepository.apply_provider_cooldown sets cooldown_until -> ProviderGate._reserve_request waits until cooldown_until.","The HTTP 429 error from the GPS provider during reconciliation results in a provider-wide cooldown that delays later requests through the following sequence of events:
+
+1. The `Provider` class's `_apply_rate_limit_cooldown` method is called with the `RetryableEupfinError` containing the 429 status code.
+2. Inside the method, the `if error.status_code != 429:` check fails, so the method proceeds to calculate the delay.
+3. The delay is calculated as `60.0` seconds if `error.retry_after_seconds` is `None`, or `max(0.0, error.retry_after_seconds)` if it is not.
+4. The `self._repository.apply_provider_cooldown` method is then called with the current time plus the calculated delay, the error message, and the current time.
+5. This method updates the `ProviderRateState` entity in the database to set the `cooldown_until` field to the calculated future time.
+6. The `ProviderRateState` entity is then retrieved and updated in the session, ensuring that the change is persisted to the database.
+
+This cooldown mechanism ensures that the provider will not send any more requests to the GPS provider during the specified delay period, effectively preventing further requests from being sent until the cooldown period has passed.",,,
+869f1529,I03,Which workers are affected if ProviderGate.request_slot changes how it acquires a provider slot?,"request_slot and the workers that wrap provider calls in it: ReconciliationWorker._run_once, FleetSyncRequestProcessor.run_once, LiveWorker.run_once, SchedulerTick.run_once.","ProviderGate.request_slot changes how it acquires a provider slot by modifying the `_acquire_slot` method. This method is responsible for acquiring a slot by attempting to acquire a lock on a specific slot using `pg_advisory_lock`. If the lock is not acquired, it retries after a specified `slot_poll_seconds` interval. If the lock is acquired, it returns the connection and the lock key. If the lock is not acquired after a certain number of retries, it raises a `ValueError`.",,,
+36ba6cab,L07,Where does the browser open the server-sent events connection used for live updates?,"web/src/app/live-updates.tsx LiveUpdatesProvider creates an EventSource to /api/v1/live/stream with credentials and listens for ready, vehicles_changed and operations_changed.",The browser opens the server-sent events connection used for live updates in the `LiveUpdatesProvider` component of the `web/src/app/live-updates.tsx` file. This is done by creating a new `EventSource` object with the URL `/api/v1/live/stream` and the `withCredentials` option set to `true`.,,,
+e04d7723,H01,What happens when a refresh token that has already been rotated is presented again?,"Reuse detection: rotate_refresh sees a non-ACTIVE token, revokes the whole session family (_revoke_family), writes an auth.refresh.reuse audit event and returns 'reused'; AuthService.refresh raises AUTH_REFRESH_REUSED (401).","When a refresh token that has already been rotated is presented again, the `rotate_refresh` method in the `src/gps_density/auth/repository.py` file will return a `RotationResult` with the status ""rotated"". This indicates that the refresh token has been successfully rotated and is valid.",,,
+ccec8333,L04,Where is the exponential backoff delay for retrying failed outbound emails computed?,"mail/service.py email_backoff_seconds: min(3600, 30*2^(attempt-1)) seconds with +/-20% random jitter.","The exponential backoff delay for retrying failed outbound emails is computed in the `email_backoff_seconds` function, which is defined in `src/gps_density/mail/service.py` at line 216. This function calculates the base delay based on the attempt count and then multiplies it by a random factor between 0.8 and 1.2 to introduce some variability in the delay.",,,
+a310f6cd,I07,"If normalize_driver changes how blank driver names are handled, which map derivation code is affected?","normalize_driver and its users in map_api/derive.py: _pair_dict and derive_vehicle_day (driver stats, driver-boundary breaks).","The map derivation code affected by changes to `normalize_driver` is in the `derive_vehicle_day` function, which is located in `src/gps_density/map_api/derive.py` at lines 27-28.",,,
+1e47f2cf,L03,Where does the web frontend attach the X-CSRF-Token header to outgoing API requests?,"web/src/lib/api-client.ts buildRequestInit sets X-CSRF-Token (except CSRF-exempt paths) using ensureCsrfToken, which caches/fetches the token from /api/v1/auth/csrf.","The web frontend attaches the X-CSRF-Token header to outgoing API requests in the `buildRequestInit` function in `web/src/lib/api-client.ts`. This function is called by the `apiRequest` function, which is used to make API requests. The `buildRequestInit` function checks if the request method is in the `UNSAFE_METHODS` set and if the path is not in the `CSRF_EXEMPT_PATHS` set. If both conditions are met, it sets the X-CSRF-Token header to the result of the `ensureCsrfToken` function.",,,
+bd5da076,T04,Trace how a change in the database reaches the browser as a live update event.,"LiveSampler._run loops sample_once, which compares topic fingerprints and pushes changed topics into subscriber queues; create_live_router.stream.events turns them into SSE events; LiveUpdatesProvider's EventSource bumps vehicles/operations revisions.","The database change reaches the browser as a live update event through the following sequence of functions and classes:
+
+1. **`src/gps_density/operations/live_worker.py`**: This file contains the `LiveWorker` class, which is responsible for processing live GPS data and updating the database. It uses a `LeaseKeeper` to manage the lease for the operation and a `Client` to interact with the Eupfin fleet.
+
+2. **`src/gps_density/operations/live_worker.py`**: The `LiveWorker` class has a method `process_live_data` that processes the live data and updates the database. It uses the `Client` to get the history of the vehicle and then writes the result to the repository.
+
+3. **`src/gps_density/operations/live_worker.py`**: The `LiveWorker` class also has a method `run` that is called when the `LiveWorker` is started. It uses a `Controller` to manage the lease and a `Timer` to schedule the next run.
+
+4. **`src/gps_density/operations/live_worker.py`**: The `LiveWorker` class also has a method `raise_if_failed` that raises an exception if the lease or client fails.
+
+5. **`src/gps_density/operations/live_worker.py`**: The `LiveWorker` class also has a method `apply_rate_limit_cooldown` that applies a rate limit cooldown if a `RetryableEupfinError` is raised.
+
+6. **`src/gps_density/operations/live_worker.py`**: The `LiveWorker` class also has a method `complete_live_vehicle` that completes the live vehicle and writes the result to the repository.
+
+7. **`src/gps_density/operations/live_worker.py`**: The `LiveWorker` class also has a method `run` that is called when the `LiveWorker` is started. It uses a `Controller` to manage the lease and a `Timer` to",,,
+9c6f7c27,H05,How are requests to the GPS provider throttled and spaced out across all workers?,"ProviderGate.request_slot takes one of N Postgres advisory-lock slots (N = configured max concurrency, capped), reserves a time = max(now, next_request_at, cooldown_until), advances next_request_at by the minimum spacing, sleeps until the reservation, and refuses when the circuit is open.","Requests to the GPS provider are throttled and spaced out across all workers by the `_reserve_request` method in the `Provider` class. This method uses a session to update the `ProviderRateState` entity, which contains information about the current state of the provider's rate limiting. The method calculates the next request time based on the current observed time, the next request time from the state, and the cooldown until time. It then updates the state with the new next request time and increments the active request count. The method also checks if the provider's circuit is open and raises an error if it is.",,,
+f4167cec,I04,"If open_provider_circuit is removed from the operations repository, which error-handling code breaks?","OperationsRepository.open_provider_circuit is called on fatal provider errors by ReconciliationWorker._run_once, FleetSyncRequestProcessor.run_once, LiveWorker.run_once and SchedulerTick.run_once.","If `open_provider_circuit` is removed from the operations repository, the error-handling code in the `_reserve_request` method of the `ProviderGate` class will break. Specifically, the `_reserve_request` method checks if the provider circuit is open by calling `state.circuit_open`. If the circuit is open, it raises a `ProviderCircuitOpenError` with a message indicating that the provider circuit is open. Without the `open_provider_circuit` method, this check will not be performed, and the `_reserve_request` method will not handle the circuit open state correctly.",,,
+836f9a6f,L04,Where is the exponential backoff delay for retrying failed outbound emails computed?,"mail/service.py email_backoff_seconds: min(3600, 30*2^(attempt-1)) seconds with +/-20% random jitter.","The exponential backoff delay for retrying failed outbound emails is computed in the `_backoff_seconds` function, which is defined in the `email_backoff_seconds` function in `src/gps_density/mail/service.py`. This function calculates the base delay based on the attempt count and then multiplies it by a random factor between 0.8 and 1.2 to account for jitter.",,,
+c4217c9c,I05,"Which dashboard code is affected if the rules for health status, ETA and attention reasons are changed?","The policy functions automation_health, estimate_eta_seconds, attention_reason and their users DashboardQueries._serialize_snapshot, DashboardQueries._active_run, DashboardQueries._attention_vehicles.","The dashboard code affected by changes in health status, ETA, and attention reasons is in the following files:
+
+- `web/src/features/dashboard/dashboard-page.tsx`
+- `web/src/features/dashboard/dashboard-formatters.ts`
+- `web/src/features/dashboard/dashboard-tables.tsx`
+- `web/src/features/dashboard/dashboard-summary.tsx`
+- `web/src/features/dashboard/dashboard-types.ts`
+- `web/src/components/status-message.tsx`
+- `src/gps_density/dashboard/policy.py`",,,
+32d311de,I04,"If open_provider_circuit is removed from the operations repository, which error-handling code breaks?","OperationsRepository.open_provider_circuit is called on fatal provider errors by ReconciliationWorker._run_once, FleetSyncRequestProcessor.run_once, LiveWorker.run_once and SchedulerTick.run_once.","If `open_provider_circuit` is removed from the operations repository, the error-handling code that breaks is the `ProviderCircuitOpenError` raised in the `_reserve_request` method of the `ProviderGate` class. This error is raised when the provider circuit is open, and it is caught and handled in the `request_slot` method of the `ProviderGate` class. Without `open_provider_circuit`, the `ProviderCircuitOpenError` will not be raised, and the `request_slot` method will not handle the error, potentially leading to unexpected behavior or crashes.",,,
+f912d0f7,H07,How are long stops of a vehicle detected when a day of GPS points is turned into map data?,"derive_vehicle_day walks time-ordered point pairs classified by classify_pair; stationary pairs accumulate in a _StopAccumulator; a stop is kept only if it lasts at least LONG_STOP_BREAK_MINUTES (30 min), positioned at the average coordinate; driver changes break routes and stops.",The code detects long stops of a vehicle by checking if the duration of a stop exceeds a certain threshold (LONG_STOP_BREAK_MINUTES * 60 seconds) and then appending a `DerivedStop` object to the `stops` list.,,,
+2131cb19,H08,"What does the backend check before accepting a state-changing request, to protect against cross-site request forgery?","CsrfOriginMiddleware.dispatch: for unsafe methods, rejects an Origin not in the allowed list (SECURITY_ORIGIN_INVALID), then unless the path is exempt requires the haft_csrf cookie to equal the X-CSRF-Token header (constant-time compare), else SECURITY_CSRF_INVALID.",The backend checks the `worker_instance_id` and `vehicle_id` in the `VehicleSyncState` and `FleetSyncRequest` objects to ensure that the request is coming from a valid worker instance and vehicle.,,,
+dcd4f497,L04,Where is the exponential backoff delay for retrying failed outbound emails computed?,"mail/service.py email_backoff_seconds: min(3600, 30*2^(attempt-1)) seconds with +/-20% random jitter.","The exponential backoff delay for retrying failed outbound emails is computed in the `_backoff_seconds` method of the `RetryableEupfinError` class. This method is used in the `backfill_worker.py`, `live_worker.py`, and `fleet_sync.py` files.",,,
+50d43878,L06,Where is the Retry-After header returned by the GPS provider parsed?,"eupfin/api.py _parse_retry_after: accepts seconds or an HTTP date (converted to seconds from now, UTC assumed), never negative, None if unparsable.",The Retry-After header returned by the GPS provider is parsed in the `_parse_retry_after` function located in `src/gps_density/eupfin/api.py` at lines 148-161.,,,
+bf27bd71,T07,"Trace how a request to activate an account with an emailed token is processed, including its rate limit.","create_auth_router.activate_account -> LoginRateLimiter.consume('activation', ip, limit 10 per 900 s) -> AccountService.activate (hashes the token) -> AccountRepository.activate_by_token.","The request to activate an account with an emailed token is processed through the following steps:
+
+1. **API Endpoint**: The request is sent to the `/accounts/{user_id}/activation-email` endpoint via a POST request.
+
+2. **Authentication**: The request is authenticated using the `Principal` object, which includes the `user_id` of the actor performing the action.
+
+3. **Service Call**: The `resend_activation` method of the `account_service` is called with the `actor_id` and `user_id` as parameters.
+
+4. **Service Logic**:
+   - The `resend_activation` method checks if the user's status is `PENDING_ACTIVATION`.
+   - It then updates the `AccountActivationToken` for the user to mark it as used and revoked.
+   - It also cancels any pending activation emails for the user.
+   - A new `AccountActivationToken` is created and added to the session, along with an `EmailOutbox` entry for the activation email.
+   - An audit log is added to the session.
+
+5. **Session Management**: The session is committed to persist the changes.
+
+6. **Rate Limiting**: The rate limit for sending activation emails is not explicitly mentioned in the provided code context. However, in a real-world application, rate limiting would typically be implemented at the API level or in a middleware to prevent abuse.
+
+7. **Response**: The server responds with a 202 Accepted status code, indicating that the request has been accepted for processing.
+
+This process ensures that the activation token is used and revoked, and a new activation email is sent to the user, while also maintaining the audit log and ensuring that the rate limit is respected.",,,
+b327a000,L01,Where is the HMAC-SHA256 hashing of opaque tokens with a server-side pepper implemented?,"core/security.py hash_token: hmac.new(pepper, raw_token, sha256).hexdigest().",The HMAC-SHA256 hashing of opaque tokens with a server-side pepper is implemented in the `hash_token` function in the `src/gps_density/core/security.py` file.,,,
+264bf5b5,H04,How is the estimated remaining time of a running backfill computed for the dashboard?,"estimate_eta_seconds = round(elapsed / completed_jobs * remaining_jobs); returns None when elapsed < 0, no job completed yet, or nothing remains. Used by DashboardQueries._active_run.","The estimated remaining time of a running backfill is computed using the `estimate_eta_seconds` function, which takes the elapsed time, the number of completed jobs, and the total number of jobs as input. It calculates the remaining jobs and then estimates the time it will take to complete the remaining jobs based on the elapsed time and the number of completed jobs.",,,
+10d6ed96,H07,How are long stops of a vehicle detected when a day of GPS points is turned into map data?,"derive_vehicle_day walks time-ordered point pairs classified by classify_pair; stationary pairs accumulate in a _StopAccumulator; a stop is kept only if it lasts at least LONG_STOP_BREAK_MINUTES (30 min), positioned at the average coordinate; driver changes break routes and stops.","The code detects long stops of a vehicle by checking if the duration of a stop is greater than or equal to `LONG_STOP_BREAK_MINUTES * 60` seconds. This is done in the `derive_vehicle_day` function, where a `DerivedStop` object is created for each stop that meets this condition.",,,
+8a5489f8,I08,Which code is affected if renew_reconciliation_lease starts raising an exception instead of returning False when the lease is lost?,"OperationsRepository.renew_reconciliation_lease and its caller _LeaseKeeper._run (which stores any error and stops), surfaced through _LeaseKeeper.raise_if_failed in ReconciliationWorker._run_once.","The code affected by renew_reconciliation_lease starting to raise an exception instead of returning False when the lease is lost is in the `_run_once` method of the `ReconciliationWorker` class. Specifically, the `renew_reconciliation_lease` method is called within this method, and if it raises an exception, the `_failed_result` method is called to create a `ReconciliationWorkerResult` object with an error message.",,,
+8ee2d8ba,T06,Trace how an account activation email is queued when an account is created and later delivered by the email worker.,AccountService.create_account -> AccountRepository.create_pending_account with an encrypted payload from OutboxPayloadCodec.encrypt -> EmailOutboxWorker.run_once -> EmailOutboxRepository.claim_next -> _build_message (OutboxPayloadCodec.decrypt) -> provider send -> EmailOutboxRepository.mark_sent.,"The account activation email is queued when an account is created by the `create_account` method in the `accounts/repository.py` file. The email is added to the `EmailOutbox` table with the status set to `PENDING`. The `EmailOutboxWorker` class is responsible for processing the email queue and delivering the emails. The `run_forever` method of the `EmailOutboxWorker` class continuously checks the `EmailOutbox` table for emails with the status `PENDING` and attempts to deliver them using the `SMTPMailProvider` class. If the email is successfully delivered, the status is set to `SENT`. If the email fails to deliver, the status is set to `FAILED`.",,,
+030787f7,H04,How is the estimated remaining time of a running backfill computed for the dashboard?,"estimate_eta_seconds = round(elapsed / completed_jobs * remaining_jobs); returns None when elapsed < 0, no job completed yet, or nothing remains. Used by DashboardQueries._active_run.","The estimated remaining time of a running backfill is computed using the `estimate_eta_seconds` function, which takes the elapsed time, the number of completed jobs, and the total number of jobs as input. It calculates the remaining jobs and then estimates the time it will take to complete the remaining jobs based on the elapsed time and the number of completed jobs.",,,
+f9791380,I08,Which code is affected if renew_reconciliation_lease starts raising an exception instead of returning False when the lease is lost?,"OperationsRepository.renew_reconciliation_lease and its caller _LeaseKeeper._run (which stores any error and stops), surfaced through _LeaseKeeper.raise_if_failed in ReconciliationWorker._run_once.","The code affected if `renew_reconciliation_lease` starts raising an exception instead of returning `False` when the lease is lost is the `renew_reconciliation_lease` method in `src/gps_density/operations/repository.py`. This method is called in the `renew_live_lease` method of the `ReconciliationWorker` class, which is in `src/gps_density/operations/backfill_worker.py`.",,,
+595a7599,L02,Which function splits a requested date range into daily windows in Vietnam local time?,eupfin/windows.py build_daily_windows: one DailyWindow per day from midnight to next midnight in Asia/Ho_Chi_Minh; raises if from_date > to_date.,The function that splits a requested date range into daily windows in Vietnam local time is `build_daily_windows` in the `windows.py` file.,,,
+5cbbf103,T02,"Trace what the reconciliation worker does for one job, from claiming it to storing the fetched GPS history.",ReconciliationWorker._run_once -> OperationsRepository.claim_reconciliation_job -> _LeaseKeeper thread renews the lease -> ProviderGate.request_slot -> EupfinClient.get_history -> OperationsRepository.complete_reconciliation_job (or retry/fail on errors).,"The reconciliation worker performs the following steps for one job:
+
+1. **Claim the Job**: It claims a reconciliation job using the `claim_reconciliation_job` method from the `repository` module. This method checks if the lease seconds are greater than zero, validates the allowed trigger sources, and retrieves the job from the database.
+
+2. **Fetch GPS History**: If the job is claimed, it attempts to fetch the GPS history using the `get_history` method from the `client` module. If the vehicle number in the history does not match the claimed job, it raises a `JobEupfinError`.
+
+3. **Complete the Job**: If the history is fetched successfully, it completes the job by storing the points in the database using the `complete_reconciliation_job` method from the `repository` module. This method updates the run and job counts in the database.
+
+4. **Handle Errors**: If any errors occur during the process, it handles them appropriately by stopping the lease keeper, scheduling a retry, opening a provider circuit, or failing the job.",,,
+eefcd086,L02,Which function splits a requested date range into daily windows in Vietnam local time?,eupfin/windows.py build_daily_windows: one DailyWindow per day from midnight to next midnight in Asia/Ho_Chi_Minh; raises if from_date > to_date.,The function that splits a requested date range into daily windows in Vietnam local time is `build_daily_windows` in the `gps_density/eupfin/windows.py` file.,,,
+dd4f3926,I05,"Which dashboard code is affected if the rules for health status, ETA and attention reasons are changed?","The policy functions automation_health, estimate_eta_seconds, attention_reason and their users DashboardQueries._serialize_snapshot, DashboardQueries._active_run, DashboardQueries._attention_vehicles.","The dashboard code affected by changes in rules for health status, ETA, and attention reasons is:
+
+- `src/gps_density/dashboard/policy.py` (lines 10-29 and 44-59)
+- `web/src/features/dashboard/dashboard-page.tsx` (lines 51-81)
+- `web/src/features/dashboard/dashboard-summary.tsx` (lines 35-114)
+- `web/src/features/dashboard/dashboard-tables.tsx` (lines 27-97)",,,
+748e160f,H03,"How does the GPS provider client classify HTTP and API errors into retryable, fatal and job-level errors?","Network errors, HTTP 429 and 5xx -> RetryableEupfinError (with Retry-After); 401/403 -> FatalEupfinError; other non-2xx or malformed payload -> JobEupfinError; API status 4 -> fatal, status 2 -> retryable, other non-1 -> job error.","The GPS provider client classifies HTTP and API errors into retryable, fatal, and job-level errors by checking the HTTP status code and raising the appropriate exception. Specifically, it uses the `RetryableEupfinError`, `FatalEupfinError`, and `JobEupfinError` classes to handle different types of errors. The `RetryableEupfinError` is raised for transient failures that may succeed on a later attempt, the `FatalEupfinError` is raised for configuration or account failures that should stop the run, and the `JobEupfinError` is raised for non-retryable failures limited to one ingestion job.",,,
+34d172cd,L01,Where is the HMAC-SHA256 hashing of opaque tokens with a server-side pepper implemented?,"core/security.py hash_token: hmac.new(pepper, raw_token, sha256).hexdigest().",The HMAC-SHA256 hashing of opaque tokens with a server-side pepper is implemented in the `hash_token` function located in `src/gps_density/core/security.py`.,,,
+e17767d1,T01,Trace a login request from the HTTP endpoint down to password verification. Which functions are involved?,"create_auth_router.login -> _login_with_rate_limit (IP block check, record failure/success) -> AuthService.login -> verify_password (argon2) and repository.record_login_failure on a wrong password.","The login request from the HTTP endpoint down to password verification involves the following functions/classes:
+
+1. `LoginPage` in `web/src/features/auth/login-page.tsx`
+2. `useAuth` in `web/src/features/auth/auth-context.tsx`
+3. `login` function in `web/src/features/auth/auth-context.tsx`
+4. `login` function in `web/src/features/auth/auth-context.tsx`
+5. `validate_password` in `src/gps_density/core/security.py`
+6. `PasswordPolicyError` in `src/gps_density/core/security.py`",,,
+27ca3cc8,T04,Trace how a change in the database reaches the browser as a live update event.,"LiveSampler._run loops sample_once, which compares topic fingerprints and pushes changed topics into subscriber queues; create_live_router.stream.events turns them into SSE events; LiveUpdatesProvider's EventSource bumps vehicles/operations revisions.","The database change reaches the browser as a live update event through the following sequence of events:
+
+1. **Database Change**: A change occurs in the database, such as a new vehicle or operation being added.
+
+2. **Security Audit Event**: The change is recorded in the `SecurityAuditEvent` table, which is part of the `gps_density` module.
+
+3. **Event Source**: The `EventSource` object in the `LiveUpdatesProvider` listens for changes in the database. When a change is detected, it triggers the `ready` event.
+
+4. **Event Handling**: The `ready` event is handled in the `LiveUpdatesProvider`, which updates the `state` of the `LiveUpdates` object.
+
+5. **State Update**: The `state` object is updated to reflect the new status of the live updates, such as ""live"".
+
+6. **Message Passing**: The updated `state` is then passed to the iframe using `postMessage`.
+
+7. **Iframe Handling**: The iframe in the `MapPage` listens for `postMessage` events from the parent window.
+
+8. **Message Handling in MapPage**: The `handleMessage` function in the `MapPage` checks if the message is a live update event and updates the `live` state accordingly.
+
+9. **Live Update**: The `live` state is then used to update the UI, such as displaying the latest vehicle or operation data.
+
+This sequence of events ensures that any change in the database is immediately reflected in the browser as a live update event.",,,
+4a980def,L06,Where is the Retry-After header returned by the GPS provider parsed?,"eupfin/api.py _parse_retry_after: accepts seconds or an HTTP date (converted to seconds from now, UTC assumed), never negative, None if unparsable.",The Retry-After header returned by the GPS provider is parsed in the `_parse_retry_after` function located in `src/gps_density/eupfin/api.py` at lines 148-161.,,,
+5b5b4e58,L03,Where does the web frontend attach the X-CSRF-Token header to outgoing API requests?,"web/src/lib/api-client.ts buildRequestInit sets X-CSRF-Token (except CSRF-exempt paths) using ensureCsrfToken, which caches/fetches the token from /api/v1/auth/csrf.","The web frontend attaches the X-CSRF-Token header to outgoing API requests in the `buildRequestInit` function, which is called by the `send` function.",,,
+e8d8e549,I02,Which code is affected if build_daily_windows starts returning UTC day windows instead of Vietnam-time windows?,"build_daily_windows and every caller: EupfinRepository.claim_next_job/earliest_retry_at/_date_bounds, BackfillService.run, MapBuildRepository.load_source_points/replace_vehicle_day, MapQueries.summary/_point_parameters, CommandRepository._create_run/_request_map_refresh, OperationsRepository.schedule_daily_reconciliation/_enqueue_vehicle_lookback/_enqueue_reconciliation_gap.","The code affected by this change is in the `build_daily_windows` function in `src/gps_density/eupfin/windows.py`. This function is used to create daily windows for a given date range, and it currently uses the `VIETNAM_TZ` timezone to determine the start and end of each window. If `build_daily_windows` starts returning UTC day windows instead of Vietnam-time windows, it will need to be updated to use UTC instead of Vietnam-time for the timezone.",,,
+151eb8ba,H07,How are long stops of a vehicle detected when a day of GPS points is turned into map data?,"derive_vehicle_day walks time-ordered point pairs classified by classify_pair; stationary pairs accumulate in a _StopAccumulator; a stop is kept only if it lasts at least LONG_STOP_BREAK_MINUTES (30 min), positioned at the average coordinate; driver changes break routes and stops.",The code detects long stops of a vehicle by checking if the duration of a stop exceeds a certain threshold (LONG_STOP_BREAK_MINUTES * 60 seconds) and then appending a `DerivedStop` object to the `stops` list. This is done in the `flush_stop` function within the `derive_vehicle_day` function.,,,
+9ff50e13,H02,How does LoginRateLimiter.record_failure decide to block an IP address?,Under an advisory lock it increments failure_count within login_window_seconds (resetting to 1 when the window expired) and sets blocked_until = now + login_lock_seconds once failure_count >= login_max_failures.,LoginRateLimiter.record_failure blocks an IP address if the number of login failures exceeds the maximum allowed failures (`login_max_failures`) and the current time is greater than or equal to the blocked_until timestamp.,,,
+a2c6d415,H06,When is an outbound email marked as permanently failed instead of being retried?,"On a PermanentMailError, or when a retryable error happens and attempt_count >= max_attempts (_retry_or_fail); otherwise mark_retry with exponential backoff.","In the `service.py` file, an outbound email is marked as permanently failed if it raises a `PermanentMailError`. This is checked in the `run_forever` method of the `EmailService` class. If a `PermanentMailError` is caught, the email is marked as failed using the `_mark_failed` method of the `EmailRepository` class, and the status of the email is set to `EmailOutboxStatus.FAILED`.",,,
+b52e88c7,T08,Trace how the dashboard endpoint builds its list of vehicles that need attention.,"create_dashboard_router.dashboard -> DashboardQueries.snapshot -> DashboardQueries._attention_vehicles -> attention_reason per vehicle, sorted by ATTENTION_PRIORITY.","The dashboard endpoint builds its list of vehicles that need attention by calling the `_attention_vehicles` method in the `DashboardQueries` class. This method takes a list of vehicle dictionaries and a `stale_after_seconds` parameter, and returns a list of vehicles that need attention based on their sync status, sync age, and GPS age. The method uses the `attention_reason` function to determine the attention reason for each vehicle, and then sorts the vehicles based on their attention reason, GPS age, and plate number.",,,
+ca995a75,T01,Trace a login request from the HTTP endpoint down to password verification. Which functions are involved?,"create_auth_router.login -> _login_with_rate_limit (IP block check, record failure/success) -> AuthService.login -> verify_password (argon2) and repository.record_login_failure on a wrong password.","The functions involved in tracing a login request from the HTTP endpoint down to password verification are:
+
+- `login` in `src/gps_density/auth/router.py`
+- `_login_with_rate_limit` in `src/gps_density/auth/router.py`
+- `login` in `src/gps_density/auth/service.py`
+- `verify_password` in `src/gps_density/core/security.py`",,,
+deb07a8d,H06,When is an outbound email marked as permanently failed instead of being retried?,"On a PermanentMailError, or when a retryable error happens and attempt_count >= max_attempts (_retry_or_fail); otherwise mark_retry with exponential backoff.","When an outbound email is marked as permanently failed, it is because it encountered a `PermanentMailError`. This error is typically raised when the email provider is unable to send the email due to a permanent issue, such as a server error or a configuration problem. In the code, this is handled in the `run_once` method of the `EmailOutboxWorker` class, where a `PermanentMailError` is caught and the email is marked as failed using the `_mark_failed` method.",,,
+d9fccff2,L05,"Which code decides whether the dashboard reports the automation as healthy, warning or critical?","dashboard/policy.py automation_health: critical if automation enabled and no online worker; warning if disabled or any offline worker, retry/stale vehicle or recent error; otherwise healthy.","The code that decides whether the dashboard reports the automation as healthy, warning, or critical is the `automation_health` function in the `policy.py` file.",,,
+70088938,I05,"Which dashboard code is affected if the rules for health status, ETA and attention reasons are changed?","The policy functions automation_health, estimate_eta_seconds, attention_reason and their users DashboardQueries._serialize_snapshot, DashboardQueries._active_run, DashboardQueries._attention_vehicles.","The dashboard code affected by changes to rules for health status, ETA, and attention reasons is located in the following files:
+
+- `web/src/features/dashboard/dashboard-types.ts`
+- `web/src/features/dashboard/dashboard-page.tsx`
+- `web/src/features/dashboard/dashboard-tables.tsx`
+- `web/src/features/dashboard/use-dashboard.ts`
+- `web/src/features/dashboard/dashboard-api.ts`
+
+These files contain the definitions and usage of the `DashboardSnapshot`, `DashboardError`, `AttentionVehicle`, and related types, which are used to represent and display the dashboard data. Changes to these types will affect how the dashboard displays and processes the data.",,,
+c47c7766,I04,"If open_provider_circuit is removed from the operations repository, which error-handling code breaks?","OperationsRepository.open_provider_circuit is called on fatal provider errors by ReconciliationWorker._run_once, FleetSyncRequestProcessor.run_once, LiveWorker.run_once and SchedulerTick.run_once.","If `open_provider_circuit` is removed from the operations repository, the error-handling code in the `ProviderGate` class will break. Specifically, the `request_slot` method will not be able to acquire a slot, leading to a deadlock or other issues related to the shared provider circuit.",,,
+215aecc1,I04,"If open_provider_circuit is removed from the operations repository, which error-handling code breaks?","OperationsRepository.open_provider_circuit is called on fatal provider errors by ReconciliationWorker._run_once, FleetSyncRequestProcessor.run_once, LiveWorker.run_once and SchedulerTick.run_once.","If `open_provider_circuit` is removed from the operations repository, the error-handling code in the `complete_reconciliation_job` method of `backfill_worker.py` will break. Specifically, the `except` block that handles `FatalEupfinError` and `JobEupfinError` will raise a `RuntimeError` because it attempts to call `self._repository.open_provider_circuit` which no longer exists.",,,
+a19f4c12,L07,Where does the browser open the server-sent events connection used for live updates?,"web/src/app/live-updates.tsx LiveUpdatesProvider creates an EventSource to /api/v1/live/stream with credentials and listens for ready, vehicles_changed and operations_changed.",The browser opens the server-sent events connection used for live updates by making a GET request to the `/api/v1/live/stream` endpoint.,,,
+c83068e9,H03,"How does the GPS provider client classify HTTP and API errors into retryable, fatal and job-level errors?","Network errors, HTTP 429 and 5xx -> RetryableEupfinError (with Retry-After); 401/403 -> FatalEupfinError; other non-2xx or malformed payload -> JobEupfinError; API status 4 -> fatal, status 2 -> retryable, other non-1 -> job error.","The GPS provider client classifies HTTP and API errors into retryable, fatal, and job-level errors based on the HTTP status code and the error message. Specifically, it uses the following logic:
+
+- **RetryableEupfinError**: Raised for HTTP status codes 429 (Too Many Requests) and 500 (Internal Server Error) or any other status codes that are considered retryable.
+- **FatalEupfinError**: Raised for HTTP status codes 401 (Unauthorized) and 403 (Forbidden).
+- **JobEupfinError**: Raised for all other HTTP status codes and for any other errors that occur during the API request.
+
+This classification is implemented in the `_raise_api_status` method of the `EupfinClient` class, which is called after each API request to determine the appropriate error type based on the response status code.",,,
+4a142ea8,T04,Trace how a change in the database reaches the browser as a live update event.,"LiveSampler._run loops sample_once, which compares topic fingerprints and pushes changed topics into subscriber queues; create_live_router.stream.events turns them into SSE events; LiveUpdatesProvider's EventSource bumps vehicles/operations revisions.","The change in the database reaches the browser as a live update event through the following sequence of events:
+
+1. The `list_jobs` function in `src/gps_density/map_api/build_repository.py` is called with `from_date` and `to_date` parameters.
+2. The function constructs a SQL query to select `MapDailyBuild` records from the database where the `source_point_count` or `source_max_fetched_at` is distinct from the excluded values.
+3. The query is executed using the `session.scalars(upsert).all()` method, which returns a list of updated `MapDailyBuild` records.
+4. The `upsert` statement is executed using the `on_conflict_do_update` method, which updates the database with the new values and returns the updated `MapDailyBuild` records.
+5. The updated `MapDailyBuild` records are returned by the `list_jobs` function.
+6. The `list_jobs` function is called by the `listJobs` function in `src/gps_density/live/live_updates.py`.
+7. The `listJobs` function is called by the `useDashboard` function in `web/src/features/dashboard/use-dashboard.ts`.
+8. The `useDashboard` function is called by the `Dashboard` component in `web/src/app/dashboard/dashboard.tsx`.
+9. The `Dashboard` component is rendered by the `Dashboard` component in `web/src/app/dashboard/dashboard.tsx`.
+10. The `Dashboard` component is rendered by the `Dashboard` component in `web/src/app/dashboard/dashboard.tsx`.
+11. The `Dashboard` component is rendered by the `Dashboard` component in `web/src/app/dashboard/dashboard.tsx`.
+12. The `Dashboard` component is rendered by the `Dashboard` component in `web/src/app/dashboard/dashboard.tsx`.
+13. The `Dashboard` component is rendered by the `Dashboard` component in `web/src/app/dashboard/dashboard.tsx`.
+14.",,,
+3f7c20c0,L08,Which method puts backfill jobs back into retry when the worker holding them stopped renewing its lease?,eupfin/repository.py EupfinRepository.recover_expired_jobs: RUNNING jobs with lease_expires_at <= now become RETRY with next_retry_at=now and last_error 'Worker lease expired'.,The method that puts backfill jobs back into retry when the worker holding them stopped renewing its lease is `_schedule_retry` in the `BackfillWorker` class.,,,
+199e992e,L05,"Which code decides whether the dashboard reports the automation as healthy, warning or critical?","dashboard/policy.py automation_health: critical if automation enabled and no online worker; warning if disabled or any offline worker, retry/stale vehicle or recent error; otherwise healthy.","The code that decides whether the dashboard reports the automation as healthy, warning, or critical is the `automation_health` function in the `src/gps_density/dashboard/policy.py` file.",,,
+b42e77e2,I08,Which code is affected if renew_reconciliation_lease starts raising an exception instead of returning False when the lease is lost?,"OperationsRepository.renew_reconciliation_lease and its caller _LeaseKeeper._run (which stores any error and stops), surfaced through _LeaseKeeper.raise_if_failed in ReconciliationWorker._run_once.","The code affected by renew_reconciliation_lease raising an exception instead of returning False when the lease is lost is the `_run` method in the `backfill_worker.py` file. This method catches any `BaseException` and sets the `_error` attribute, then sets the `_stop_event` to set, and returns.",,,
+01a38d47,T05,Trace how an HTTP 429 from the GPS provider during reconciliation results in a provider-wide cooldown that delays later requests.,"EupfinClient._request_result raises RetryableEupfinError(429, retry_after from _parse_retry_after) -> ReconciliationWorker._apply_rate_limit_cooldown -> OperationsRepository.apply_provider_cooldown sets cooldown_until -> ProviderGate._reserve_request waits until cooldown_until.","The HTTP 429 error from the GPS provider during reconciliation results in a provider-wide cooldown by the following sequence of events:
+
+1. The `RetryableEupfinError` is raised with a status code of 429.
+2. The `_apply_rate_limit_cooldown` method is called in the `FleetSyncProcessor` class.
+3. The method checks if the status code is 429 and applies a cooldown delay.
+4. The cooldown delay is calculated as 60 seconds if `retry_after_seconds` is not provided, or the maximum of 0 and `retry_after_seconds`.
+5. The `apply_provider_cooldown` method is called in the `Repository` class.
+6. The `apply_provider_cooldown` method updates the `ProviderRateState` entity in the database with the new cooldown until time.
+7. The `ProviderRateState` entity is updated with the new cooldown until time, last error, and updated at time.
+8. The `ProviderRateState` entity is locked for update to prevent other transactions from modifying it while the cooldown is in effect.
+9. The `ProviderRateState` entity is updated with the new cooldown until time, last error, and updated at time.
+10. The `ProviderRateState` entity is locked for update to prevent other transactions from modifying it while the cooldown is in effect.
+11. The `ProviderRateState` entity is updated with the new cooldown until time, last error, and updated at time.
+12. The `ProviderRateState` entity is locked for update to prevent other transactions from modifying it while the cooldown is in effect.
+13. The `ProviderRateState` entity is updated with the new cooldown until time, last error, and updated at time.
+14. The `ProviderRateState` entity is locked for update to prevent other transactions from modifying it while the cooldown is in effect.
+15. The `ProviderRateState` entity",,,
+ec92c626,H02,How does LoginRateLimiter.record_failure decide to block an IP address?,Under an advisory lock it increments failure_count within login_window_seconds (resetting to 1 when the window expired) and sets blocked_until = now + login_lock_seconds once failure_count >= login_max_failures.,"LoginRateLimiter.record_failure does not directly block an IP address. Instead, it records a failure for a specific identity hash (e.g., a user's email address) and checks if the number of failures exceeds a certain limit. If it does, it sets a `blocked_until` timestamp for that identity hash, which can be used to block access to the system for a certain period. The actual blocking of an IP address is typically handled by a separate mechanism, such as firewall rules or network policies, which are not directly related to the rate limiting logic in the `LoginRateLimiter` class.",,,
+a2c0249c,I08,Which code is affected if renew_reconciliation_lease starts raising an exception instead of returning False when the lease is lost?,"OperationsRepository.renew_reconciliation_lease and its caller _LeaseKeeper._run (which stores any error and stops), surfaced through _LeaseKeeper.raise_if_failed in ReconciliationWorker._run_once.","The code affected by renew_reconciliation_lease starting to raise an exception instead of returning False when the lease is lost is in the `backfill_worker.py` file, specifically in the `_run` method of the `_LeaseKeeper` class. This change will cause the `_LeaseKeeper` to raise a `ReconciliationLeaseLostError` if the lease is lost, which will then be caught and handled in the `raise_if_failed` method of the `_LeaseKeeper` class.",,,
+086b209a,L05,"Which code decides whether the dashboard reports the automation as healthy, warning or critical?","dashboard/policy.py automation_health: critical if automation enabled and no online worker; warning if disabled or any offline worker, retry/stale vehicle or recent error; otherwise healthy.","The code that decides whether the dashboard reports the automation as healthy, warning, or critical is the `automation_health` function located in `src/gps_density/dashboard/policy.py`. This function takes several parameters related to the automation status and worker counts, and returns a string indicating the health status of the automation.",,,
+de430628,L05,"Which code decides whether the dashboard reports the automation as healthy, warning or critical?","dashboard/policy.py automation_health: critical if automation enabled and no online worker; warning if disabled or any offline worker, retry/stale vehicle or recent error; otherwise healthy.","The code that decides whether the dashboard reports the automation as healthy, warning, or critical is the `automation_health` function in the `src/gps_density/dashboard/policy.py` file. This function takes several parameters related to the automation settings and worker status, and returns a string indicating the health status of the automation.",,,
+0238894e,T06,Trace how an account activation email is queued when an account is created and later delivered by the email worker.,AccountService.create_account -> AccountRepository.create_pending_account with an encrypted payload from OutboxPayloadCodec.encrypt -> EmailOutboxWorker.run_once -> EmailOutboxRepository.claim_next -> _build_message (OutboxPayloadCodec.decrypt) -> provider send -> EmailOutboxRepository.mark_sent.,"The account activation email is queued when an account is created by the `AccountService.create_account` method, which calls the `resend_activation` method of the `AccountService` class. The `resend_activation` method creates a token, encrypts it, and stores it in the database along with the user's information. The email worker then retrieves this token from the database and sends the email using the `EmailProvider` class. The email worker is responsible for managing the queue of emails to be sent and handling retries and backoff strategies.",,,
+f8aa86c9,T02,"Trace what the reconciliation worker does for one job, from claiming it to storing the fetched GPS history.",ReconciliationWorker._run_once -> OperationsRepository.claim_reconciliation_job -> _LeaseKeeper thread renews the lease -> ProviderGate.request_slot -> EupfinClient.get_history -> OperationsRepository.complete_reconciliation_job (or retry/fail on errors).,"The reconciliation worker performs the following steps for one job:
+
+1. **Claim the Job**: It claims a reconciliation job by calling the `claim_reconciliation_job` method on the repository. This method checks if the worker instance is allowed to claim a job, finds an eligible job, and updates the job's status to `RUNNING`.
+
+2. **Fetch GPS History**: It uses the `get_history` method of the client to fetch GPS history for the claimed job. This method is called with the vehicle number, window start, and window end times.
+
+3. **Validate Vehicle Number**: It checks if the vehicle number in the fetched history matches the vehicle number in the claimed job. If not, it raises a `JobEupfinError`.
+
+4. **Complete the Job**: If the vehicle numbers match, it calls the `complete_reconciliation_job` method on the repository to complete the job. This method updates the job's status to `COMPLETED`, sets the points received and changed, and stores the changed dates.
+
+5. **Store the Result**: It stores the result of the job completion in the repository.
+
+6. **Handle Errors**: If any errors occur during the process, it handles them appropriately, such as raising exceptions or logging errors.
+
+7. **Update Job Status**: It updates the job's status and other fields in the repository.
+
+8. **Schedule Retry**: If a fatal error occurs, it schedules a retry for the job and updates the repository to open a provider circuit.
+
+9. **Update Worker Instance**: It updates the worker instance's current job and vehicle IDs.
+
+10. **Update Run Status**: It updates the run's completed job count and points received/changed.
+
+11. **Finalize Run**: It finalizes the run if it is terminal.
+
+In summary, the reconciliation worker claims a job, fetches GPS history, validates the vehicle number, completes the job, stores the result, handles errors, and updates the job and run statuses.",,,
+8f0fc02f,I01,"If the signature of hash_token changes, which functions must be updated?","hash_token and its callers: AccountService.create_account, AccountService.activate, AccountService.resend_activation, LoginRateLimiter.identity_hash, LoginRateLimiter.consume, AuthService._token_hash.","If the signature of `hash_token` changes, the following functions must be updated:
+
+- `hash_token` in `src/gps_density/auth/service.py`
+- `hash_token` in `src/gps_density/auth/repository.py`
+- `hash_token` in `src/gps_density/auth/rate_limit.py`
+- `hash_token` in `src/gps_density/auth/router.py`
+- `hash_token` in `src/gps_density/accounts/repository.py`
+- `hash_token` in `src/gps_density/auth/service.py`
+- `hash_token` in `src/gps_density/auth/repository.py`
+- `hash_token` in `src/gps_density/auth/repository.py`
+- `hash_token` in `src/gps_density/auth/service.py`
+- `hash_token` in `src/gps_density/auth/repository.py`
+- `hash_token` in `src/gps_density/auth/repository.py`
+- `hash_token` in `src/gps_density/auth/service.py`
+- `hash_token` in `src/gps_density/auth/repository.py`
+- `hash_token` in `src/gps_density/auth/repository.py`
+- `hash_token` in `src/gps_density/auth/service.py`
+- `hash_token` in `src/gps_density/auth/repository.py`
+- `hash_token` in `src/gps_density/auth/repository.py`
+- `hash_token` in `src/gps_density/auth/service.py`
+- `hash_token` in `src/gps_density/auth/repository.py`
+- `hash_token` in `src/gps_density/auth/repository.py`
+- `hash_token` in `src/gps_density/auth/service.py`
+- `hash_token` in `src/gps_density/auth/repository.py`
+- `hash_token` in `src/gps_density/auth/repository.py`
+- `hash_token` in `src/gps_density/auth/service.py`
+- `hash_token` in `src/gps_density/auth/repository.py`
+- `hash_token` in",,,
+49b28479,I08,Which code is affected if renew_reconciliation_lease starts raising an exception instead of returning False when the lease is lost?,"OperationsRepository.renew_reconciliation_lease and its caller _LeaseKeeper._run (which stores any error and stops), surfaced through _LeaseKeeper.raise_if_failed in ReconciliationWorker._run_once.","The code affected by the change in `renew_reconciliation_lease` is the `BackfillWorker` class in `src/gps_density/operations/backfill_worker.py`. Specifically, the `_run` method of the `BackfillWorker` class will raise a `ReconciliationLeaseLostError` if the `renew_reconciliation_lease` method raises an exception.",,,
+f2cb39cb,T04,Trace how a change in the database reaches the browser as a live update event.,"LiveSampler._run loops sample_once, which compares topic fingerprints and pushes changed topics into subscriber queues; create_live_router.stream.events turns them into SSE events; LiveUpdatesProvider's EventSource bumps vehicles/operations revisions.","The change in the database reaches the browser as a live update event through the following sequence of events:
+
+1. The `LiveSampler` class in `src/gps_density/live/stream.py` is responsible for periodically sampling the database and sending updates to subscribed clients.
+2. The `sample_once` method of `LiveSampler` reads the current state of the database using the `read_fingerprints` function.
+3. The `read_fingerprints` function is defined in `src/gps_density/operations/queries.py` and returns a tuple of values representing the latest updated_at times for various entities in the database.
+4. The `LiveSampler` compares the current state with the previous state and identifies any changes.
+5. If changes are detected, the `LiveSampler` sends an event to all subscribed clients using the `EventSource` object.
+6. The `EventSource` object is created in `web/src/app/live-updates.tsx` and listens for the ""ready"", ""vehicles_changed"", and ""operations_changed"" events.
+7. When an event is received, the `LiveUpdatesProvider` component in `web/src/app/live-updates.tsx` updates the `LiveUpdates` context with the new state.
+8. The `useLiveUpdates` hook in `web/src/app/live-updates.tsx` uses the `LiveUpdatesContext` to access the current state of the live updates.
+9. The `LiveUpdatesProvider` component is rendered in the `App` component in `web/src/app/App.tsx`, which is the entry point of the web application.
+10. The `App` component renders the `LiveUpdatesProvider` component and passes the `children` prop to it.
+11. The `children` prop is the root component of the web application, which is rendered in the `index.tsx` file in the `web` directory.
+12. The `index.tsx` file is the entry point of the web",,,
+fdad9e3f,T06,Trace how an account activation email is queued when an account is created and later delivered by the email worker.,AccountService.create_account -> AccountRepository.create_pending_account with an encrypted payload from OutboxPayloadCodec.encrypt -> EmailOutboxWorker.run_once -> EmailOutboxRepository.claim_next -> _build_message (OutboxPayloadCodec.decrypt) -> provider send -> EmailOutboxRepository.mark_sent.,"The account activation email is queued and delivered by the email worker through the following sequence of functions and classes:
+
+1. **AccountService.create_account**: This function is called to create a new account. It validates the input and normalizes the email address.
+
+2. **AccountRepository.create_pending_account**: This function is responsible for creating a new user account in the database. It checks if the email already exists and ensures that the provided role IDs are valid.
+
+3. **AccountRepository.create_pending_account**: After creating the user, it adds a new `AccountActivationToken` to the database to handle account activation.
+
+4. **AccountRepository.create_pending_account**: It also adds an `EmailOutbox` entry to queue the activation email for delivery.
+
+5. **EmailOutbox**: This class represents the email queue. It stores the email details such as recipient, template, and payload.
+
+6. **EmailWorker**: This class is responsible for processing the email queue. It retrieves the email from the queue, sends it, and updates its status.
+
+7. **EmailWorker.process_email**: This method sends the email using an email service provider (e.g., SendGrid, Mailgun) and updates the `EmailOutbox` entry with the delivery status.
+
+8. **EmailOutbox.update_status**: This method updates the status of the email in the database, marking it as delivered or failed.
+
+9. **EmailOutboxStatus**: This enum defines the possible statuses of an email in the queue, such as PENDING, RETRY, DELIVERED, and FAILED.
+
+This sequence ensures that the account activation email is queued and delivered correctly, following the architecture of the codebase.",,,
+d191f66e,I02,Which code is affected if build_daily_windows starts returning UTC day windows instead of Vietnam-time windows?,"build_daily_windows and every caller: EupfinRepository.claim_next_job/earliest_retry_at/_date_bounds, BackfillService.run, MapBuildRepository.load_source_points/replace_vehicle_day, MapQueries.summary/_point_parameters, CommandRepository._create_run/_request_map_refresh, OperationsRepository.schedule_daily_reconciliation/_enqueue_vehicle_lookback/_enqueue_reconciliation_gap.","The code affected by this change is:
+
+- `build_daily_windows` function in `src/gps_density/eupfin/windows.py`
+- `formatVietnameseDateTime` function in `web/src/features/operations/status/worker-table.tsx`",,,
+78ef4e4d,H02,How does LoginRateLimiter.record_failure decide to block an IP address?,Under an advisory lock it increments failure_count within login_window_seconds (resetting to 1 when the window expired) and sets blocked_until = now + login_lock_seconds once failure_count >= login_max_failures.,LoginRateLimiter.record_failure blocks an IP address if the bucket's failure count reaches the limit and the blocked_until timestamp is in the past.,,,
+1b2f6215,T03,How does a 401 response in the web app lead to a session refresh and a retried request?,apiRequest sees 401 -> refreshSession (single in-flight promise) -> performRefresh POSTs /api/v1/auth/refresh -> backend create_auth_router.refresh rotates tokens -> apiRequest retries the original request once.,"A 401 response in the web app leads to a session refresh and a retried request through the following sequence of functions and classes:
+
+1. **`apiRequest` Function**: This function is responsible for making HTTP requests to the server. It checks if the response status is 401 and if the method is refreshable. If both conditions are met, it calls `refreshSession`.
+
+2. **`refreshSession` Function**: This function checks if a refresh session is already in flight. If not, it starts a new refresh session by calling `performRefresh`. The `performRefresh` function sends a POST request to the refresh path and handles the response. If the response status is 401, it clears the CSRF token. It then returns `true` if the response is OK, otherwise `false`.
+
+3. **`performRefresh` Function**: This function sends a POST request to the refresh path and handles the response. If the response status is 401, it clears the CSRF token. It then returns `true` if the response is OK, otherwise `false`.
+
+4. **`refresh` Function**: This function is a wrapper around `apiRequest` for refreshing the session. It sends a POST request to the refresh path and handles the response.
+
+5. **`apiRequest` Function**: This function is called again to retry the original request after the session has been refreshed.
+
+This sequence ensures that if a 401 response is received, the session is refreshed and the original request is retried, potentially resolving the issue.",,,
+af213cec,L03,Where does the web frontend attach the X-CSRF-Token header to outgoing API requests?,"web/src/lib/api-client.ts buildRequestInit sets X-CSRF-Token (except CSRF-exempt paths) using ensureCsrfToken, which caches/fetches the token from /api/v1/auth/csrf.","The web frontend attaches the X-CSRF-Token header to outgoing API requests in the `apiRequest` function in `web/src/lib/api-client.ts`. This function is called by other functions in the `web/src/features/auth/auth-api.ts` file to make API requests. The `apiRequest` function checks if the request method is in the `UNSAFE_METHODS` set and if the path is not in the `CSRF_EXEMPT_PATHS` set. If both conditions are met, it sets the X-CSRF-Token header to the value returned by the `ensureCsrfToken` function.",,,
+666c3fef,L01,Where is the HMAC-SHA256 hashing of opaque tokens with a server-side pepper implemented?,"core/security.py hash_token: hmac.new(pepper, raw_token, sha256).hexdigest().","The HMAC-SHA256 hashing of opaque tokens with a server-side pepper is implemented in the `hash_token` function located in the `src/gps_density/core/security.py` file, lines 62-67.",,,
+b7f9b2a0,I05,"Which dashboard code is affected if the rules for health status, ETA and attention reasons are changed?","The policy functions automation_health, estimate_eta_seconds, attention_reason and their users DashboardQueries._serialize_snapshot, DashboardQueries._active_run, DashboardQueries._attention_vehicles.","The dashboard code affected by changes in rules for health status, ETA, and attention reasons is located in the following files and classes:
+
+- `src/gps_density/dashboard/policy.py`
+- `src/gps_density/dashboard/queries.py`
+- `web/src/features/dashboard/dashboard-types.ts`
+
+Specifically, changes to these files will affect the following functions and classes:
+
+- `attention_reason` in `src/gps_density/dashboard/policy.py`
+- `estimate_eta_seconds` in `src/gps_density/dashboard/policy.py`
+- `_attention_vehicles` in `src/gps_density/dashboard/queries.py`
+- `health_status` in `src/gps_density/dashboard/policy.py`
+- `eta_seconds` in `src/gps_density/dashboard/policy.py`
+- `attention_vehicles` in `src/gps_density/dashboard/queries.py`",,,
+7e4fb4d8,H08,"What does the backend check before accepting a state-changing request, to protect against cross-site request forgery?","CsrfOriginMiddleware.dispatch: for unsafe methods, rejects an Origin not in the allowed list (SECURITY_ORIGIN_INVALID), then unless the path is exempt requires the haft_csrf cookie to equal the X-CSRF-Token header (constant-time compare), else SECURITY_CSRF_INVALID.",The backend checks the `X-CSRF-Token` header in the request to ensure it matches the `haft_csrf` cookie before accepting a state-changing request.,,,
+a70b2e77,T05,Trace how an HTTP 429 from the GPS provider during reconciliation results in a provider-wide cooldown that delays later requests.,"EupfinClient._request_result raises RetryableEupfinError(429, retry_after from _parse_retry_after) -> ReconciliationWorker._apply_rate_limit_cooldown -> OperationsRepository.apply_provider_cooldown sets cooldown_until -> ProviderGate._reserve_request waits until cooldown_until.",The HTTP 429 error from the GPS provider during reconciliation results in a provider-wide cooldown by calling the `apply_provider_cooldown` method in the `Repository` class. This method updates the `ProviderRateState` entity in the database to set the `circuit_open` flag to `True` and updates the `cooldown_until` field to the current time plus the retry delay specified in the error. This cooldown is then applied to all future requests by checking the `circuit_open` flag in the `ProviderGate` class before allowing a request to proceed.,,,
+567b1550,H06,When is an outbound email marked as permanently failed instead of being retried?,"On a PermanentMailError, or when a retryable error happens and attempt_count >= max_attempts (_retry_or_fail); otherwise mark_retry with exponential backoff.","When an outbound email is marked as permanently failed, it is because it has reached the maximum number of attempts allowed for the email. This is determined by the `max_attempts` parameter passed to the `EmailOutboxWorker` class during initialization. If the email has reached this limit, it is marked as `FAILED` and the worker does not attempt to retry it.",,,
+18a3a1fd,T02,"Trace what the reconciliation worker does for one job, from claiming it to storing the fetched GPS history.",ReconciliationWorker._run_once -> OperationsRepository.claim_reconciliation_job -> _LeaseKeeper thread renews the lease -> ProviderGate.request_slot -> EupfinClient.get_history -> OperationsRepository.complete_reconciliation_job (or retry/fail on errors).,"The reconciliation worker performs the following steps for one job:
+
+1. **Claim the Job**: It claims a reconciliation job by calling the `claim_reconciliation_job` method on the `repository`. This method checks if the worker instance is allowed to claim a job, finds an eligible job, and updates the job's status to `RUNNING`.
+
+2. **Fetch GPS History**: It uses the `client.get_history` method to fetch GPS history for the claimed vehicle within the specified window.
+
+3. **Validate and Normalize Points**: It normalizes the GPS points and checks if they match the vehicle's plate number.
+
+4. **Upsert GPS Points**: It inserts or updates the GPS points in the database using the `upsert_changed_gps_points` method.
+
+5. **Update Dirty Map Dates**: It updates the dirty map dates for the vehicle.
+
+6. **Boost Completed Run Map Date**: It boosts the completed run map date for the vehicle.
+
+7. **Update Latest Position**: It updates the latest position for the vehicle.
+
+8. **Complete the Job**: It updates the job's status to `COMPLETED`, sets the points received and points upserted, and clears the worker job.
+
+9. **Update Backfill Run**: It updates the backfill run's completed job count and points received/upserted.
+
+10. **Finalize Reconciliation Run**: It finalizes the reconciliation run if it's terminal.
+
+11. **Handle Errors**: It handles fatal and job errors by retrying or scheduling a retry, and updating the provider circuit if necessary.",,,
+11da6684,T05,Trace how an HTTP 429 from the GPS provider during reconciliation results in a provider-wide cooldown that delays later requests.,"EupfinClient._request_result raises RetryableEupfinError(429, retry_after from _parse_retry_after) -> ReconciliationWorker._apply_rate_limit_cooldown -> OperationsRepository.apply_provider_cooldown sets cooldown_until -> ProviderGate._reserve_request waits until cooldown_until.","The HTTP 429 error from the GPS provider during reconciliation results in a provider-wide cooldown by raising a `ProviderCircuitOpenError`. This error is caught in the `_reserve_request` method of the `Provider` class, which then sets the `circuit_open` flag in the `ProviderRateState` entity to `True`. The `next_request_at` field is updated to a future time, effectively delaying all subsequent requests until the cooldown period expires. This is managed by the `_reserve_request` method, which checks the `circuit_open` flag and updates the `next_request_at` field accordingly.",,,
+6969c802,I03,Which workers are affected if ProviderGate.request_slot changes how it acquires a provider slot?,"request_slot and the workers that wrap provider calls in it: ReconciliationWorker._run_once, FleetSyncRequestProcessor.run_once, LiveWorker.run_once, SchedulerTick.run_once.",The workers affected by changes to `ProviderGate.request_slot` are `LiveWorker` and `BackfillWorker`.,,,
+9e2615fa,T02,"Trace what the reconciliation worker does for one job, from claiming it to storing the fetched GPS history.",ReconciliationWorker._run_once -> OperationsRepository.claim_reconciliation_job -> _LeaseKeeper thread renews the lease -> ProviderGate.request_slot -> EupfinClient.get_history -> OperationsRepository.complete_reconciliation_job (or retry/fail on errors).,"The reconciliation worker performs the following steps for one job:
+
+1. **Claim the Job**: It attempts to claim a reconciliation job using the `claim_reconciliation_job` method of the `OperationsRepository`. If successful, it sets the `next_background_source` based on the trigger sources.
+
+2. **Start Lease Keeper**: It creates an instance of `_LeaseKeeper` to manage the lease for the job. The lease keeper starts and raises an error if the lease is lost.
+
+3. **Request Slot**: It requests a slot from the `ProviderGate` to perform the job.
+
+4. **Fetch History**: It attempts to fetch the history from the Eupfin client using the `get_history` method. If a retryable error occurs, it applies a rate limit cooldown and retries.
+
+5. **Validate History**: It checks if the vehicle number in the history matches the claimed reconciliation job.
+
+6. **Complete Job**: If the history is valid, it completes the reconciliation job in the repository and stores the fetched GPS history.
+
+7. **Handle Errors**: If any errors occur during the process, it schedules a retry, applies a rate limit cooldown, and stores the error in the repository.
+
+8. **Stop Lease Keeper**: It stops the lease keeper and joins the thread to ensure proper cleanup.",,,
+e4263956,I06,What is affected if LoginRateLimiter.consume changes the meaning of its boolean return value?,"LoginRateLimiter.consume and its only caller create_auth_router.activate_account, which returns 429 AUTH_RATE_LIMITED when consume returns False.","If `LoginRateLimiter.consume` changes the meaning of its boolean return value, it would affect the logic that depends on the return value to determine whether a login attempt is allowed or blocked. This includes any code that calls `consume` and checks the return value to decide whether to proceed with the login process or show an error message.",,,
+553db448,L04,Where is the exponential backoff delay for retrying failed outbound emails computed?,"mail/service.py email_backoff_seconds: min(3600, 30*2^(attempt-1)) seconds with +/-20% random jitter.",The exponential backoff delay for retrying failed outbound emails is computed in the `email_backoff_seconds` function within the `mail/service.py` file.,,,
+f7e43a30,T01,Trace a login request from the HTTP endpoint down to password verification. Which functions are involved?,"create_auth_router.login -> _login_with_rate_limit (IP block check, record failure/success) -> AuthService.login -> verify_password (argon2) and repository.record_login_failure on a wrong password.","The functions involved in tracing a login request from the HTTP endpoint down to password verification are:
+
+- `login` in `src/gps_density/auth/router.py`
+- `_login_with_rate_limit` in `src/gps_density/auth/router.py`
+- `_auth_service` in `src/gps_density/auth/router.py`
+- `login` in `src/gps_density/auth/service.py`
+- `validate_password` in `src/gps_density/core/security.py`
+- `hash_password` in `src/gps_density/core/security.py`",,,
+f07217b2,H07,How are long stops of a vehicle detected when a day of GPS points is turned into map data?,"derive_vehicle_day walks time-ordered point pairs classified by classify_pair; stationary pairs accumulate in a _StopAccumulator; a stop is kept only if it lasts at least LONG_STOP_BREAK_MINUTES (30 min), positioned at the average coordinate; driver changes break routes and stops.","The code does not explicitly detect long stops of a vehicle when a day of GPS points is turned into map data. However, it does calculate the duration of each stop by subtracting the start time from the end time. The duration is then compared to a threshold to determine if it is a long stop. This is done in the `DerivedStop` class, which is returned by the `stops` function in the `map_api/router.py` file.",,,
+9ec57961,L03,Where does the web frontend attach the X-CSRF-Token header to outgoing API requests?,"web/src/lib/api-client.ts buildRequestInit sets X-CSRF-Token (except CSRF-exempt paths) using ensureCsrfToken, which caches/fetches the token from /api/v1/auth/csrf.","The web frontend attaches the X-CSRF-Token header to outgoing API requests in the `buildRequestInit` function, which is called in the `send` function.",,,
+69f1e008,I06,What is affected if LoginRateLimiter.consume changes the meaning of its boolean return value?,"LoginRateLimiter.consume and its only caller create_auth_router.activate_account, which returns 429 AUTH_RATE_LIMITED when consume returns False.","If `LoginRateLimiter.consume` changes the meaning of its boolean return value, it would affect the logic in the `activate_account` function in `src/gps_density/auth/router.py`. Specifically, the function would need to be updated to handle the new return value of `LoginRateLimiter.consume`.",,,
+36b6e29b,T05,Trace how an HTTP 429 from the GPS provider during reconciliation results in a provider-wide cooldown that delays later requests.,"EupfinClient._request_result raises RetryableEupfinError(429, retry_after from _parse_retry_after) -> ReconciliationWorker._apply_rate_limit_cooldown -> OperationsRepository.apply_provider_cooldown sets cooldown_until -> ProviderGate._reserve_request waits until cooldown_until.","The HTTP 429 error from the GPS provider during reconciliation results in a provider-wide cooldown by the following sequence of events:
+
+1. The `ProviderGate` class's `request_slot` method is called, which acquires a slot for a request.
+2. If the slot is not available, the `ProviderGate` class's `_acquire_slot` method is called, which attempts to acquire a slot by trying to acquire an advisory lock on a slot key.
+3. If the lock is not acquired, the `ProviderGate` class's `_acquire_slot` method sleeps for a specified amount of time (`_slot_poll_seconds`) before trying again.
+4. If the lock is acquired, the `ProviderGate` class's `_acquire_slot` method returns a connection and a lock key.
+5. The `ProviderGate` class's `request_slot` method then calls the `request_slot` method of the `ProviderGate` class's `_acquire_slot` method's connection.
+6. The `ProviderGate` class's `request_slot` method then calls the `request_slot` method of the `ProviderGate` class's `_acquire_slot` method's connection's session.
+7. The `ProviderGate` class's `request_slot` method then calls the `request_slot` method of the `ProviderGate` class's `_acquire_slot` method's connection's session's `get` method to retrieve the `ProviderRateState` object.
+8. If the `ProviderRateState` object is not found, the `ProviderGate` class's `request_slot` method raises a `RuntimeError`.
+9. If the `ProviderRateState` object is found, the `ProviderGate` class's `request_slot` method calls the `request_slot` method of the `ProviderGate` class's `_acquire_slot` method's connection's session's `with_for_update` method to lock the `ProviderRateState` object.
+10.",,,
+52588313,T07,"Trace how a request to activate an account with an emailed token is processed, including its rate limit.","create_auth_router.activate_account -> LoginRateLimiter.consume('activation', ip, limit 10 per 900 s) -> AccountService.activate (hashes the token) -> AccountRepository.activate_by_token.","The request to activate an account with an emailed token is processed through the following steps:
+
+1. **API Request**: The client sends a POST request to the `/api/v1/accounts/{accountId}/activate` endpoint with the token as a payload.
+
+2. **Rate Limiting**: The `activate_account` function in `src/gps_density/auth/router.py` checks the rate limit for the activation request using the `login_rate_limiter`. It uses the client's IP address to generate an identity hash and checks if the request is within the rate limit. If not, it raises a `429` error.
+
+3. **Token Verification**: If the rate limit is not exceeded, the function calls `account_service.activate` with the raw token. This service layer handles the actual activation logic, which may involve verifying the token and updating the account's status.
+
+4. **Error Handling**: If the activation fails due to an account failure, a `400` error is raised with the error code and message.
+
+5. **Success Response**: If the activation is successful, a `204` success response is returned.
+
+6. **Rate Limiting Success**: After the activation, the `record_success` method of the `login_rate_limiter` is called to update the rate limit tracking for the client's IP address.
+
+This process ensures that the activation request is rate-limited and that the account is activated only if the rate limit is not exceeded.",,,
+b442014b,T06,Trace how an account activation email is queued when an account is created and later delivered by the email worker.,AccountService.create_account -> AccountRepository.create_pending_account with an encrypted payload from OutboxPayloadCodec.encrypt -> EmailOutboxWorker.run_once -> EmailOutboxRepository.claim_next -> _build_message (OutboxPayloadCodec.decrypt) -> provider send -> EmailOutboxRepository.mark_sent.,"To trace how an account activation email is queued when an account is created and later delivered by the email worker, we need to follow the sequence of events from account creation to email delivery.
+
+1. **Account Creation**:
+   - The `resend_activation` method in the `accounts/repository.py` file is called when an account is created.
+   - This method creates a new `AccountActivationToken` and adds it to the database.
+   - It also creates a new `EmailOutbox` record with the `template` set to ""account_activation"".
+   - The `EmailOutbox` record is marked as `PENDING` and has an `encrypted_payload` set.
+
+2. **Email Worker Execution**:
+   - The `_run_email_worker` function in the `cli.py` file is called to start the email worker.
+   - The `run_once` method of the `EmailOutboxWorker` class is called to process the next pending email.
+   - The `claim_next` method of the `EmailOutboxRepository` class is called to claim the next pending email for processing.
+   - The `build_message` method of the `EmailOutboxWorker` class is called to build the email message from the `EmailOutbox` record.
+   - The `send` method of the `SMTPMailProvider` class is called to send the email message.
+   - If the email is successfully sent, the `mark_sent` method of the `EmailOutboxRepository` class is called to mark the `EmailOutbox` record as `SENT`.
+
+3. **Email Delivery**:
+   - The `mark_sent` method of the `EmailOutboxRepository` class updates the `EmailOutbox` record to mark it as `SENT`.
+   - The `EmailOutboxWorker` class logs the delivery of the email.
+
+In summary, an account activation email is queued when an account is created and later delivered by the email worker through the following sequence of",,,
+7ad4be95,I03,Which workers are affected if ProviderGate.request_slot changes how it acquires a provider slot?,"request_slot and the workers that wrap provider calls in it: ReconciliationWorker._run_once, FleetSyncRequestProcessor.run_once, LiveWorker.run_once, SchedulerTick.run_once.","ProviderGate.request_slot changes how it acquires a provider slot, which affects the following workers:
+
+- MapWorker
+- ReconciliationWorker
+- LiveWorker",,,
+b3631894,I01,"If the signature of hash_token changes, which functions must be updated?","hash_token and its callers: AccountService.create_account, AccountService.activate, AccountService.resend_activation, LoginRateLimiter.identity_hash, LoginRateLimiter.consume, AuthService._token_hash.","If the signature of `hash_token` changes, the following functions must be updated:
+
+- `LoginRateLimiter.identity_hash`
+- `LoginRateLimiter.consume`
+- `AccountService._token_hash`
+- `AccountService._principal`
+- `AccountService._raise_invalid_credentials`",,,
+d5ea8ba4,H02,How does LoginRateLimiter.record_failure decide to block an IP address?,Under an advisory lock it increments failure_count within login_window_seconds (resetting to 1 when the window expired) and sets blocked_until = now + login_lock_seconds once failure_count >= login_max_failures.,LoginRateLimiter.record_failure blocks an IP address by setting the blocked_until attribute of the AuthLoginRateLimit object to the current time plus the login_lock_seconds setting.,,,
+066a14fa,H07,How are long stops of a vehicle detected when a day of GPS points is turned into map data?,"derive_vehicle_day walks time-ordered point pairs classified by classify_pair; stationary pairs accumulate in a _StopAccumulator; a stop is kept only if it lasts at least LONG_STOP_BREAK_MINUTES (30 min), positioned at the average coordinate; driver changes break routes and stops.","The code detects long stops of a vehicle by checking if the duration of a stop is greater than or equal to a specified minimum duration in minutes. This is done in the `derive_vehicle_day` function, which processes a list of GPS points for a vehicle on a specific date. The function iterates through the points, calculates the duration of each stop, and appends a `DerivedStop` object to the `stops` list if the stop duration meets the criteria.",,,
+b68ca076,H08,"What does the backend check before accepting a state-changing request, to protect against cross-site request forgery?","CsrfOriginMiddleware.dispatch: for unsafe methods, rejects an Origin not in the allowed list (SECURITY_ORIGIN_INVALID), then unless the path is exempt requires the haft_csrf cookie to equal the X-CSRF-Token header (constant-time compare), else SECURITY_CSRF_INVALID.",The backend checks the `X-CSRF-Token` header in the request to ensure it matches the `haft_csrf` cookie before accepting a state-changing request.,,,
+cbe6a68d,T01,Trace a login request from the HTTP endpoint down to password verification. Which functions are involved?,"create_auth_router.login -> _login_with_rate_limit (IP block check, record failure/success) -> AuthService.login -> verify_password (argon2) and repository.record_login_failure on a wrong password.","The functions involved in tracing a login request from the HTTP endpoint down to password verification are:
+
+- `login` in `src/gps_density/auth/router.py`
+- `_login_with_rate_limit` in `src/gps_density/auth/router.py`
+- `login` in `src/gps_density/auth/service.py`
+- `verify_password` in `src/gps_density/core/security.py`",,,
+9ea2a565,H03,"How does the GPS provider client classify HTTP and API errors into retryable, fatal and job-level errors?","Network errors, HTTP 429 and 5xx -> RetryableEupfinError (with Retry-After); 401/403 -> FatalEupfinError; other non-2xx or malformed payload -> JobEupfinError; API status 4 -> fatal, status 2 -> retryable, other non-1 -> job error.","The GPS provider client classifies HTTP and API errors into retryable, fatal, and job-level errors by using the `RetryableEupfinError`, `FatalEupfinError`, and `ApiClientError` classes respectively. The `RetryableEupfinError` class is used for transient failures that may succeed on a later attempt, the `FatalEupfinError` class is used for configuration or account failures that should stop the run, and the `ApiClientError` class is used for all other errors.",,,
+6e83485d,L06,Where is the Retry-After header returned by the GPS provider parsed?,"eupfin/api.py _parse_retry_after: accepts seconds or an HTTP date (converted to seconds from now, UTC assumed), never negative, None if unparsable.","The Retry-After header returned by the GPS provider is parsed in the `gps_density/eupfin/api.py` file, specifically in the `_parse_retry_after` function.",,,
+409617d2,I06,What is affected if LoginRateLimiter.consume changes the meaning of its boolean return value?,"LoginRateLimiter.consume and its only caller create_auth_router.activate_account, which returns 429 AUTH_RATE_LIMITED when consume returns False.","If `LoginRateLimiter.consume` changes the meaning of its boolean return value, it would affect the logic in the calling code that depends on the return value to determine whether a login attempt was successful or not. This could lead to incorrect behavior in the application, such as allowing unauthorized access or failing to block users after a certain number of failed login attempts.",,,
+a8a2dc44,H03,"How does the GPS provider client classify HTTP and API errors into retryable, fatal and job-level errors?","Network errors, HTTP 429 and 5xx -> RetryableEupfinError (with Retry-After); 401/403 -> FatalEupfinError; other non-2xx or malformed payload -> JobEupfinError; API status 4 -> fatal, status 2 -> retryable, other non-1 -> job error.","The GPS provider client classifies HTTP and API errors into retryable, fatal, and job-level errors by checking the HTTP status code and raising the appropriate exception. Specifically, it uses the `RetryableEupfinError`, `FatalEupfinError`, and `JobEupfinError` classes to handle different types of errors. The `RetryableEupfinError` is raised for transient failures that may succeed on a later attempt, the `FatalEupfinError` is raised for configuration or account failures that should stop the run, and the `JobEupfinError` is raised for non-retryable failures limited to one ingestion job.",,,
+3b93d160,I07,"If normalize_driver changes how blank driver names are handled, which map derivation code is affected?","normalize_driver and its users in map_api/derive.py: _pair_dict and derive_vehicle_day (driver stats, driver-boundary breaks).","The map derivation code affected by changes in how blank driver names are handled is in the `derive_vehicle_day` function, which is located at `src/gps_density/map_api/derive.py` lines 159-250.",,,
+68c20f7d,H08,"What does the backend check before accepting a state-changing request, to protect against cross-site request forgery?","CsrfOriginMiddleware.dispatch: for unsafe methods, rejects an Origin not in the allowed list (SECURITY_ORIGIN_INVALID), then unless the path is exempt requires the haft_csrf cookie to equal the X-CSRF-Token header (constant-time compare), else SECURITY_CSRF_INVALID.",The backend checks for a CSRF token in the request body before accepting a state-changing request.,,,
+de04aee1,L05,"Which code decides whether the dashboard reports the automation as healthy, warning or critical?","dashboard/policy.py automation_health: critical if automation enabled and no online worker; warning if disabled or any offline worker, retry/stale vehicle or recent error; otherwise healthy.","The code that decides whether the dashboard reports the automation as healthy, warning, or critical is the `automation_health` function in the `policy.py` file.",,,
+51104d17,I03,Which workers are affected if ProviderGate.request_slot changes how it acquires a provider slot?,"request_slot and the workers that wrap provider calls in it: ReconciliationWorker._run_once, FleetSyncRequestProcessor.run_once, LiveWorker.run_once, SchedulerTick.run_once.","The workers affected by changes to `ProviderGate.request_slot` are:
+
+- `ReconciliationWorker`
+- `LiveWorker`
+- `BackfillWorker`",,,
+88693802,I06,What is affected if LoginRateLimiter.consume changes the meaning of its boolean return value?,"LoginRateLimiter.consume and its only caller create_auth_router.activate_account, which returns 429 AUTH_RATE_LIMITED when consume returns False.","If `LoginRateLimiter.consume` changes the meaning of its boolean return value, it would affect the logic in the `useAccounts` function in `web/src/features/admin/accounts/use-accounts.ts`. The `useAccounts` function uses the return value of `LoginRateLimiter.consume` to determine whether to reload the account list. If the return value changes, the `useAccounts` function would need to be updated to handle the new meaning of the boolean return value.",,,
+5c59e9fa,L06,Where is the Retry-After header returned by the GPS provider parsed?,"eupfin/api.py _parse_retry_after: accepts seconds or an HTTP date (converted to seconds from now, UTC assumed), never negative, None if unparsable.",The Retry-After header returned by the GPS provider is parsed in the `get_history` method of the `EupfinClient` class. This method is called in the `claim_history` method of the `ReconciliationWorker` class.,,,
+61014f00,L08,Which method puts backfill jobs back into retry when the worker holding them stopped renewing its lease?,eupfin/repository.py EupfinRepository.recover_expired_jobs: RUNNING jobs with lease_expires_at <= now become RETRY with next_retry_at=now and last_error 'Worker lease expired'.,The method that puts backfill jobs back into retry when the worker holding them stopped renewing its lease is `_schedule_retry` in the `BackfillWorker` class.,,,
+52a74a6c,L02,Which function splits a requested date range into daily windows in Vietnam local time?,eupfin/windows.py build_daily_windows: one DailyWindow per day from midnight to next midnight in Asia/Ho_Chi_Minh; raises if from_date > to_date.,The function that splits a requested date range into daily windows in Vietnam local time is `build_daily_windows` in the `src/gps_density/eupfin/windows.py` file.,,,
+0c8ef07a,H06,When is an outbound email marked as permanently failed instead of being retried?,"On a PermanentMailError, or when a retryable error happens and attempt_count >= max_attempts (_retry_or_fail); otherwise mark_retry with exponential backoff.","When an outbound email fails and cannot be retried due to a permanent error, it is marked as permanently failed. This is determined in the `run_once` method of the `EmailOutboxWorker` class, where a `PermanentMailError` is caught and the `mark_failed` method of the `EmailOutboxRepository` is called with the `status` set to `EmailOutboxStatus.FAILED`.",,,
+8111f3f7,H05,How are requests to the GPS provider throttled and spaced out across all workers?,"ProviderGate.request_slot takes one of N Postgres advisory-lock slots (N = configured max concurrency, capped), reserves a time = max(now, next_request_at, cooldown_until), advances next_request_at by the minimum spacing, sleeps until the reservation, and refuses when the circuit is open.",The requests to the GPS provider are throttled and spaced out across all workers using the `_effective_concurrency` method in the `Provider` class. This method calculates the effective concurrency based on the provider's maximum concurrency setting and the maximum concurrency cap set in the operations configuration.,,,
+aab6d4af,L07,Where does the browser open the server-sent events connection used for live updates?,"web/src/app/live-updates.tsx LiveUpdatesProvider creates an EventSource to /api/v1/live/stream with credentials and listens for ready, vehicles_changed and operations_changed.","The browser opens the server-sent events connection used for live updates in the `LiveUpdatesProvider` component, which is defined in `web/src/app/live-updates.tsx`. The connection is established using the `EventSource` constructor in the `connect` function, which is called when the `LiveUpdatesProvider` component mounts. The connection is opened to the `/api/v1/live/stream` endpoint with the `withCredentials` option set to `true`.",,,
+a1501ddc,H06,When is an outbound email marked as permanently failed instead of being retried?,"On a PermanentMailError, or when a retryable error happens and attempt_count >= max_attempts (_retry_or_fail); otherwise mark_retry with exponential backoff.","An outbound email is marked as permanently failed instead of being retried when a `PermanentMailError` is raised during the sending process. This typically occurs when there is a problem with the SMTP server, such as a TLS issue or a server refusing to accept the email. The `PermanentMailError` is raised in the `SMTPMailProvider` class, which handles the sending of emails.",,,
+c082a112,H05,How are requests to the GPS provider throttled and spaced out across all workers?,"ProviderGate.request_slot takes one of N Postgres advisory-lock slots (N = configured max concurrency, capped), reserves a time = max(now, next_request_at, cooldown_until), advances next_request_at by the minimum spacing, sleeps until the reservation, and refuses when the circuit is open.",The requests to the GPS provider are throttled and spaced out across all workers by the `_effective_concurrency` method in the `Provider` class. This method calculates the effective concurrency based on the provider's maximum concurrency setting and the maximum concurrency cap. It also checks if the provider's circuit is open and raises an error if it is.,,,
+ffa3671d,T01,Trace a login request from the HTTP endpoint down to password verification. Which functions are involved?,"create_auth_router.login -> _login_with_rate_limit (IP block check, record failure/success) -> AuthService.login -> verify_password (argon2) and repository.record_login_failure on a wrong password.","The functions involved in tracing a login request from the HTTP endpoint down to password verification are:
+
+- `login` in `src/gps_density/auth/service.py`
+- `verify_password` in `src/gps_density/auth/service.py`
+- `find_user_for_login` in `src/gps_density/auth/repository.py`",,,
+7bccd899,T04,Trace how a change in the database reaches the browser as a live update event.,"LiveSampler._run loops sample_once, which compares topic fingerprints and pushes changed topics into subscriber queues; create_live_router.stream.events turns them into SSE events; LiveUpdatesProvider's EventSource bumps vehicles/operations revisions.","The database change reaches the browser as a live update event through the following sequence of events:
+
+1. **Database Change**: A change occurs in the database, such as a new vehicle or operation being added.
+
+2. **Audit Event Creation**: The database change triggers the creation of a `SecurityAuditEvent` in the `SecurityAuditEvent` table. This event includes details about the change, such as the action, target type, target ID, and changes made.
+
+3. **Audit Event Storage**: The `SecurityAuditEvent` is stored in the database using the `SecurityAuditEventRepository` class, which adds the event to the session and commits the transaction.
+
+4. **Event Source**: The `LiveUpdatesProvider` component listens for changes in the `SecurityAuditEvent` table. When a change is detected, it triggers the `connect` function, which creates an `EventSource` to listen for updates from the server.
+
+5. **Event Source Connection**: The `EventSource` connects to the server at the `/api/v1/live/stream` endpoint with `withCredentials: true`.
+
+6. **Event Handling**: When the server sends a `ready` event, it indicates that the connection is established and the client can start receiving updates. The `ready` event also includes the current `vehiclesRevision` and `operationsRevision`.
+
+7. **Event Reception**: The `EventSource` listens for `vehicles_changed` and `operations_changed` events. When these events are received, the client updates the `LiveUpdates` state with the new revision numbers.
+
+8. **State Update**: The `LiveUpdates` state is updated to reflect the new revision numbers, which triggers a re-render of the components that depend on the `LiveUpdates` context.
+
+9. **Component Re-rendering**: The `MapPage` and `OperationsPage` components re-render with the updated `LiveUpdates` state, which includes the new revision numbers.
+
+10. **Message Passing**: The `Map",,,
+4aa501a4,I02,Which code is affected if build_daily_windows starts returning UTC day windows instead of Vietnam-time windows?,"build_daily_windows and every caller: EupfinRepository.claim_next_job/earliest_retry_at/_date_bounds, BackfillService.run, MapBuildRepository.load_source_points/replace_vehicle_day, MapQueries.summary/_point_parameters, CommandRepository._create_run/_request_map_refresh, OperationsRepository.schedule_daily_reconciliation/_enqueue_vehicle_lookback/_enqueue_reconciliation_gap.","The code affected by changing `build_daily_windows` to return UTC day windows instead of Vietnam-time windows is:
+
+- `src/gps_density/map_api/build_repository.py L249-271`
+- `src/gps_density/map_api/build_repository.py L470-485`
+- `src/gps_density/map_api/builder.py L75-75`
+
+These functions use `build_daily_windows` to determine the date range for querying GPS points, marking build completion, and listing jobs, respectively.",,,
+3f7fc90f,T07,"Trace how a request to activate an account with an emailed token is processed, including its rate limit.","create_auth_router.activate_account -> LoginRateLimiter.consume('activation', ip, limit 10 per 900 s) -> AccountService.activate (hashes the token) -> AccountRepository.activate_by_token.","The request to activate an account with an emailed token is processed through the following steps:
+
+1. **API Request**: The client sends a POST request to `/api/v1/accounts/{accountId}/activate` with the token as a JSON body.
+
+2. **Rate Limiting**: The `activate_account` function in `router.py` checks if the request is within the rate limit for activation. It uses the `login_rate_limiter` to consume a ""activation"" rate limit for the client's IP address.
+
+3. **Account Activation**: If the rate limit is not exceeded, the `activate` function in `service.py` is called with the raw token. This function checks if the token is valid and not expired, and then calls `activate_by_token` in `repository.py` to activate the account.
+
+4. **Repository Layer**: `activate_by_token` in `repository.py` retrieves the account token from the database, checks its validity, and updates the account status to `ACTIVE`. It also revokes any other activation tokens for the user and cancels any pending activation emails.
+
+5. **Audit Logging**: After updating the account, `activate_by_token` logs the activation event using `add_audit` in `repository.py`.
+
+6. **Response**: The `activate_account` function returns a 204 No Content response to the client.
+
+This process ensures that the activation request is processed securely and efficiently, with rate limiting to prevent abuse.",,,
+8f92468d,T03,How does a 401 response in the web app lead to a session refresh and a retried request?,apiRequest sees 401 -> refreshSession (single in-flight promise) -> performRefresh POSTs /api/v1/auth/refresh -> backend create_auth_router.refresh rotates tokens -> apiRequest retries the original request once.,"A 401 response in the web app leads to a session refresh and a retried request through the following sequence of functions and classes:
+
+1. `apiRequest` in `web/src/lib/api-client.ts` checks if the response status is 401 and if the method is refreshable. If so, it calls `refreshSession`.
+
+2. `refreshSession` checks if `refreshInFlight` is null. If not, it returns the existing promise. If null, it sets `refreshInFlight` to the result of `performRefresh().finally(() => { refreshInFlight = null; })`.
+
+3. `performRefresh` sends a POST request to the refresh path and checks if the response status is 401. If so, it clears the CSRF token.
+
+4. If the response status is not 401, it returns the response.ok value.
+
+5. If the response status is 401, it clears the CSRF token and returns false.
+
+6. `apiRequest` then retries the original request using the updated CSRF token if the response status is 401 and the method is refreshable.",,,
+edac751f,L08,Which method puts backfill jobs back into retry when the worker holding them stopped renewing its lease?,eupfin/repository.py EupfinRepository.recover_expired_jobs: RUNNING jobs with lease_expires_at <= now become RETRY with next_retry_at=now and last_error 'Worker lease expired'.,The method that puts backfill jobs back into retry when the worker holding them stopped renewing its lease is `_schedule_retry` in the `BackfillWorker` class.,,,
+cfe7d81a,H02,How does LoginRateLimiter.record_failure decide to block an IP address?,Under an advisory lock it increments failure_count within login_window_seconds (resetting to 1 when the window expired) and sets blocked_until = now + login_lock_seconds once failure_count >= login_max_failures.,LoginRateLimiter.record_failure blocks an IP address by setting the blocked_until attribute of the AuthLoginRateLimit object to the current time plus the login_lock_seconds setting.,,,
+df7d2b5f,T08,Trace how the dashboard endpoint builds its list of vehicles that need attention.,"create_dashboard_router.dashboard -> DashboardQueries.snapshot -> DashboardQueries._attention_vehicles -> attention_reason per vehicle, sorted by ATTENTION_PRIORITY.","The dashboard endpoint builds its list of vehicles that need attention by calling the `list_vehicles` method from the `VehicleRepository` class. This method queries the database for all active vehicles and returns them as a list of `VehicleSummary` objects. The `list_vehicles` method uses a query that filters for active vehicles and sorts them by plate number and ID. The `VehicleSummary` objects are then passed to the `attention_vehicles` method from the `GpsDensityDashboard` class, which adds an `attention_reason` field to each vehicle based on its sync status and age. The `attention_vehicles` method sorts the vehicles by priority, with vehicles that need attention first, and returns the top `limit` vehicles.",,,
+b37e777a,T07,"Trace how a request to activate an account with an emailed token is processed, including its rate limit.","create_auth_router.activate_account -> LoginRateLimiter.consume('activation', ip, limit 10 per 900 s) -> AccountService.activate (hashes the token) -> AccountRepository.activate_by_token.","The request to activate an account with an emailed token is processed through the following steps:
+
+1. **API Request**: The client sends a POST request to `/api/v1/accounts/{accountId}/activation-email` with the `accountId` as a parameter.
+
+2. **API Request Handling**: The `sendAccountActivation` function in `web/src/features/admin/admin-api.ts` is called, which makes a POST request to the server.
+
+3. **Rate Limiting**: The `activate_account` function in `src/gps_density/auth/router.py` checks if the request is within the rate limit for activation. It uses the `login_rate_limiter` to consume a token for the ""activation"" rate limit.
+
+4. **Account Activation**: If the rate limit is not exceeded, the `activate_account` function calls the `activate` method in `src/gps_density/accounts/service.py` with the `raw_token` as a parameter.
+
+5. **Token Validation**: The `activate` method in `src/gps_density/accounts/service.py` checks if the `raw_token` is valid. If not, it raises an `AccountFailure`.
+
+6. **Token Hashing**: If the token is valid, it hashes the token using `hash_token` with the `_token_pepper` and calls the `activate_by_token` method in `src/gps_density/accounts/repository.py` with the hashed token and the current time.
+
+7. **Account Activation by Token**: The `activate_by_token` method in `src/gps_density/accounts/repository.py` checks if the token is valid (not used, not revoked, not expired, and associated with a pending activation user). If all checks pass, it updates the token's `used_at` field, sets the user's status to `ACTIVE`, and sets the user's `activated_at` field to the current time.
+
+8. **Audit Logging**: The `activate_by_token` method logs the activation action in the audit log using the `_add",,,
+6bb33ce0,H01,What happens when a refresh token that has already been rotated is presented again?,"Reuse detection: rotate_refresh sees a non-ACTIVE token, revokes the whole session family (_revoke_family), writes an auth.refresh.reuse audit event and returns 'reused'; AuthService.refresh raises AUTH_REFRESH_REUSED (401).","When a refresh token that has already been rotated is presented again, the following actions occur:
+
+1. The `rotate_refresh` method is called with the old token hash and new token hashes.
+2. The method checks if the old token exists and is active.
+3. If the old token is not found or is not active, the method returns a `RotationResult` with the status ""invalid"".
+4. If the old token is active, the method checks if the token has expired, is idle expired, or has an absolute expiration.
+5. If any of these conditions are met, the method revokes the family of tokens and returns a `RotationResult` with the status ""expired"".
+6. If the token is not revoked, the method checks if the token has been revoked.
+7. If the token has been revoked, the method revokes the family of tokens and returns a `RotationResult` with the status ""invalid"".
+8. If the token is not revoked, the method retrieves the user associated with the token.
+9. If the user is not found or is not active, the method revokes the family of tokens and returns a `RotationResult` with the status ""invalid"".
+10. If the user is active, the method calculates the refresh and access expiration times.
+11. If the token has been consumed, the method returns a `RotationResult` with the status ""invalid"".
+12. If the token has not been consumed, the method creates a new refresh token, updates the old token, and the auth session, and returns a `RotationResult` with the status ""rotated"".",,,
+4b79441d,L02,Which function splits a requested date range into daily windows in Vietnam local time?,eupfin/windows.py build_daily_windows: one DailyWindow per day from midnight to next midnight in Asia/Ho_Chi_Minh; raises if from_date > to_date.,The function that splits a requested date range into daily windows in Vietnam local time is `build_daily_windows`.,,,
+0ccbbcd9,L08,Which method puts backfill jobs back into retry when the worker holding them stopped renewing its lease?,eupfin/repository.py EupfinRepository.recover_expired_jobs: RUNNING jobs with lease_expires_at <= now become RETRY with next_retry_at=now and last_error 'Worker lease expired'.,The method that puts backfill jobs back into retry when the worker holding them stopped renewing its lease is `_schedule_retry` in `src/gps_density/operations/backfill_worker.py`.,,,
+68c704a3,T03,How does a 401 response in the web app lead to a session refresh and a retried request?,apiRequest sees 401 -> refreshSession (single in-flight promise) -> performRefresh POSTs /api/v1/auth/refresh -> backend create_auth_router.refresh rotates tokens -> apiRequest retries the original request once.,"A 401 response in the web app leads to a session refresh and a retried request through the following sequence of events:
+
+1. The `apiRequest` function checks if the response status is 401 and if the method is in the `REFRESHABLE_METHODS` set and the path is not in the `REFRESH_EXEMPT_PATHS` set.
+2. If these conditions are met, it calls the `refreshSession` function.
+3. The `refreshSession` function checks if `refreshInFlight` is null. If it is, it sets `refreshInFlight` to the result of `performRefresh()`.
+4. `performRefresh` sends a POST request to the refresh endpoint (`AUTH_ROOT}/refresh`).
+5. If the response status is 401, it clears the CSRF token.
+6. If the response is successful, it sets `refreshInFlight` to the result of `send(path, options)`.
+7. The `apiRequest` function then retries the original request using the updated response.
+
+This process ensures that if a 401 response is received, the session is refreshed and the request is retried, potentially resolving the authentication issue.",,,
+679a3bf0,I01,"If the signature of hash_token changes, which functions must be updated?","hash_token and its callers: AccountService.create_account, AccountService.activate, AccountService.resend_activation, LoginRateLimiter.identity_hash, LoginRateLimiter.consume, AuthService._token_hash.","The functions that must be updated if the signature of `hash_token` changes are:
+
+- `_token_hash` in `src/gps_density/auth/service.py`
+- `_principal` in `src/gps_density/auth/service.py`",,,
+5b3bb21f,H04,How is the estimated remaining time of a running backfill computed for the dashboard?,"estimate_eta_seconds = round(elapsed / completed_jobs * remaining_jobs); returns None when elapsed < 0, no job completed yet, or nothing remains. Used by DashboardQueries._active_run.",The estimated remaining time of a running backfill is computed by subtracting the start time from the current time and converting the result to milliseconds. This is done in the `dashboard` function of the `dashboard/router.py` file.,,,
+24954893,I01,"If the signature of hash_token changes, which functions must be updated?","hash_token and its callers: AccountService.create_account, AccountService.activate, AccountService.resend_activation, LoginRateLimiter.identity_hash, LoginRateLimiter.consume, AuthService._token_hash.","If the signature of `hash_token` changes, the following functions must be updated:
+
+- `auth.service._token_hash`
+- `auth.repository.rotate_refresh`
+- `auth.rate_limit.identity_hash`
+- `accounts.service.activate`
+- `accounts.service.resend_activation`
+- `auth.service.logout`",,,
+59b75193,T03,How does a 401 response in the web app lead to a session refresh and a retried request?,apiRequest sees 401 -> refreshSession (single in-flight promise) -> performRefresh POSTs /api/v1/auth/refresh -> backend create_auth_router.refresh rotates tokens -> apiRequest retries the original request once.,"A 401 response in the web app leads to a session refresh and a retried request through the following sequence of events:
+
+1. The `logout` function in `web/src/features/auth/auth-api.ts` is called.
+2. The `logout` function sends a POST request to the `/api/v1/auth/logout` endpoint.
+3. If the response status is 401, the `clearCsrfToken` function is called to clear the CSRF token.
+4. The `refresh` function in `web/src/features/auth/auth-api.ts` is called.
+5. The `refresh` function sends a POST request to the `/api/v1/auth/refresh` endpoint.
+6. If the response status is 401, the `clearCsrfToken` function is called to clear the CSRF token.
+7. The `refresh` function returns the response.
+8. The `logout` function catches any errors and calls `clearCsrfToken` if the error is an `ApiClientError` with a status of 401.
+9. The `logout` function returns the response.
+
+This sequence of events ensures that if a 401 response is received, the CSRF token is cleared and a new session is refreshed, allowing the user to retry the request.",,,
+afde8ea5,I07,"If normalize_driver changes how blank driver names are handled, which map derivation code is affected?","normalize_driver and its users in map_api/derive.py: _pair_dict and derive_vehicle_day (driver stats, driver-boundary breaks).","The map derivation code affected by changes to `normalize_driver` is in the `derive_vehicle_day` function, which is located in `src/gps_density/map_api/derive.py` at lines 203-250.",,,
+a2f59e6b,L02,Which function splits a requested date range into daily windows in Vietnam local time?,eupfin/windows.py build_daily_windows: one DailyWindow per day from midnight to next midnight in Asia/Ho_Chi_Minh; raises if from_date > to_date.,The function that splits a requested date range into daily windows in Vietnam local time is `build_daily_windows` in the `gps_density/eupfin/windows.py` file.,,,
+5043f388,I04,"If open_provider_circuit is removed from the operations repository, which error-handling code breaks?","OperationsRepository.open_provider_circuit is called on fatal provider errors by ReconciliationWorker._run_once, FleetSyncRequestProcessor.run_once, LiveWorker.run_once and SchedulerTick.run_once.","If `open_provider_circuit` is removed from the operations repository, the error-handling code in the `fleet_sync.py` file will break. Specifically, the `open_provider_circuit` method is called in the `handle_fatal_error` and `handle_job_error` functions within the `fleet_sync.py` file. These functions are responsible for handling fatal and job errors, respectively, and they rely on the `open_provider_circuit` method to open the provider circuit and record the error. Without this method, the error handling code will not be able to open the provider circuit and record the error, which could lead to issues in the system.",,,
+9899eacb,T08,Trace how the dashboard endpoint builds its list of vehicles that need attention.,"create_dashboard_router.dashboard -> DashboardQueries.snapshot -> DashboardQueries._attention_vehicles -> attention_reason per vehicle, sorted by ATTENTION_PRIORITY.","The dashboard endpoint builds its list of vehicles that need attention by calling the `_serialize_snapshot` method in the `gps_density.dashboard.queries` module. This method takes in several parameters, including `observed_at`, `settings`, `vehicles`, `workers`, `queues`, `active_run`, `map_state`, `errors`, and `attention`. The `attention` parameter is a list of dictionaries, where each dictionary represents a vehicle and its attention reason. The method then sorts the list of vehicles based on their attention reason, sync status, GPS age, and plate number. The sorted list is then returned.",,,
+37abb0f7,T08,Trace how the dashboard endpoint builds its list of vehicles that need attention.,"create_dashboard_router.dashboard -> DashboardQueries.snapshot -> DashboardQueries._attention_vehicles -> attention_reason per vehicle, sorted by ATTENTION_PRIORITY.","The dashboard endpoint builds its list of vehicles that need attention by calling the `_attention_vehicles` method from the `DashboardQueries` class. This method takes a list of vehicle dictionaries and a `stale_after_seconds` parameter, and returns a list of dictionaries containing the vehicle's plate number, reason, sync status, sync age, and GPS age. The method uses the `attention_reason` function to determine the reason for each vehicle's attention.",,,
+8e12a4af,L08,Which method puts backfill jobs back into retry when the worker holding them stopped renewing its lease?,eupfin/repository.py EupfinRepository.recover_expired_jobs: RUNNING jobs with lease_expires_at <= now become RETRY with next_retry_at=now and last_error 'Worker lease expired'.,The method that puts backfill jobs back into retry when the worker holding them stopped renewing its lease is `recover_expired_jobs` in the `EupfinRepository` class. This method is called by the `BackfillWorker` class when it needs to recover expired jobs.,,,
+446cb236,H01,What happens when a refresh token that has already been rotated is presented again?,"Reuse detection: rotate_refresh sees a non-ACTIVE token, revokes the whole session family (_revoke_family), writes an auth.refresh.reuse audit event and returns 'reused'; AuthService.refresh raises AUTH_REFRESH_REUSED (401).","When a refresh token that has already been rotated is presented again, the `refresh` method in the `auth/service.py` file will raise an `AuthFailure` with the code ""AUTH_REFRESH_REUSED"". This indicates that the refresh token has been used to generate a new access token and refresh token, and the old refresh token has been marked as consumed.",,,
+ca8708ae,H05,How are requests to the GPS provider throttled and spaced out across all workers?,"ProviderGate.request_slot takes one of N Postgres advisory-lock slots (N = configured max concurrency, capped), reserves a time = max(now, next_request_at, cooldown_until), advances next_request_at by the minimum spacing, sleeps until the reservation, and refuses when the circuit is open.","The requests to the GPS provider are throttled and spaced out across all workers using the `ProviderGate` class in the `src/gps_density/operations/provider.py` file. The `ProviderGate` class manages the concurrency and spacing of requests to the GPS provider by acquiring and releasing slots. The `request_slot` method is a context manager that acquires a slot, reserves a request, and then waits if necessary before yielding control to the caller. The `_acquire_slot` method attempts to acquire a slot by trying to acquire a lock on a slot key using `pg_try_advisory_lock`. If the lock is acquired, the method returns the connection and the lock key. If the lock is not acquired, the method retries after a specified slot poll interval. The `_effective_concurrency` method determines the effective concurrency by considering the provider's maximum concurrency setting and the maximum concurrency cap.",,,
+d5bafa8b,T07,"Trace how a request to activate an account with an emailed token is processed, including its rate limit.","create_auth_router.activate_account -> LoginRateLimiter.consume('activation', ip, limit 10 per 900 s) -> AccountService.activate (hashes the token) -> AccountRepository.activate_by_token.","The request to activate an account with an emailed token is processed through the following steps:
+
+1. **Rate Limiting**: The request is checked against the login rate limit using the `consume` method of the `LoginRateLimiter` class. This method checks if the client IP has exceeded the allowed number of requests within a specified window of time. If the limit is exceeded, an `ApiError` is raised with a 429 status code and a message indicating that the user has exceeded the rate limit.
+
+2. **Token Validation**: The `activate_account` function checks if the `token` parameter is provided in the request. If not, an `ApiError` is raised with a 401 status code and a message indicating that the authentication is required.
+
+3. **Account Activation**: If the token is valid, the `activate` method of the `AccountService` class is called. This method checks if the token is valid, has not been used or revoked, and has not expired. If all checks pass, the account is activated by updating the user's status to `ACTIVE` and setting the `activated_at` timestamp.
+
+4. **Error Handling**: If any of the checks fail, an `AccountFailure` exception is raised, which is caught and an `ApiError` is raised with a 400 status code and a message indicating the specific error.
+
+5. **Response**: If the account is activated successfully, a 204 status code is returned, indicating that the request was successful without any content.",,,
+d5b8e79d,H04,How is the estimated remaining time of a running backfill computed for the dashboard?,"estimate_eta_seconds = round(elapsed / completed_jobs * remaining_jobs); returns None when elapsed < 0, no job completed yet, or nothing remains. Used by DashboardQueries._active_run.","The estimated remaining time of a running backfill is computed by the `estimate_eta_seconds` function in the `src/gps_density/dashboard/policy.py` file. This function takes the elapsed time, the number of completed jobs, and the total number of jobs as input and returns the estimated time in seconds until the backfill is completed.",,,
+0c9bff31,I03,Which workers are affected if ProviderGate.request_slot changes how it acquires a provider slot?,"request_slot and the workers that wrap provider calls in it: ReconciliationWorker._run_once, FleetSyncRequestProcessor.run_once, LiveWorker.run_once, SchedulerTick.run_once.","The workers affected if `ProviderGate.request_slot` changes how it acquires a provider slot are:
+
+1. `FleetSyncRequestProcessor`
+2. `Scheduler`
+3. `BackfillWorker`",,,
+33b814ac,L04,Where is the exponential backoff delay for retrying failed outbound emails computed?,"mail/service.py email_backoff_seconds: min(3600, 30*2^(attempt-1)) seconds with +/-20% random jitter.","The exponential backoff delay for retrying failed outbound emails is computed in the `_backoff_seconds` function, which is defined in the `src/gps_density/mail/service.py` file. This function takes the `attempt_count` as an argument and returns a delay based on the formula `min(3600.0, 30.0 * (2 ** max(0, attempt_count - 1))) * random.uniform(0.8, 1.2)`.",,,
+2f9a4d8e,I02,Which code is affected if build_daily_windows starts returning UTC day windows instead of Vietnam-time windows?,"build_daily_windows and every caller: EupfinRepository.claim_next_job/earliest_retry_at/_date_bounds, BackfillService.run, MapBuildRepository.load_source_points/replace_vehicle_day, MapQueries.summary/_point_parameters, CommandRepository._create_run/_request_map_refresh, OperationsRepository.schedule_daily_reconciliation/_enqueue_vehicle_lookback/_enqueue_reconciliation_gap.","The code affected by changing `build_daily_windows` to return UTC day windows instead of Vietnam-time windows is in the `build_repository.py` file, specifically in the `load_source_points` method. This method uses `build_daily_windows` to determine the date range for querying GPS points, and if the date range is in UTC, it will use UTC time instead of Vietnam time.",,,
+62049b41,I07,"If normalize_driver changes how blank driver names are handled, which map derivation code is affected?","normalize_driver and its users in map_api/derive.py: _pair_dict and derive_vehicle_day (driver stats, driver-boundary breaks).","The code affected by changes to `normalize_driver` is in the `derive.py` file, specifically in the `from_pair` method of the `_RoutePart` class.",,,
+af734895,L07,Where does the browser open the server-sent events connection used for live updates?,"web/src/app/live-updates.tsx LiveUpdatesProvider creates an EventSource to /api/v1/live/stream with credentials and listens for ready, vehicles_changed and operations_changed.","The browser opens the server-sent events connection used for live updates in the `LiveUpdatesProvider` component, which is defined in `web/src/app/live-updates.tsx`. The connection is established using the `EventSource` constructor in the `connect` function, which is called when the user is authenticated and has the necessary permissions to view the map or operations. The connection is closed when the user is no longer authenticated or when the document visibility state is ""hidden"".",,,
+3214f695,L07,Where does the browser open the server-sent events connection used for live updates?,"web/src/app/live-updates.tsx LiveUpdatesProvider creates an EventSource to /api/v1/live/stream with credentials and listens for ready, vehicles_changed and operations_changed.",The browser opens the server-sent events connection used for live updates in the `useLiveUpdates` function within the `web/src/app/live-updates.tsx` file.,,,
+fabf7d18,I05,"Which dashboard code is affected if the rules for health status, ETA and attention reasons are changed?","The policy functions automation_health, estimate_eta_seconds, attention_reason and their users DashboardQueries._serialize_snapshot, DashboardQueries._active_run, DashboardQueries._attention_vehicles.","The dashboard code affected by changes to health status, ETA, and attention reasons is in the `src/gps_density/dashboard/policy.py` file. Specifically, the functions `automation_health`, `estimate_eta_seconds`, and `attention_reason` are involved in determining the health status, ETA, and attention reasons for the dashboard.",,,

@@ -1,0 +1,40 @@
+{
+  "run_id": "2026-12-05-80q-qwen3-claude",
+  "pairs": 400,
+  "ok": true,
+  "n_errors": 0,
+  "errors": [],
+  "files": {
+    "retrieval.jsonl": "3a3de8b35da19de7",
+    "answers.jsonl": "11dc8164df5cfbdb",
+    "judge.jsonl": "76f78d3b8e74ffa9",
+    "grading_key.json": "a966a1dd93040605",
+    "grader_1.csv": "f7ea113982124c4d",
+    "grader_2.csv": "10ac0b3b1d31ed6b",
+    "grader_1_result.csv": "f8882b54091b7c6f",
+    "grader_2_result.csv": "0e9c578b01e22ee6",
+    "manifest.json": "ec033468c5e82731",
+    "questions.json": "56b9d4b974eb5c33",
+    "graph.json": "fadf82debc9673d4"
+  },
+  "sheets_checked": {
+    "1": "grader_1_result.csv",
+    "2": "grader_2_result.csv"
+  },
+  "sheet_rows_crlf_only": {
+    "grader_1_result.csv": 44,
+    "grader_2_result.csv": 44
+  },
+  "generation_hashes_checked": {
+    "context_hash": 0,
+    "prompt_hash": 0,
+    "answer_hash": 0
+  },
+  "configs": [
+    "B0",
+    "B1",
+    "B1f",
+    "B2",
+    "B3"
+  ]
+}
