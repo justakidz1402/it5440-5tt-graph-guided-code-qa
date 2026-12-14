@@ -1,0 +1,229 @@
+{
+  "2026-12-05-80q-qwen3-claude": {
+    "embed_model": "qwen3-embedding:0.6b",
+    "RQ1_B1f-B1": {
+      "a": "B1f",
+      "b": "B1",
+      "n": 80,
+      "mean_a": 0.8052,
+      "mean_b": 0.6656,
+      "diff": 0.1396,
+      "ci95": [
+        0.0857,
+        0.1998
+      ],
+      "wins": 24,
+      "ties": 55,
+      "losses": 1,
+      "p": 0.0,
+      "p_holm": 0.0,
+      "significant_holm": true
+    },
+    "RQ2_B3-B1f": {
+      "a": "B3",
+      "b": "B1f",
+      "n": 80,
+      "mean_a": 0.8555,
+      "mean_b": 0.8052,
+      "diff": 0.0503,
+      "ci95": [
+        0.0106,
+        0.0912
+      ],
+      "wins": 19,
+      "ties": 56,
+      "losses": 5,
+      "p": 0.0255,
+      "p_holm": 0.0255,
+      "significant_holm": true
+    },
+    "cluster_bootstrap": {
+      "n_clusters": 23,
+      "RQ1_ci95_cluster": [
+        0.0648,
+        0.205
+      ],
+      "RQ2_ci95_cluster": [
+        -0.0236,
+        0.0848
+      ]
+    },
+    "answer_human": {
+      "RQ1": {
+        "a": "B1f",
+        "b": "B1",
+        "n": 80,
+        "mean_a": 1.725,
+        "mean_b": 1.5625,
+        "diff": 0.1625,
+        "ci95": [
+          0.0187,
+          0.3125
+        ],
+        "wins": 18,
+        "ties": 54,
+        "losses": 8,
+        "p": 0.0348,
+        "p_holm": 0.0696,
+        "significant_holm": false
+      },
+      "RQ2": {
+        "a": "B3",
+        "b": "B1f",
+        "n": 80,
+        "mean_a": 1.6562,
+        "mean_b": 1.725,
+        "diff": -0.0688,
+        "ci95": [
+          -0.2188,
+          0.075
+        ],
+        "wins": 9,
+        "ties": 62,
+        "losses": 9,
+        "p": 0.2672,
+        "p_holm": 0.2672,
+        "significant_holm": false
+      }
+    }
+  },
+  "2026-11-30-80q-mxbai-human-grading-final": {
+    "embed_model": "mxbai-embed-large (manifest says qwen3; see data-provenance.md)",
+    "RQ1_B1f-B1": {
+      "a": "B1f",
+      "b": "B1",
+      "n": 80,
+      "mean_a": 0.8277,
+      "mean_b": 0.6328,
+      "diff": 0.1948,
+      "ci95": [
+        0.1349,
+        0.2612
+      ],
+      "wins": 35,
+      "ties": 44,
+      "losses": 1,
+      "p": 0.0,
+      "p_holm": 0.0,
+      "significant_holm": true
+    },
+    "RQ2_B3-B1f": {
+      "a": "B3",
+      "b": "B1f",
+      "n": 80,
+      "mean_a": 0.8373,
+      "mean_b": 0.8277,
+      "diff": 0.0096,
+      "ci95": [
+        -0.029,
+        0.0431
+      ],
+      "wins": 9,
+      "ties": 66,
+      "losses": 5,
+      "p": 0.2715,
+      "p_holm": 0.2715,
+      "significant_holm": false
+    },
+    "cluster_bootstrap": {
+      "n_clusters": 23,
+      "RQ1_ci95_cluster": [
+        0.1437,
+        0.2923
+      ],
+      "RQ2_ci95_cluster": [
+        -0.0477,
+        0.0373
+      ]
+    },
+    "answer_human": {
+      "RQ1": {
+        "a": "B1f",
+        "b": "B1",
+        "n": 80,
+        "mean_a": 1.725,
+        "mean_b": 1.6938,
+        "diff": 0.0312,
+        "ci95": [
+          -0.0938,
+          0.1562
+        ],
+        "wins": 14,
+        "ties": 56,
+        "losses": 10,
+        "p": 0.726,
+        "p_holm": 0.726,
+        "significant_holm": false
+      },
+      "RQ2": {
+        "a": "B3",
+        "b": "B1f",
+        "n": 80,
+        "mean_a": 1.7812,
+        "mean_b": 1.725,
+        "diff": 0.0563,
+        "ci95": [
+          -0.025,
+          0.1313
+        ],
+        "wins": 9,
+        "ties": 69,
+        "losses": 2,
+        "p": 0.0848,
+        "p_holm": 0.1696,
+        "significant_holm": false
+      }
+    }
+  },
+  "2026-11-28-80q-claude": {
+    "embed_model": "mixedbread-ai/mxbai-embed-large-v1",
+    "RQ1_B1f-B1": {
+      "a": "B1f",
+      "b": "B1",
+      "n": 80,
+      "mean_a": 0.8277,
+      "mean_b": 0.6328,
+      "diff": 0.1948,
+      "ci95": [
+        0.1349,
+        0.2612
+      ],
+      "wins": 35,
+      "ties": 44,
+      "losses": 1,
+      "p": 0.0,
+      "p_holm": 0.0,
+      "significant_holm": true
+    },
+    "RQ2_B3-B1f": {
+      "a": "B3",
+      "b": "B1f",
+      "n": 80,
+      "mean_a": 0.8373,
+      "mean_b": 0.8277,
+      "diff": 0.0096,
+      "ci95": [
+        -0.029,
+        0.0431
+      ],
+      "wins": 9,
+      "ties": 66,
+      "losses": 5,
+      "p": 0.2715,
+      "p_holm": 0.2715,
+      "significant_holm": false
+    },
+    "cluster_bootstrap": {
+      "n_clusters": 23,
+      "RQ1_ci95_cluster": [
+        0.1437,
+        0.2923
+      ],
+      "RQ2_ci95_cluster": [
+        -0.0477,
+        0.0373
+      ]
+    },
+    "answer_human": null
+  }
+}

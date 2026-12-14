@@ -1,0 +1,71 @@
+{
+  "n_participants": 6,
+  "n_rows": 24,
+  "paired_n": 6,
+  "seconds": {
+    "tool_mean": 223.7333,
+    "no_tool_mean": 300.7083,
+    "wilcoxon_p": 0.0625
+  },
+  "score": {
+    "tool_mean": 1.4167,
+    "no_tool_mean": 1.25,
+    "wilcoxon_p": 0.7812
+  },
+  "completion_rate": {
+    "tool": 1.0,
+    "no_tool": 0.5833
+  },
+  "n4_precision_recall": {
+    "tool": {
+      "precision": 0.8067,
+      "recall": 0.6267
+    },
+    "no_tool": {
+      "precision": 0.7767,
+      "recall": 0.6433
+    }
+  },
+  "by_task": {
+    "N1": {
+      "tool": {
+        "mean_seconds": 227.8,
+        "mean_score": 1.6667
+      },
+      "no_tool": {
+        "mean_seconds": 314.1,
+        "mean_score": 1.3333
+      }
+    },
+    "N2": {
+      "tool": {
+        "mean_seconds": 239.2667,
+        "mean_score": 1.3333
+      },
+      "no_tool": {
+        "mean_seconds": 347.5333,
+        "mean_score": 0.6667
+      }
+    },
+    "N3": {
+      "tool": {
+        "mean_seconds": 198.2,
+        "mean_score": 1.3333
+      },
+      "no_tool": {
+        "mean_seconds": 329.6,
+        "mean_score": 2
+      }
+    },
+    "N4": {
+      "tool": {
+        "mean_seconds": 229.6667,
+        "mean_score": 1.3333
+      },
+      "no_tool": {
+        "mean_seconds": 211.6,
+        "mean_score": 1
+      }
+    }
+  }
+}

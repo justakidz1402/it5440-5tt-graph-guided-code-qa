@@ -1,0 +1,642 @@
+{
+  "a2856243": {
+    "id": "I06",
+    "config": "B1"
+  },
+  "894790ad": {
+    "id": "I02",
+    "config": "B1f"
+  },
+  "a06829e0": {
+    "id": "H01",
+    "config": "B2"
+  },
+  "bb98368b": {
+    "id": "H03",
+    "config": "B1"
+  },
+  "df3bbef2": {
+    "id": "H08",
+    "config": "B3"
+  },
+  "c87857be": {
+    "id": "T06",
+    "config": "B1f"
+  },
+  "aee65bcd": {
+    "id": "L06",
+    "config": "B3"
+  },
+  "335c3d3a": {
+    "id": "H04",
+    "config": "B0"
+  },
+  "fd5f2725": {
+    "id": "H01",
+    "config": "B3"
+  },
+  "e59921c6": {
+    "id": "L03",
+    "config": "B1f"
+  },
+  "27e60d84": {
+    "id": "I07",
+    "config": "B0"
+  },
+  "39f1404f": {
+    "id": "H05",
+    "config": "B3"
+  },
+  "470158b2": {
+    "id": "T08",
+    "config": "B3"
+  },
+  "91647b8f": {
+    "id": "T03",
+    "config": "B0"
+  },
+  "d8b0bf23": {
+    "id": "L01",
+    "config": "B2"
+  },
+  "629e88a1": {
+    "id": "I01",
+    "config": "B2"
+  },
+  "867903d2": {
+    "id": "L01",
+    "config": "B0"
+  },
+  "4b48ae9e": {
+    "id": "T02",
+    "config": "B0"
+  },
+  "836eea49": {
+    "id": "T05",
+    "config": "B1"
+  },
+  "869f1529": {
+    "id": "I03",
+    "config": "B2"
+  },
+  "36ba6cab": {
+    "id": "L07",
+    "config": "B1"
+  },
+  "e04d7723": {
+    "id": "H01",
+    "config": "B1f"
+  },
+  "ccec8333": {
+    "id": "L04",
+    "config": "B3"
+  },
+  "a310f6cd": {
+    "id": "I07",
+    "config": "B1f"
+  },
+  "1e47f2cf": {
+    "id": "L03",
+    "config": "B0"
+  },
+  "bd5da076": {
+    "id": "T04",
+    "config": "B0"
+  },
+  "9c6f7c27": {
+    "id": "H05",
+    "config": "B1f"
+  },
+  "f4167cec": {
+    "id": "I04",
+    "config": "B2"
+  },
+  "836f9a6f": {
+    "id": "L04",
+    "config": "B1f"
+  },
+  "c4217c9c": {
+    "id": "I05",
+    "config": "B3"
+  },
+  "32d311de": {
+    "id": "I04",
+    "config": "B3"
+  },
+  "f912d0f7": {
+    "id": "H07",
+    "config": "B3"
+  },
+  "2131cb19": {
+    "id": "H08",
+    "config": "B2"
+  },
+  "dcd4f497": {
+    "id": "L04",
+    "config": "B0"
+  },
+  "50d43878": {
+    "id": "L06",
+    "config": "B2"
+  },
+  "bf27bd71": {
+    "id": "T07",
+    "config": "B1"
+  },
+  "b327a000": {
+    "id": "L01",
+    "config": "B1"
+  },
+  "264bf5b5": {
+    "id": "H04",
+    "config": "B1f"
+  },
+  "10d6ed96": {
+    "id": "H07",
+    "config": "B0"
+  },
+  "8a5489f8": {
+    "id": "I08",
+    "config": "B2"
+  },
+  "8ee2d8ba": {
+    "id": "T06",
+    "config": "B1"
+  },
+  "030787f7": {
+    "id": "H04",
+    "config": "B1"
+  },
+  "f9791380": {
+    "id": "I08",
+    "config": "B1"
+  },
+  "595a7599": {
+    "id": "L02",
+    "config": "B2"
+  },
+  "5cbbf103": {
+    "id": "T02",
+    "config": "B1"
+  },
+  "eefcd086": {
+    "id": "L02",
+    "config": "B1f"
+  },
+  "dd4f3926": {
+    "id": "I05",
+    "config": "B1f"
+  },
+  "748e160f": {
+    "id": "H03",
+    "config": "B3"
+  },
+  "34d172cd": {
+    "id": "L01",
+    "config": "B1f"
+  },
+  "e17767d1": {
+    "id": "T01",
+    "config": "B0"
+  },
+  "27ca3cc8": {
+    "id": "T04",
+    "config": "B1f"
+  },
+  "4a980def": {
+    "id": "L06",
+    "config": "B1f"
+  },
+  "5b5b4e58": {
+    "id": "L03",
+    "config": "B3"
+  },
+  "e8d8e549": {
+    "id": "I02",
+    "config": "B0"
+  },
+  "151eb8ba": {
+    "id": "H07",
+    "config": "B1f"
+  },
+  "9ff50e13": {
+    "id": "H02",
+    "config": "B2"
+  },
+  "a2c6d415": {
+    "id": "H06",
+    "config": "B0"
+  },
+  "b52e88c7": {
+    "id": "T08",
+    "config": "B2"
+  },
+  "ca995a75": {
+    "id": "T01",
+    "config": "B3"
+  },
+  "deb07a8d": {
+    "id": "H06",
+    "config": "B3"
+  },
+  "d9fccff2": {
+    "id": "L05",
+    "config": "B1"
+  },
+  "70088938": {
+    "id": "I05",
+    "config": "B1"
+  },
+  "c47c7766": {
+    "id": "I04",
+    "config": "B1f"
+  },
+  "215aecc1": {
+    "id": "I04",
+    "config": "B0"
+  },
+  "a19f4c12": {
+    "id": "L07",
+    "config": "B2"
+  },
+  "c83068e9": {
+    "id": "H03",
+    "config": "B1f"
+  },
+  "4a142ea8": {
+    "id": "T04",
+    "config": "B1"
+  },
+  "3f7c20c0": {
+    "id": "L08",
+    "config": "B3"
+  },
+  "199e992e": {
+    "id": "L05",
+    "config": "B0"
+  },
+  "b42e77e2": {
+    "id": "I08",
+    "config": "B1f"
+  },
+  "01a38d47": {
+    "id": "T05",
+    "config": "B3"
+  },
+  "ec92c626": {
+    "id": "H02",
+    "config": "B1"
+  },
+  "a2c0249c": {
+    "id": "I08",
+    "config": "B3"
+  },
+  "086b209a": {
+    "id": "L05",
+    "config": "B3"
+  },
+  "de430628": {
+    "id": "L05",
+    "config": "B2"
+  },
+  "0238894e": {
+    "id": "T06",
+    "config": "B2"
+  },
+  "f8aa86c9": {
+    "id": "T02",
+    "config": "B3"
+  },
+  "8f0fc02f": {
+    "id": "I01",
+    "config": "B1f"
+  },
+  "49b28479": {
+    "id": "I08",
+    "config": "B0"
+  },
+  "f2cb39cb": {
+    "id": "T04",
+    "config": "B2"
+  },
+  "fdad9e3f": {
+    "id": "T06",
+    "config": "B0"
+  },
+  "d191f66e": {
+    "id": "I02",
+    "config": "B2"
+  },
+  "78ef4e4d": {
+    "id": "H02",
+    "config": "B0"
+  },
+  "1b2f6215": {
+    "id": "T03",
+    "config": "B1f"
+  },
+  "af213cec": {
+    "id": "L03",
+    "config": "B1"
+  },
+  "666c3fef": {
+    "id": "L01",
+    "config": "B3"
+  },
+  "b7f9b2a0": {
+    "id": "I05",
+    "config": "B2"
+  },
+  "7e4fb4d8": {
+    "id": "H08",
+    "config": "B1"
+  },
+  "a70b2e77": {
+    "id": "T05",
+    "config": "B0"
+  },
+  "567b1550": {
+    "id": "H06",
+    "config": "B2"
+  },
+  "18a3a1fd": {
+    "id": "T02",
+    "config": "B1f"
+  },
+  "11da6684": {
+    "id": "T05",
+    "config": "B2"
+  },
+  "6969c802": {
+    "id": "I03",
+    "config": "B3"
+  },
+  "9e2615fa": {
+    "id": "T02",
+    "config": "B2"
+  },
+  "e4263956": {
+    "id": "I06",
+    "config": "B2"
+  },
+  "553db448": {
+    "id": "L04",
+    "config": "B2"
+  },
+  "f7e43a30": {
+    "id": "T01",
+    "config": "B2"
+  },
+  "f07217b2": {
+    "id": "H07",
+    "config": "B2"
+  },
+  "9ec57961": {
+    "id": "L03",
+    "config": "B2"
+  },
+  "69f1e008": {
+    "id": "I06",
+    "config": "B0"
+  },
+  "36b6e29b": {
+    "id": "T05",
+    "config": "B1f"
+  },
+  "52588313": {
+    "id": "T07",
+    "config": "B2"
+  },
+  "b442014b": {
+    "id": "T06",
+    "config": "B3"
+  },
+  "7ad4be95": {
+    "id": "I03",
+    "config": "B1f"
+  },
+  "b3631894": {
+    "id": "I01",
+    "config": "B0"
+  },
+  "d5ea8ba4": {
+    "id": "H02",
+    "config": "B1f"
+  },
+  "066a14fa": {
+    "id": "H07",
+    "config": "B1"
+  },
+  "b68ca076": {
+    "id": "H08",
+    "config": "B1f"
+  },
+  "cbe6a68d": {
+    "id": "T01",
+    "config": "B1f"
+  },
+  "9ea2a565": {
+    "id": "H03",
+    "config": "B2"
+  },
+  "6e83485d": {
+    "id": "L06",
+    "config": "B1"
+  },
+  "409617d2": {
+    "id": "I06",
+    "config": "B3"
+  },
+  "a8a2dc44": {
+    "id": "H03",
+    "config": "B0"
+  },
+  "3b93d160": {
+    "id": "I07",
+    "config": "B2"
+  },
+  "68c20f7d": {
+    "id": "H08",
+    "config": "B0"
+  },
+  "de04aee1": {
+    "id": "L05",
+    "config": "B1f"
+  },
+  "51104d17": {
+    "id": "I03",
+    "config": "B1"
+  },
+  "88693802": {
+    "id": "I06",
+    "config": "B1f"
+  },
+  "5c59e9fa": {
+    "id": "L06",
+    "config": "B0"
+  },
+  "61014f00": {
+    "id": "L08",
+    "config": "B2"
+  },
+  "52a74a6c": {
+    "id": "L02",
+    "config": "B1"
+  },
+  "0c8ef07a": {
+    "id": "H06",
+    "config": "B1f"
+  },
+  "8111f3f7": {
+    "id": "H05",
+    "config": "B1"
+  },
+  "aab6d4af": {
+    "id": "L07",
+    "config": "B3"
+  },
+  "a1501ddc": {
+    "id": "H06",
+    "config": "B1"
+  },
+  "c082a112": {
+    "id": "H05",
+    "config": "B0"
+  },
+  "ffa3671d": {
+    "id": "T01",
+    "config": "B1"
+  },
+  "7bccd899": {
+    "id": "T04",
+    "config": "B3"
+  },
+  "4aa501a4": {
+    "id": "I02",
+    "config": "B3"
+  },
+  "3f7fc90f": {
+    "id": "T07",
+    "config": "B1f"
+  },
+  "8f92468d": {
+    "id": "T03",
+    "config": "B3"
+  },
+  "edac751f": {
+    "id": "L08",
+    "config": "B1"
+  },
+  "cfe7d81a": {
+    "id": "H02",
+    "config": "B3"
+  },
+  "df7d2b5f": {
+    "id": "T08",
+    "config": "B1f"
+  },
+  "b37e777a": {
+    "id": "T07",
+    "config": "B3"
+  },
+  "6bb33ce0": {
+    "id": "H01",
+    "config": "B1"
+  },
+  "4b79441d": {
+    "id": "L02",
+    "config": "B0"
+  },
+  "0ccbbcd9": {
+    "id": "L08",
+    "config": "B1f"
+  },
+  "68c704a3": {
+    "id": "T03",
+    "config": "B2"
+  },
+  "679a3bf0": {
+    "id": "I01",
+    "config": "B1"
+  },
+  "5b3bb21f": {
+    "id": "H04",
+    "config": "B2"
+  },
+  "24954893": {
+    "id": "I01",
+    "config": "B3"
+  },
+  "59b75193": {
+    "id": "T03",
+    "config": "B1"
+  },
+  "afde8ea5": {
+    "id": "I07",
+    "config": "B3"
+  },
+  "a2f59e6b": {
+    "id": "L02",
+    "config": "B3"
+  },
+  "5043f388": {
+    "id": "I04",
+    "config": "B1"
+  },
+  "9899eacb": {
+    "id": "T08",
+    "config": "B1"
+  },
+  "37abb0f7": {
+    "id": "T08",
+    "config": "B0"
+  },
+  "8e12a4af": {
+    "id": "L08",
+    "config": "B0"
+  },
+  "446cb236": {
+    "id": "H01",
+    "config": "B0"
+  },
+  "ca8708ae": {
+    "id": "H05",
+    "config": "B2"
+  },
+  "d5bafa8b": {
+    "id": "T07",
+    "config": "B0"
+  },
+  "d5b8e79d": {
+    "id": "H04",
+    "config": "B3"
+  },
+  "0c9bff31": {
+    "id": "I03",
+    "config": "B0"
+  },
+  "33b814ac": {
+    "id": "L04",
+    "config": "B1"
+  },
+  "2f9a4d8e": {
+    "id": "I02",
+    "config": "B1"
+  },
+  "62049b41": {
+    "id": "I07",
+    "config": "B1"
+  },
+  "af734895": {
+    "id": "L07",
+    "config": "B1f"
+  },
+  "3214f695": {
+    "id": "L07",
+    "config": "B0"
+  },
+  "fabf7d18": {
+    "id": "I05",
+    "config": "B0"
+  }
+}

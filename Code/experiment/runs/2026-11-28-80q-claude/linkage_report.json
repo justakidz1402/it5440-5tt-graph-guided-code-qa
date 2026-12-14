@@ -1,0 +1,34 @@
+{
+  "run_id": "2026-11-28-80q-claude",
+  "pairs": 400,
+  "ok": true,
+  "n_errors": 0,
+  "errors": [],
+  "files": {
+    "retrieval.jsonl": "7cda5691c151d6e2",
+    "answers.jsonl": "14acc026b5043823",
+    "judge.jsonl": "5f0165f8be8ca9e5",
+    "grading_key.json": null,
+    "grader_1.csv": null,
+    "grader_2.csv": null,
+    "grader_1_result.csv": null,
+    "grader_2_result.csv": null,
+    "manifest.json": "7e79ceeda5d00d40",
+    "questions.json": "e7b7d2aa95b2ca89",
+    "graph.json": "fadf82debc9673d4"
+  },
+  "sheets_checked": {},
+  "sheet_rows_crlf_only": {},
+  "generation_hashes_checked": {
+    "context_hash": 0,
+    "prompt_hash": 0,
+    "answer_hash": 0
+  },
+  "configs": [
+    "B0",
+    "B1",
+    "B1f",
+    "B2",
+    "B3"
+  ]
+}

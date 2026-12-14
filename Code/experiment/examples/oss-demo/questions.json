@@ -1,0 +1,50 @@
+{
+  "meta": {
+    "version": "demo-1.0",
+    "status": "DEMO - small open-source example; not part of the study's results",
+    "corpus": "examples/oss-demo/corpus: a copy of the experiment's own Python code (experiment/*.py, the team's code, 15 files)",
+    "language": "en",
+    "types": {
+      "locate": "where is X implemented",
+      "behavior": "what does the code do in situation X",
+      "trace": "which functions form the path from A to B",
+      "impact": "what must change / is affected if X changes (definition + direct users)"
+    },
+    "lexical": "true when the question names a code identifier verbatim; false when it only describes behaviour",
+    "gold_method": "Gold symbols were found by reading/grepping the corpus and resolved with `goldtools.py where file:line` (never from the Graphify graph's edges)."
+  },
+  "questions": [
+    {"id": "D-L01", "type": "locate", "lexical": false,
+     "question": "Where is the identifier-aware tokenizer that splits snake_case and camelCase names for the BM25 index?",
+     "answer": "retrievers.py code_tokens: finds identifiers with a regex, splits each into lower-cased parts with _SPLIT, and also keeps the whole lower-cased word when it has more than one part.",
+     "gold_symbols": ["retrievers.py::code_tokens"]},
+    {"id": "D-L02", "type": "locate", "lexical": false,
+     "question": "Where is the linearly weighted agreement statistic between the two human graders computed?",
+     "answer": "metrics.py cohen_kappa: builds the 3x3 count matrix with agreement_counts, weights cells by |i-j| (or 0/1 when unweighted) and returns 1 - n*observed/expected, or None when there are no pairs or expected disagreement is zero.",
+     "gold_symbols": ["metrics.py::cohen_kappa"]},
+    {"id": "D-B01", "type": "behavior", "lexical": true,
+     "question": "What does pack do when a unit does not fit in the remaining token budget, and when all of a unit's lines were already packed?",
+     "answer": "units.py pack walks units in rank order; a unit whose line span is already fully covered in that file is skipped; a unit whose cost (estimate_tokens(render()) + 2) would exceed the budget is skipped, but later smaller units may still be packed.",
+     "gold_symbols": ["units.py::pack"]},
+    {"id": "D-B02", "type": "behavior", "lexical": false,
+     "question": "How does the evaluation decide that a retrieved unit covers a gold symbol?",
+     "answer": "metrics.py covered: the unit must be in the same file as the gold symbol and its line span must contain the symbol's first line; unit_is_relevant applies this to every gold location (from gold_locations).",
+     "gold_symbols": ["metrics.py::covered", "metrics.py::unit_is_relevant"]},
+    {"id": "D-T01", "type": "trace", "lexical": true,
+     "question": "Trace the `run.py retrieve` command: which functions take a question from the command to its evidence metrics?",
+     "answer": "run.py cmd_retrieve loads the questions and, for every config and question, calls retrieve_one (runs the retriever from R.CONFIGS and units.pack under the token budget), then metrics.evidence_metrics on the ranked and packed units.",
+     "gold_symbols": ["run.py::cmd_retrieve", "run.py::retrieve_one", "units.py::pack", "metrics.py::evidence_metrics"]},
+    {"id": "D-T02", "type": "trace", "lexical": false,
+     "question": "Which functions does the hybrid retriever use to pick dense seeds, expand them over the code graph and return symbol units?",
+     "answer": "retrievers.py b3_hybrid: symbol_matrix() @ query_vector(question) gives similarities, the top seeds are expanded with graphify _bfs over _relation_view() (code relations only), _hops gives per-seed hop distances for the proximity score, and _to_symbols maps the ranked node ids back to units.",
+     "gold_symbols": ["retrievers.py::b3_hybrid", "retrievers.py::symbol_matrix", "retrievers.py::query_vector", "retrievers.py::_relation_view", "retrievers.py::_hops", "retrievers.py::_to_symbols"]},
+    {"id": "D-I01", "type": "impact", "lexical": true,
+     "question": "If the return value of `units.pack` changes (for example it also returns the token count), which functions must be updated?",
+     "answer": "The definition units.py pack and its direct callers: run.py retrieve_one and cmd_sensitivity, ask.py ask, ablation_hops.py ablate.",
+     "gold_symbols": ["units.py::pack", "run.py::retrieve_one", "run.py::cmd_sensitivity", "ask.py::ask", "ablation_hops.py::ablate"]},
+    {"id": "D-I02", "type": "impact", "lexical": false,
+     "question": "If the coverage rule (a unit covers a gold symbol when it contains the symbol's first line) is changed, which functions are affected?",
+     "answer": "metrics.py covered (the rule), unit_is_relevant (calls covered) and evidence_metrics (calls both for sym_recall, ctx_precision, mrr and hit@k).",
+     "gold_symbols": ["metrics.py::covered", "metrics.py::unit_is_relevant", "metrics.py::evidence_metrics"]}
+  ]
+}

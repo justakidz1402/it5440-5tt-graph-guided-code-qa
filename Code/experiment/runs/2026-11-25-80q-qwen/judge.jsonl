@@ -1,0 +1,400 @@
+{"id": "L01", "config": "B0", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "L02", "config": "B0", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "L03", "config": "B0", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "L04", "config": "B0", "judge_model": "llama3.1:8b", "score": 1, "raw": "1\n\nThe candidate answer"}
+{"id": "L05", "config": "B0", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "L06", "config": "B0", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "L07", "config": "B0", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "L08", "config": "B0", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "H01", "config": "B0", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "H02", "config": "B0", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "H03", "config": "B0", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "H04", "config": "B0", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "H05", "config": "B0", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "H06", "config": "B0", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "H07", "config": "B0", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "H08", "config": "B0", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "T01", "config": "B0", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate's"}
+{"id": "T02", "config": "B0", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "T03", "config": "B0", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate's"}
+{"id": "T04", "config": "B0", "judge_model": "llama3.1:8b", "score": 1, "raw": "1\n\nThe candidate answer"}
+{"id": "T05", "config": "B0", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "T06", "config": "B0", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate's"}
+{"id": "T07", "config": "B0", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate's"}
+{"id": "T08", "config": "B0", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "I01", "config": "B0", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "I02", "config": "B0", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "I03", "config": "B0", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "I04", "config": "B0", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "I05", "config": "B0", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "I06", "config": "B0", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "I07", "config": "B0", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "I08", "config": "B0", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "L01", "config": "B1", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "L02", "config": "B1", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "L03", "config": "B1", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "L04", "config": "B1", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "L05", "config": "B1", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "L06", "config": "B1", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "L07", "config": "B1", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "L08", "config": "B1", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "H01", "config": "B1", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate's"}
+{"id": "H02", "config": "B1", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "H03", "config": "B1", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate's"}
+{"id": "H04", "config": "B1", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "H05", "config": "B1", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "H06", "config": "B1", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "H07", "config": "B1", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "H08", "config": "B1", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "T01", "config": "B1", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "T02", "config": "B1", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate's"}
+{"id": "T03", "config": "B1", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate's"}
+{"id": "T04", "config": "B1", "judge_model": "llama3.1:8b", "score": 1, "raw": "1\n\nThe candidate's"}
+{"id": "T05", "config": "B1", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate's"}
+{"id": "T06", "config": "B1", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate's"}
+{"id": "T07", "config": "B1", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate's"}
+{"id": "T08", "config": "B1", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "I01", "config": "B1", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "I02", "config": "B1", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "I03", "config": "B1", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "I04", "config": "B1", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "I05", "config": "B1", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate's"}
+{"id": "I06", "config": "B1", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate correctly"}
+{"id": "I07", "config": "B1", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "I08", "config": "B1", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "L01", "config": "B1f", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "L02", "config": "B1f", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "L03", "config": "B1f", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "L04", "config": "B1f", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "L05", "config": "B1f", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "L06", "config": "B1f", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "L07", "config": "B1f", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "L08", "config": "B1f", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "H01", "config": "B1f", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "H02", "config": "B1f", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "H03", "config": "B1f", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate's"}
+{"id": "H04", "config": "B1f", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "H05", "config": "B1f", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "H06", "config": "B1f", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "H07", "config": "B1f", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "H08", "config": "B1f", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "T01", "config": "B1f", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "T02", "config": "B1f", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate's"}
+{"id": "T03", "config": "B1f", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate's"}
+{"id": "T04", "config": "B1f", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate's"}
+{"id": "T05", "config": "B1f", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "T06", "config": "B1f", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate's"}
+{"id": "T07", "config": "B1f", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate's"}
+{"id": "T08", "config": "B1f", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "I01", "config": "B1f", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "I02", "config": "B1f", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "I03", "config": "B1f", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "I04", "config": "B1f", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "I05", "config": "B1f", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "I06", "config": "B1f", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "I07", "config": "B1f", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "I08", "config": "B1f", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "L01", "config": "B2", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "L02", "config": "B2", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "L03", "config": "B2", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "L04", "config": "B2", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "L05", "config": "B2", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "L06", "config": "B2", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "L07", "config": "B2", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "L08", "config": "B2", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "H01", "config": "B2", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "H02", "config": "B2", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "H03", "config": "B2", "judge_model": "llama3.1:8b", "score": 1, "raw": "1\n\nThe candidate's"}
+{"id": "H04", "config": "B2", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "H05", "config": "B2", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "H06", "config": "B2", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "H07", "config": "B2", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "H08", "config": "B2", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "T01", "config": "B2", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "T02", "config": "B2", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate's"}
+{"id": "T03", "config": "B2", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate's"}
+{"id": "T04", "config": "B2", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate's"}
+{"id": "T05", "config": "B2", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "T06", "config": "B2", "judge_model": "llama3.1:8b", "score": 1, "raw": "1\n\nThe candidate's"}
+{"id": "T07", "config": "B2", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate's"}
+{"id": "T08", "config": "B2", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "I01", "config": "B2", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "I02", "config": "B2", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "I03", "config": "B2", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "I04", "config": "B2", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "I05", "config": "B2", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "I06", "config": "B2", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "I07", "config": "B2", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "I08", "config": "B2", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "L01", "config": "B3", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "L02", "config": "B3", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "L03", "config": "B3", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "L04", "config": "B3", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "L05", "config": "B3", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "L06", "config": "B3", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "L07", "config": "B3", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "L08", "config": "B3", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "H01", "config": "B3", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "H02", "config": "B3", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "H03", "config": "B3", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "H04", "config": "B3", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "H05", "config": "B3", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "H06", "config": "B3", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "H07", "config": "B3", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "H08", "config": "B3", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "T01", "config": "B3", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "T02", "config": "B3", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate's"}
+{"id": "T03", "config": "B3", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "T04", "config": "B3", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate's"}
+{"id": "T05", "config": "B3", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "T06", "config": "B3", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate's"}
+{"id": "T07", "config": "B3", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate's"}
+{"id": "T08", "config": "B3", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "I01", "config": "B3", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "I02", "config": "B3", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "I03", "config": "B3", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "I04", "config": "B3", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "I05", "config": "B3", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "I06", "config": "B3", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "I07", "config": "B3", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "I08", "config": "B3", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "L09", "config": "B0", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate's"}
+{"id": "L10", "config": "B0", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "L11", "config": "B0", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "L12", "config": "B0", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "L13", "config": "B0", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "L14", "config": "B0", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "L15", "config": "B0", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "L16", "config": "B0", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate's"}
+{"id": "L17", "config": "B0", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "L18", "config": "B0", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate's"}
+{"id": "L19", "config": "B0", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "L20", "config": "B0", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate correctly"}
+{"id": "H09", "config": "B0", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "H10", "config": "B0", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate's"}
+{"id": "H11", "config": "B0", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\nThe candidate answer"}
+{"id": "H12", "config": "B0", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "H13", "config": "B0", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "H14", "config": "B0", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate's"}
+{"id": "H15", "config": "B0", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "H16", "config": "B0", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "H17", "config": "B0", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate's"}
+{"id": "H18", "config": "B0", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate's"}
+{"id": "H19", "config": "B0", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate's"}
+{"id": "H20", "config": "B0", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "T09", "config": "B0", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate's"}
+{"id": "T10", "config": "B0", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate's"}
+{"id": "T11", "config": "B0", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "T12", "config": "B0", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate's"}
+{"id": "T13", "config": "B0", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate's"}
+{"id": "T14", "config": "B0", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate's"}
+{"id": "T15", "config": "B0", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate's"}
+{"id": "T16", "config": "B0", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate's"}
+{"id": "T17", "config": "B0", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate's"}
+{"id": "T18", "config": "B0", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "T19", "config": "B0", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "T20", "config": "B0", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate's"}
+{"id": "I09", "config": "B0", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "I10", "config": "B0", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "I11", "config": "B0", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "I12", "config": "B0", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "I13", "config": "B0", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "I14", "config": "B0", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "I15", "config": "B0", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "I16", "config": "B0", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "I17", "config": "B0", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "I18", "config": "B0", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "I19", "config": "B0", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "I20", "config": "B0", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "L09", "config": "B1", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate's"}
+{"id": "L10", "config": "B1", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "L11", "config": "B1", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "L12", "config": "B1", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "L13", "config": "B1", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "L14", "config": "B1", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "L15", "config": "B1", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "L16", "config": "B1", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\nThe candidate answer"}
+{"id": "L17", "config": "B1", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "L18", "config": "B1", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "L19", "config": "B1", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "L20", "config": "B1", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate's"}
+{"id": "H09", "config": "B1", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "H10", "config": "B1", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\nThe candidate answer"}
+{"id": "H11", "config": "B1", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate's"}
+{"id": "H12", "config": "B1", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "H13", "config": "B1", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "H14", "config": "B1", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate's"}
+{"id": "H15", "config": "B1", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "H16", "config": "B1", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "H17", "config": "B1", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate's"}
+{"id": "H18", "config": "B1", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate's"}
+{"id": "H19", "config": "B1", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate's"}
+{"id": "H20", "config": "B1", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "T09", "config": "B1", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate's"}
+{"id": "T10", "config": "B1", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate's"}
+{"id": "T11", "config": "B1", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "T12", "config": "B1", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate's"}
+{"id": "T13", "config": "B1", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "T14", "config": "B1", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "T15", "config": "B1", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate's"}
+{"id": "T16", "config": "B1", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate's"}
+{"id": "T17", "config": "B1", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate's"}
+{"id": "T18", "config": "B1", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "T19", "config": "B1", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "T20", "config": "B1", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate's"}
+{"id": "I09", "config": "B1", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "I10", "config": "B1", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "I11", "config": "B1", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "I12", "config": "B1", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "I13", "config": "B1", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "I14", "config": "B1", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "I15", "config": "B1", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "I16", "config": "B1", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "I17", "config": "B1", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "I18", "config": "B1", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "I19", "config": "B1", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "I20", "config": "B1", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "L09", "config": "B1f", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate's"}
+{"id": "L10", "config": "B1f", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "L11", "config": "B1f", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "L12", "config": "B1f", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "L13", "config": "B1f", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "L14", "config": "B1f", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "L15", "config": "B1f", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "L16", "config": "B1f", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "L17", "config": "B1f", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "L18", "config": "B1f", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "L19", "config": "B1f", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "L20", "config": "B1f", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "H09", "config": "B1f", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "H10", "config": "B1f", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate's"}
+{"id": "H11", "config": "B1f", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate's"}
+{"id": "H12", "config": "B1f", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "H13", "config": "B1f", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "H14", "config": "B1f", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate's"}
+{"id": "H15", "config": "B1f", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "H16", "config": "B1f", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "H17", "config": "B1f", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate's"}
+{"id": "H18", "config": "B1f", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate's"}
+{"id": "H19", "config": "B1f", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate's"}
+{"id": "H20", "config": "B1f", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "T09", "config": "B1f", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate's"}
+{"id": "T10", "config": "B1f", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate's"}
+{"id": "T11", "config": "B1f", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate's"}
+{"id": "T12", "config": "B1f", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "T13", "config": "B1f", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "T14", "config": "B1f", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate's"}
+{"id": "T15", "config": "B1f", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate's"}
+{"id": "T16", "config": "B1f", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate's"}
+{"id": "T17", "config": "B1f", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate's"}
+{"id": "T18", "config": "B1f", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "T19", "config": "B1f", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "T20", "config": "B1f", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "I09", "config": "B1f", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "I10", "config": "B1f", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "I11", "config": "B1f", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "I12", "config": "B1f", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "I13", "config": "B1f", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "I14", "config": "B1f", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "I15", "config": "B1f", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "I16", "config": "B1f", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "I17", "config": "B1f", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "I18", "config": "B1f", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "I19", "config": "B1f", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "I20", "config": "B1f", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "L09", "config": "B2", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "L10", "config": "B2", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "L11", "config": "B2", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "L12", "config": "B2", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "L13", "config": "B2", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "L14", "config": "B2", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "L15", "config": "B2", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "L16", "config": "B2", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "L17", "config": "B2", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "L18", "config": "B2", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "L19", "config": "B2", "judge_model": "llama3.1:8b", "score": 1, "raw": "1\n\nThe candidate's"}
+{"id": "L20", "config": "B2", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate's"}
+{"id": "H09", "config": "B2", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "H10", "config": "B2", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate's"}
+{"id": "H11", "config": "B2", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate's"}
+{"id": "H12", "config": "B2", "judge_model": "llama3.1:8b", "score": 1, "raw": "1\n\nThe candidate answer"}
+{"id": "H13", "config": "B2", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "H14", "config": "B2", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate's"}
+{"id": "H15", "config": "B2", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "H16", "config": "B2", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "H17", "config": "B2", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate's"}
+{"id": "H18", "config": "B2", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate's"}
+{"id": "H19", "config": "B2", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate's"}
+{"id": "H20", "config": "B2", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "T09", "config": "B2", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate's"}
+{"id": "T10", "config": "B2", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate's"}
+{"id": "T11", "config": "B2", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate's"}
+{"id": "T12", "config": "B2", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate's"}
+{"id": "T13", "config": "B2", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "T14", "config": "B2", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "T15", "config": "B2", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "T16", "config": "B2", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate's"}
+{"id": "T17", "config": "B2", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate's"}
+{"id": "T18", "config": "B2", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate correctly"}
+{"id": "T19", "config": "B2", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "T20", "config": "B2", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "I09", "config": "B2", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "I10", "config": "B2", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "I11", "config": "B2", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "I12", "config": "B2", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "I13", "config": "B2", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "I14", "config": "B2", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "I15", "config": "B2", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "I16", "config": "B2", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "I17", "config": "B2", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "I18", "config": "B2", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "I19", "config": "B2", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "I20", "config": "B2", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "L09", "config": "B3", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "L10", "config": "B3", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "L11", "config": "B3", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "L12", "config": "B3", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "L13", "config": "B3", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "L14", "config": "B3", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "L15", "config": "B3", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "L16", "config": "B3", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "L17", "config": "B3", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "L18", "config": "B3", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate has"}
+{"id": "L19", "config": "B3", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "L20", "config": "B3", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate's"}
+{"id": "H09", "config": "B3", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "H10", "config": "B3", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate's"}
+{"id": "H11", "config": "B3", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "H12", "config": "B3", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate's"}
+{"id": "H13", "config": "B3", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "H14", "config": "B3", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate's"}
+{"id": "H15", "config": "B3", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "H16", "config": "B3", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "H17", "config": "B3", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate's"}
+{"id": "H18", "config": "B3", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate's"}
+{"id": "H19", "config": "B3", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate's"}
+{"id": "H20", "config": "B3", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "T09", "config": "B3", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "T10", "config": "B3", "judge_model": "llama3.1:8b", "score": null, "raw": "I would score this answer"}
+{"id": "T11", "config": "B3", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "T12", "config": "B3", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "T13", "config": "B3", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "T14", "config": "B3", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate's"}
+{"id": "T15", "config": "B3", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "T16", "config": "B3", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "T17", "config": "B3", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate's"}
+{"id": "T18", "config": "B3", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "T19", "config": "B3", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate's"}
+{"id": "T20", "config": "B3", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\nThe candidate answer"}
+{"id": "I09", "config": "B3", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "I10", "config": "B3", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "I11", "config": "B3", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "I12", "config": "B3", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "I13", "config": "B3", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "I14", "config": "B3", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "I15", "config": "B3", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "I16", "config": "B3", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "I17", "config": "B3", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "I18", "config": "B3", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "I19", "config": "B3", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}
+{"id": "I20", "config": "B3", "judge_model": "llama3.1:8b", "score": 2, "raw": "2\n\nThe candidate answer"}

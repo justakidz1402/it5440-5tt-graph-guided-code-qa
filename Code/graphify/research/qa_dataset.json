@@ -1,0 +1,422 @@
+{
+  "meta": {
+    "corpus": "Graphify-Labs/graphify",
+    "corpus_path": "graphify/",
+    "created": "2026-11-10",
+    "purpose": "Ground-truth QA for evaluating graph-based retrieval (Graphify) vs RAG vector baseline",
+    "levels": {
+      "L1": "Fact lookup — answer is a specific value/location in the code",
+      "L2": "Reasoning — answer requires tracing connections across files/modules",
+      "L3": "Semantic — answer requires understanding design intent or architecture"
+    },
+    "total": 50
+  },
+  "questions": [
+
+    // ── L1: Fact lookup (15 câu) ──────────────────────────────────────────
+    {
+      "id": "L1-01",
+      "level": "L1",
+      "question": "What does the `detect()` function return?",
+      "answer": "A scan summary dict with keys: `files` (grouped by category), `total_files`, `total_words`, `warning`, and `scan_root`.",
+      "source": "graphify/detect.py",
+      "keywords": ["detect", "scan summary", "total_files"]
+    },
+    {
+      "id": "L1-02",
+      "level": "L1",
+      "question": "What does the `cluster()` function return, and does it mutate the input graph?",
+      "answer": "Returns `{community_id: [node_id, ...]}`. The graph is NOT mutated.",
+      "source": "graphify/cluster.py + ARCHITECTURE.md",
+      "keywords": ["cluster", "community_id", "node_id", "not mutated"]
+    },
+    {
+      "id": "L1-03",
+      "level": "L1",
+      "question": "What are the three output files produced by `/graphify .`?",
+      "answer": "`graph.html` (interactive visualisation), `GRAPH_REPORT.md` (key concepts summary), and `graph.json` (full graph data).",
+      "source": "README.md",
+      "keywords": ["graph.html", "GRAPH_REPORT.md", "graph.json"]
+    },
+    {
+      "id": "L1-04",
+      "level": "L1",
+      "question": "What are the valid confidence tags on edges in Graphify's graph?",
+      "answer": "`EXTRACTED` (explicit in source), `INFERRED` (derived by resolution), and `AMBIGUOUS`.",
+      "source": "graphify/validate.py (VALID_CONFIDENCES)",
+      "keywords": ["EXTRACTED", "INFERRED", "AMBIGUOUS", "confidence"]
+    },
+    {
+      "id": "L1-05",
+      "level": "L1",
+      "question": "Which module contains `collect_files()`?",
+      "answer": "`extract.py`. It expands a directory into a list of file paths. It does NOT live in `detect.py`.",
+      "source": "graphify/extract.py + ARCHITECTURE.md",
+      "keywords": ["collect_files", "extract.py"]
+    },
+    {
+      "id": "L1-06",
+      "level": "L1",
+      "question": "What does `run_benchmark()` in `benchmark.py` measure?",
+      "answer": "Token reduction: how many tokens the full corpus needs vs how many a scoped `graphify query` returns for the same question.",
+      "source": "graphify/benchmark.py",
+      "keywords": ["run_benchmark", "token reduction", "corpus tokens"]
+    },
+    {
+      "id": "L1-07",
+      "level": "L1",
+      "question": "What are the five `FileType` enum values defined in `detect.py`?",
+      "answer": "`CODE`, `DOCUMENT`, `PAPER`, `IMAGE`, `VIDEO`.",
+      "source": "graphify/detect.py",
+      "keywords": ["FileType", "CODE", "DOCUMENT", "PAPER", "IMAGE", "VIDEO"]
+    },
+    {
+      "id": "L1-08",
+      "level": "L1",
+      "question": "What input does `build()` take and what does it return?",
+      "answer": "Takes extraction dict(s) (nodes + edges). Returns an `nx.Graph` (NetworkX directed graph).",
+      "source": "graphify/build.py + ARCHITECTURE.md",
+      "keywords": ["build", "extraction", "nx.Graph", "NetworkX"]
+    },
+    {
+      "id": "L1-09",
+      "level": "L1",
+      "question": "What two JSON fields in `graph.json` track versioning?",
+      "answer": "`graph.schema_version` (format version for integrations) and `graph.graphify_version` (the Graphify release that produced the file).",
+      "source": "README.md",
+      "keywords": ["schema_version", "graphify_version"]
+    },
+    {
+      "id": "L1-10",
+      "level": "L1",
+      "question": "What are the five analysis functions exposed by `analyze.py`?",
+      "answer": "`god_nodes(G)`, `surprising_connections(G)`, `suggest_questions(G, communities, community_labels)`, `find_import_cycles(G)`, `graph_diff(G_old, G_new)`.",
+      "source": "graphify/analyze.py + ARCHITECTURE.md",
+      "keywords": ["god_nodes", "surprising_connections", "suggest_questions", "find_import_cycles", "graph_diff"]
+    },
+    {
+      "id": "L1-11",
+      "level": "L1",
+      "question": "What is the entry point function in `wiki.py`?",
+      "answer": "`to_wiki(G, communities, output_dir, ...)` — generates one markdown article per community plus an `index.md`.",
+      "source": "graphify/wiki.py + ARCHITECTURE.md",
+      "keywords": ["to_wiki", "wiki", "markdown", "community"]
+    },
+    {
+      "id": "L1-12",
+      "level": "L1",
+      "question": "What is `_CHARS_PER_TOKEN` set to in `benchmark.py`, and what is it used for?",
+      "answer": "4. Used as a coarse fallback token estimator (1 token ≈ 4 chars) when `tiktoken` is not installed.",
+      "source": "graphify/benchmark.py",
+      "keywords": ["_CHARS_PER_TOKEN", "4", "tiktoken", "token estimator"]
+    },
+    {
+      "id": "L1-13",
+      "level": "L1",
+      "question": "What default `query_budget` and `query_depth` does `graphify query` use when not configured?",
+      "answer": "budget = 2000 tokens, depth = 2 hops.",
+      "source": "README.md / graphify/rcfile.py",
+      "keywords": ["query_budget", "query_depth", "2000", "2"]
+    },
+    {
+      "id": "L1-14",
+      "level": "L1",
+      "question": "What two server functions does `serve.py` expose?",
+      "answer": "`serve(graph_path)` (MCP stdio server) and `serve_http(graph_path, *, host, port, ...)` (HTTP server).",
+      "source": "graphify/serve.py + ARCHITECTURE.md",
+      "keywords": ["serve", "serve_http", "MCP", "stdio"]
+    },
+    {
+      "id": "L1-15",
+      "level": "L1",
+      "question": "What graph library does Graphify use to store the knowledge graph in memory?",
+      "answer": "NetworkX (`nx.Graph` / `nx.DiGraph`).",
+      "source": "graphify/build.py, cluster.py, analyze.py",
+      "keywords": ["NetworkX", "nx.Graph"]
+    },
+
+    // ── L2: Reasoning (20 câu) ────────────────────────────────────────────
+    {
+      "id": "L2-01",
+      "level": "L2",
+      "question": "Why does `cluster.py` suppress stdout/stderr during Leiden community detection?",
+      "answer": "graspologic emits ANSI escape sequences (progress bars, colored warnings) that corrupt PowerShell 5.1's scroll buffer on Windows. Output is redirected to a StringIO to prevent this.",
+      "source": "graphify/cluster.py (_suppress_output docstring)",
+      "keywords": ["suppress_output", "ANSI", "PowerShell", "Windows", "graspologic"]
+    },
+    {
+      "id": "L2-02",
+      "level": "L2",
+      "question": "When the same node is extracted by both the AST pass and the semantic pass, which one survives in `build()`?",
+      "answer": "The semantic node silently overwrites the AST node because `nx.add_node()` is idempotent and extractions are added in AST-first order. Semantic nodes carry richer labels; AST nodes have precise source_location.",
+      "source": "graphify/build.py (layer-2 deduplication comment)",
+      "keywords": ["AST", "semantic", "overwrites", "idempotent", "deduplication"]
+    },
+    {
+      "id": "L2-03",
+      "level": "L2",
+      "question": "What problem does calling `extract()` without the `root` parameter cause?",
+      "answer": "Graphify infers root from the common parent of the passed paths. For a single-file call, root becomes that file's own directory, so node IDs carry machine-specific path segments and cannot be reliably shared.",
+      "source": "graphify/extract.py + ARCHITECTURE.md (Calling extract() section)",
+      "keywords": ["root", "node IDs", "machine-specific", "common parent"]
+    },
+    {
+      "id": "L2-04",
+      "level": "L2",
+      "question": "Why does `cluster.py` call `graspologic_native` directly instead of using `graspologic.partition.leiden()`?",
+      "answer": "Importing `graspologic.partition` pulls in `graspologic.layouts`, which imports `umap` and `pynndescent`, triggering a Numba JIT compilation at import time that takes 7–19 seconds — much longer than the ~1s native Leiden call.",
+      "source": "graphify/cluster.py (_native_leiden docstring)",
+      "keywords": ["graspologic_native", "umap", "pynndescent", "numba", "7-19s", "import cost"]
+    },
+    {
+      "id": "L2-05",
+      "level": "L2",
+      "question": "What is the full pipeline order in Graphify from raw files to output?",
+      "answer": "`detect()` → `extract()` → `build()` → `cluster()` → analyze helpers → `report.generate()` → `export.to_*()`.",
+      "source": "ARCHITECTURE.md",
+      "keywords": ["detect", "extract", "build", "cluster", "analyze", "report", "export"]
+    },
+    {
+      "id": "L2-06",
+      "level": "L2",
+      "question": "Why does `analyze.py` exclude `_BUILTIN_NOISE_LABELS` from god-node rankings?",
+      "answer": "Built-in types like `str`, `int`, `Path`, `Any`, or Swift framework symbols (`SwiftUI`, `View`) have very high degree in any codebase but represent no real project concept. Excluding them prevents them from displacing genuine architectural abstractions.",
+      "source": "graphify/analyze.py (_BUILTIN_NOISE_LABELS comment)",
+      "keywords": ["_BUILTIN_NOISE_LABELS", "god nodes", "str", "int", "Path", "degree"]
+    },
+    {
+      "id": "L2-07",
+      "level": "L2",
+      "question": "How does `build.py`'s 3-layer deduplication work?",
+      "answer": "(1) Within-file: each extractor tracks `seen_ids`, emitting a node ID at most once. (2) Between-files: `nx.add_node()` is idempotent; semantic nodes overwrite AST. (3) Pre-build: the skill merges cached and new semantic results using a `seen` set before passing to `build()`.",
+      "source": "graphify/build.py (top comment)",
+      "keywords": ["seen_ids", "idempotent", "semantic merge", "3-layer", "deduplication"]
+    },
+    {
+      "id": "L2-08",
+      "level": "L2",
+      "question": "How does `validate.py` integrate into the pipeline?",
+      "answer": "`validate_extraction(data)` checks the extraction schema before `build()` consumes it, returning a list of error strings. `assert_valid(data)` raises on failure. This prevents malformed extraction dicts from silently corrupting the graph.",
+      "source": "graphify/validate.py + ARCHITECTURE.md",
+      "keywords": ["validate_extraction", "assert_valid", "schema", "before build"]
+    },
+    {
+      "id": "L2-09",
+      "level": "L2",
+      "question": "What does the `--code-only` flag do when running `graphify extract`?",
+      "answer": "Restricts extraction to code files processed by tree-sitter (local, no LLM). Skips docs, PDFs, and images that would otherwise require an LLM backend.",
+      "source": "README.md (Privacy section)",
+      "keywords": ["code-only", "tree-sitter", "skip docs", "no LLM"]
+    },
+    {
+      "id": "L2-10",
+      "level": "L2",
+      "question": "How does `serve.py`'s `_read_graph()` validate a graph path before loading?",
+      "answer": "Checks (1) suffix is `.json`, (2) file exists, (3) file size is within cap via `check_graph_file_size_cap()`. Raises `ValueError`, `FileNotFoundError`, or `json.JSONDecodeError` on failure.",
+      "source": "graphify/serve.py (_read_graph)",
+      "keywords": ["_read_graph", ".json", "FileNotFoundError", "check_graph_file_size_cap"]
+    },
+    {
+      "id": "L2-11",
+      "level": "L2",
+      "question": "What determines whether `cluster.py` uses Leiden or falls back to Louvain?",
+      "answer": "Leiden (via `graspologic_native`) is used if: (1) `graspologic_native` is installed, (2) the graph is undirected and not a multigraph, (3) no two distinct node objects stringify identically. Otherwise it falls back to `graspologic.partition.leiden`, then to `networkx` Louvain.",
+      "source": "graphify/cluster.py",
+      "keywords": ["graspologic_native", "Leiden", "Louvain", "undirected", "multigraph"]
+    },
+    {
+      "id": "L2-12",
+      "level": "L2",
+      "question": "How does `analyze.py` detect cross-language connections?",
+      "answer": "Maps file extensions to language families via `_LANG_FAMILY` dict (e.g., `.py`→`python`, `.ts`→`js`, `.java`→`jvm`). `_cross_language(src_a, src_b)` returns `True` if both extensions are known but map to different families.",
+      "source": "graphify/analyze.py (_LANG_FAMILY, _cross_language)",
+      "keywords": ["_LANG_FAMILY", "_cross_language", "language family", "extension"]
+    },
+    {
+      "id": "L2-13",
+      "level": "L2",
+      "question": "What is the purpose of `graph.schema_version` in `graph.json`?",
+      "answer": "Allows external integrations (CI tools, scripts) to detect incompatible format changes between Graphify versions without having to parse the full graph structure.",
+      "source": "README.md",
+      "keywords": ["schema_version", "integrations", "incompatible format", "detect changes"]
+    },
+    {
+      "id": "L2-14",
+      "level": "L2",
+      "question": "Why does `report.py` use `_portable_root_label()` instead of the absolute path?",
+      "answer": "To avoid baking the build machine's absolute path into `GRAPH_REPORT.md`. Since the report is tracked in git, using absolute paths would cause different bytes on different machines and leak directory layout into git history.",
+      "source": "graphify/report.py (_portable_root_label docstring)",
+      "keywords": ["_portable_root_label", "absolute path", "git history", "GRAPH_REPORT.md"]
+    },
+    {
+      "id": "L2-15",
+      "level": "L2",
+      "question": "What query commands does the CLI expose after a graph is built?",
+      "answer": "`graphify query \"<question>\"` (scoped subgraph for NL question), `graphify path A B` (shortest path between two nodes), `graphify explain \"<concept>\"` (all connections for a node).",
+      "source": "README.md (Common commands section)",
+      "keywords": ["query", "path", "explain", "scoped subgraph", "shortest path"]
+    },
+    {
+      "id": "L2-16",
+      "level": "L2",
+      "question": "What happens when `graphify path A B` hits an ambiguous node name?",
+      "answer": "The command is refused and the candidates are listed rather than guessed. Exit code 3 signals an ambiguous name; exit code 4 signals no matching node.",
+      "source": "README.md (Using the graph directly)",
+      "keywords": ["ambiguous", "candidates", "exit code 3", "exit code 4"]
+    },
+    {
+      "id": "L2-17",
+      "level": "L2",
+      "question": "How does the `watch.py` module trigger graph rebuilds?",
+      "answer": "`watch(watch_path, debounce=3.0)` monitors the directory and triggers rebuild on file changes. `check_update(watch_path)` only reports whether a re-extraction is pending without triggering it.",
+      "source": "graphify/watch.py + ARCHITECTURE.md",
+      "keywords": ["watch", "debounce", "check_update", "rebuild"]
+    },
+    {
+      "id": "L2-18",
+      "level": "L2",
+      "question": "What LLM backends does `graphify extract` auto-detect, and in what priority order?",
+      "answer": "Gemini → Kimi → Claude → OpenAI → DeepSeek → Azure → Bedrock → Ollama. Detection is based on which API key environment variable is set.",
+      "source": "README.md (Privacy / Data residency section)",
+      "keywords": ["Gemini", "Kimi", "Claude", "OpenAI", "DeepSeek", "Azure", "Bedrock", "Ollama", "priority"]
+    },
+    {
+      "id": "L2-19",
+      "level": "L2",
+      "question": "What does the `--backend ollama` flag enable, and what environment variable configures it?",
+      "answer": "Routes LLM calls for semantic extraction (docs, PDFs, images) to a local Ollama instance. Configured via `OLLAMA_BASE_URL` (defaults to `http://localhost:11434`).",
+      "source": "README.md (Optional extras / Privacy)",
+      "keywords": ["ollama", "OLLAMA_BASE_URL", "local", "semantic extraction"]
+    },
+    {
+      "id": "L2-20",
+      "level": "L2",
+      "question": "What is the purpose of `cache.py`'s `check_semantic_cache()` and `save_semantic_cache()`?",
+      "answer": "`check_semantic_cache` returns cached nodes/edges plus the list of files still needing extraction (cache misses). `save_semantic_cache` persists newly extracted nodes/edges. Together they enable incremental builds that skip unchanged files.",
+      "source": "graphify/cache.py + ARCHITECTURE.md",
+      "keywords": ["check_semantic_cache", "save_semantic_cache", "incremental", "cache miss"]
+    },
+
+    // ── L3: Semantic / Architecture (15 câu) ─────────────────────────────
+    {
+      "id": "L3-01",
+      "level": "L3",
+      "question": "Why does Graphify use graph traversal instead of vector embeddings for code retrieval?",
+      "answer": "Graph traversal follows explicit structural relationships (calls, imports, inherits) that are deterministic and require no LLM. It preserves the semantics of code topology, enables path queries and community detection, and builds the index with zero LLM credits. Vector embeddings lose structural relationships and require re-embedding when code changes.",
+      "source": "README.md ('Not a vector index' section)",
+      "keywords": ["graph traversal", "vector embeddings", "deterministic", "structural", "zero LLM credits"]
+    },
+    {
+      "id": "L3-02",
+      "level": "L3",
+      "question": "What is the architectural significance of separating each pipeline stage (detect, extract, build, cluster) into its own module communicating via plain dicts?",
+      "answer": "Plain dicts decouple stages from each other, making each independently testable and replaceable. Shared state is minimized to the scan root. Any stage can be called standalone (e.g., `extract()` from user code) without initializing the full pipeline.",
+      "source": "ARCHITECTURE.md (Pipeline section)",
+      "keywords": ["decouple", "plain dicts", "independently testable", "standalone", "shared state"]
+    },
+    {
+      "id": "L3-03",
+      "level": "L3",
+      "question": "How does the EXTRACTED vs INFERRED confidence tag help users working with Graphify's output?",
+      "answer": "EXTRACTED edges come from explicit statements in source (import X, calls Y) and are reliable. INFERRED edges are derived by resolution (e.g., resolving an interface call to an implementation) and carry uncertainty. Users can filter by confidence to decide how much to trust a path's overall correctness — `graphify path` reports the weakest hop's confidence.",
+      "source": "README.md + graphify/validate.py",
+      "keywords": ["EXTRACTED", "INFERRED", "confidence", "reliability", "weakest hop"]
+    },
+    {
+      "id": "L3-04",
+      "level": "L3",
+      "question": "What problem do 'god nodes' solve in repository-scale code understanding?",
+      "answer": "In large codebases, some abstractions are referenced by nearly everything (e.g., a base class, an error type). God nodes identify these high-degree hubs so developers can quickly understand what every component depends on and what risks a change to that node carries.",
+      "source": "graphify/analyze.py + README.md",
+      "keywords": ["god nodes", "high-degree", "hub", "dependency", "change risk"]
+    },
+    {
+      "id": "L3-05",
+      "level": "L3",
+      "question": "Why does Graphify's community detection (Leiden algorithm) matter for code understanding, compared to simple module/folder boundaries?",
+      "answer": "Leiden detects communities based on actual call and import relationships across files, so it can find subsystems that cut across directory structure. A folder is an organisational boundary; a Leiden community is a cohesion boundary. Code that logically belongs together but lives in different directories is grouped correctly.",
+      "source": "graphify/cluster.py + README.md",
+      "keywords": ["Leiden", "community", "subsystems", "directory structure", "cohesion"]
+    },
+    {
+      "id": "L3-06",
+      "level": "L3",
+      "question": "What is the main tradeoff Graphify makes between AST extraction and semantic (LLM) extraction?",
+      "answer": "AST extraction is deterministic, local, free (no LLM), fast, and produces precise source locations. Semantic extraction adds cross-file context, richer labels, and understanding of docs/PDFs/images — but requires an LLM API call and cannot work fully offline. Code-only repos can use `--code-only` and never pay the LLM cost.",
+      "source": "README.md + graphify/extract.py",
+      "keywords": ["AST", "semantic", "deterministic", "LLM cost", "source location", "richer labels"]
+    },
+    {
+      "id": "L3-07",
+      "level": "L3",
+      "question": "How does Graphify address the 'lost in the middle' problem for long-context code understanding?",
+      "answer": "By representing the codebase as a graph and returning scoped subgraphs for each query (bounded by `query_budget` and `query_depth`), Graphify never puts the entire codebase into an LLM context window. Only the relevant neighbourhood of the query is retrieved, so relevant information always appears at the front, not buried in the middle.",
+      "source": "README.md (query reference) + BENCHMARKS.md",
+      "keywords": ["lost in the middle", "scoped subgraph", "query_budget", "query_depth", "context window"]
+    },
+    {
+      "id": "L3-08",
+      "level": "L3",
+      "question": "What is the purpose of 'surprising connections' in `analyze.py`?",
+      "answer": "Surprising connections are edges between nodes in different community clusters. They reveal unexpected dependencies or hidden coupling between subsystems that should be independent — useful for architecture review, refactoring decisions, and security analysis.",
+      "source": "graphify/analyze.py",
+      "keywords": ["surprising_connections", "cross-community", "unexpected dependencies", "coupling"]
+    },
+    {
+      "id": "L3-09",
+      "level": "L3",
+      "question": "Why does Graphify log every query to `~/.cache/graphify-queries.log` by default?",
+      "answer": "To give users an audit trail of what questions agents asked against their graph (useful for debugging agent behaviour and understanding which parts of the graph are queried most). Full subgraph responses are NOT stored by default to keep the log small. Users can opt out with `GRAPHIFY_QUERY_LOG_DISABLE=1`.",
+      "source": "README.md (Privacy section)",
+      "keywords": ["graphify-queries.log", "audit trail", "GRAPHIFY_QUERY_LOG_DISABLE", "query logging"]
+    },
+    {
+      "id": "L3-10",
+      "level": "L3",
+      "question": "How does Graphify's MCP server in `serve.py` differ from the CLI query commands?",
+      "answer": "The MCP server exposes graph query tools to AI agents via the Model Context Protocol (stdio or HTTP), so agents like Claude Code can call `query_graph`, `explain_node`, and `trace_path` as structured tool calls within an agentic session. CLI commands are for human use; the MCP server is for agent use.",
+      "source": "graphify/serve.py + README.md",
+      "keywords": ["MCP", "stdio", "tool calls", "agent", "Claude Code", "structured"]
+    },
+    {
+      "id": "L3-11",
+      "level": "L3",
+      "question": "What design decision does Graphify's 'local-first' approach reflect about privacy?",
+      "answer": "Code files processed by tree-sitter never leave the machine. Only docs, PDFs, and images are sent to an LLM if one is configured. This means code with strict data-residency requirements can use `--backend ollama` or `--backend none` for a fully offline graph, while richer multimodal understanding can be layered on top only when the user opts in.",
+      "source": "README.md (Privacy section)",
+      "keywords": ["local-first", "tree-sitter", "data residency", "ollama", "offline", "opt-in"]
+    },
+    {
+      "id": "L3-12",
+      "level": "L3",
+      "question": "Why does Graphify use `%~dp0` in its Windows .bat startup scripts instead of absolute paths?",
+      "answer": "To make the scripts portable across machines and users. `%~dp0` expands to the directory containing the .bat file at runtime, so the scripts work regardless of which drive letter or directory the user installed Graphify into.",
+      "source": "graphify/ollama/start-ollama.bat",
+      "keywords": ["%~dp0", "portable", "drive letter", "runtime path"]
+    },
+    {
+      "id": "L3-13",
+      "level": "L3",
+      "question": "How does Graphify differ from RAG-based code search tools like Sourcegraph Cody or GitHub Copilot's context window?",
+      "answer": "RAG tools embed code as dense vectors and retrieve by cosine similarity — semantically related but structurally unrelated code may be returned. Graphify traverses real structural edges (calls, imports, inherits) so the retrieved context is always structurally connected. This matters most for multi-hop reasoning ('what calls X which uses Y') and change-impact analysis.",
+      "source": "README.md ('Not a vector index') + BENCHMARKS.md",
+      "keywords": ["RAG", "dense vectors", "cosine similarity", "structural edges", "multi-hop", "change-impact"]
+    },
+    {
+      "id": "L3-14",
+      "level": "L3",
+      "question": "What is the significance of the benchmark result 'LOCOMO recall@10 = 0.497 with 0 LLM credits' compared to mem0 (0.048) and BM25 (0.362)?",
+      "answer": "It shows that graph-based structural retrieval outperforms both dense-vector memory (mem0) and lexical search (BM25) on factual recall, while costing nothing to build (mem0 costs ~$3.48 per ingest). The 10x gap over mem0 suggests embedding-based approaches lose structural facts during compression.",
+      "source": "BENCHMARKS.md",
+      "keywords": ["LOCOMO", "recall@10", "0.497", "mem0", "BM25", "0 LLM credits"]
+    },
+    {
+      "id": "L3-15",
+      "level": "L3",
+      "question": "Why does Graphify explicitly not use embeddings for code, even though it supports `mxbai-embed-large` via Ollama for other uses?",
+      "answer": "Code structure is deterministic and fully captured by AST-level relationships (calls, imports, inherits). Embeddings introduce approximation, require ongoing compute cost on every change, and lose explicit structural topology. For the purposes of graph construction, tree-sitter gives exact relationships with no LLM cost. Embeddings are useful as a separate retrieval baseline or for semantic similarity between natural-language descriptions, not for building the graph itself.",
+      "source": "README.md + graphify/extract.py",
+      "keywords": ["no embeddings", "AST", "deterministic", "tree-sitter", "structural topology", "approximation"]
+    }
+  ]
+}

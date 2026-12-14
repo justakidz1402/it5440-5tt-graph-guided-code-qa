@@ -1,0 +1,294 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Chọn đề tài IT5440</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: một cột đọc rộng ~860px; bảng so sánh cuộn ngang riêng; mỗi đề tài là một khối có dải màu theo chương */
+:root{
+  --bg:#f6f7f9; --surface:#ffffff; --ink:#18223a; --muted:#5a6478; --line:#dfe3ea;
+  --accent:#0d6e66; --accent-soft:#e2f2ef;
+  --good:#1f7a3a; --good-bg:#e5f4e9; --mid:#9a6400; --mid-bg:#fbf0d9; --hard:#a8321f; --hard-bg:#fbe6e1;
+  --f-body:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#11161f; --surface:#182030; --ink:#e6eaf2; --muted:#9aa5b8; --line:#2b3547;
+  --accent:#4fc2b4; --accent-soft:#16312f;
+  --good:#7ad49a; --good-bg:#16301f; --mid:#e7b75a; --mid-bg:#33280f; --hard:#f08b78; --hard-bg:#3a1c17; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#11161f; --surface:#182030; --ink:#e6eaf2; --muted:#9aa5b8; --line:#2b3547;
+  --accent:#4fc2b4; --accent-soft:#16312f;
+  --good:#7ad49a; --good-bg:#16301f; --mid:#e7b75a; --mid-bg:#33280f; --hard:#f08b78; --hard-bg:#3a1c17; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15.5px;line-height:1.65;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+main{max-width:880px;margin:0 auto;padding-block:40px 64px;display:flex;flex-direction:column;gap:44px}
+h1,h2,h3{text-wrap:balance;line-height:1.25;margin:0}
+h1{font-size:2rem;font-weight:700;letter-spacing:-.01em}
+h2{font-size:1.4rem;font-weight:700}
+h3{font-size:1.1rem;font-weight:600}
+p{margin:0}
+.eyebrow{font-size:.75rem;letter-spacing:.09em;text-transform:uppercase;color:var(--accent);font-weight:600}
+.lead{color:var(--muted);max-width:68ch}
+section{display:flex;flex-direction:column;gap:16px}
+.mono{font-family:var(--f-mono);font-size:.85em}
+a{color:var(--accent)}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+ul{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:4px}
+
+/* timeline */
+.timeline{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.step{border-top:3px solid var(--line);padding-top:10px;display:flex;flex-direction:column;gap:2px}
+.step.now{border-color:var(--accent)}
+.step b{font-size:.95rem}
+.step span{color:var(--muted);font-size:.88rem}
+
+/* two-track compare */
+.tracks{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.track{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.track h3 .code{font-family:var(--f-mono);color:var(--accent);margin-right:6px}
+.grade{font-size:.88rem;color:var(--muted)}
+.grade b{color:var(--ink)}
+
+/* table */
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:.9rem}
+th,td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600;background:var(--bg)}
+tr:last-child td{border-bottom:0}
+td.num{font-family:var(--f-mono);font-weight:600;color:var(--accent);white-space:nowrap}
+.pill{display:inline-block;padding:1px 9px;border-radius:999px;font-size:.78rem;font-weight:600;white-space:nowrap}
+.p-good{background:var(--good-bg);color:var(--good)}
+.p-mid{background:var(--mid-bg);color:var(--mid)}
+.p-hard{background:var(--hard-bg);color:var(--hard)}
+
+/* topic blocks */
+.topic{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:22px;display:flex;flex-direction:column;gap:16px;min-width:0}
+.topic-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 14px}
+.topic-head .n{font-family:var(--f-mono);font-size:.85rem;color:var(--accent);font-weight:600}
+.meta{display:flex;flex-wrap:wrap;gap:6px}
+.papers{display:flex;flex-direction:column;gap:12px}
+.paper{border-left:2px solid var(--line);padding-left:12px;display:flex;flex-direction:column;gap:3px}
+.paper .t{font-weight:600}
+.paper .src{font-size:.8rem;color:var(--muted)}
+.paper p{font-size:.92rem}
+.kw{font-size:.88rem;color:var(--muted)}
+.ideas{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.idea{background:var(--bg);border-radius:8px;padding:12px 14px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.idea h4{margin:0;font-size:.8rem;text-transform:uppercase;letter-spacing:.07em;color:var(--accent)}
+.idea ul{font-size:.9rem}
+.risk{font-size:.9rem}
+.risk b{color:var(--hard)}
+
+.shortlist{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.pick{background:var(--accent-soft);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:6px}
+.pick .code{font-family:var(--f-mono);font-weight:600;color:var(--accent)}
+.note{font-size:.88rem;color:var(--muted);border-top:1px solid var(--line);padding-top:14px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<main>
+<header style="display:flex;flex-direction:column;gap:12px">
+  <span class="eyebrow">IT5440 · Học kỳ 2026.1 · PGS.TS. Huỳnh Quyết Thắng</span>
+  <h1>Chọn đề tài tiểu luận IT5440</h1>
+  <p class="lead">Tổng hợp từ <i>Hướng dẫn tiểu luận 2026</i>, đề cương học phần và 22 bài báo thầy giao cho 7 chủ đề (chương 9–15). Mỗi chủ đề có hai hướng: nghiên cứu khoa học (KH) và đánh giá triển khai thực tế (TT), tổng cộng 14 mã đề tài 1KH–7KH, 1TT–7TT. Nhóm 7 học viên, làm trong khoảng 3 tuần.</p>
+</header>
+
+<section>
+  <span class="eyebrow">Lịch</span>
+  <h2>Mốc thời gian</h2>
+  <div class="timeline">
+    <div class="step now"><b>Tuần 4–5/11</b><span>Chốt nhóm và đăng ký đề tài. Đang ở mốc này.</span></div>
+    <div class="step"><b>Tuần 18–19/11</b><span>Báo cáo lần 1: xong ít nhất 2/4 nội dung.</span></div>
+    <div class="step"><b>Tuần 25–26/11</b><span>Báo cáo lần 2: xong ít nhất 3/4 nội dung.</span></div>
+    <div class="step"><b>Tháng 12/2026</b><span>Hoàn thiện, nộp sản phẩm và bảo vệ.</span></div>
+  </div>
+  <p class="grade">Mỗi lần báo cáo trình bày bằng slide theo mẫu. Bài tập nhóm chiếm 20% điểm học phần. Sản phẩm nộp: báo cáo đầy đủ, báo cáo tóm tắt dạng bài báo, slide, tài liệu hướng dẫn, mã nguồn và dữ liệu. Viết tiếng Việt hoặc tiếng Anh đều được.</p>
+</section>
+
+<section>
+  <span class="eyebrow">Hai hướng</span>
+  <h2>KH hay TT: yêu cầu và cách chấm</h2>
+  <div class="tracks">
+    <div class="track">
+      <h3><span class="code">xKH</span>Nghiên cứu khoa học</h3>
+      <p>Bốn nội dung phải làm, có dùng AI hỗ trợ:</p>
+      <ul>
+        <li>Đọc 3 bài báo, xác định từ khóa, tìm thêm tài liệu liên quan.</li>
+        <li>Xây dựng ít nhất 3 câu hỏi nghiên cứu (RQ), cách thực hiện, thực nghiệm với công cụ nhóm thông thạo.</li>
+        <li>Nêu đóng góp khoa học (contributions) và triết lý khoa học của nhóm.</li>
+        <li>Viết một bài báo đủ điều kiện đăng arXiv.</li>
+      </ul>
+      <p class="grade"><b>A (8.5–10):</b> bài báo hoàn chỉnh, nộp được arXiv hoặc hội nghị/tạp chí. <b>B (7–8.4):</b> đủ mọi khâu nhưng chưa đủ tầm khoa học. <b>C/D:</b> thiếu ít nhất 1 trong 4 nội dung.</p>
+    </div>
+    <div class="track">
+      <h3><span class="code">xTT</span>Đánh giá triển khai thực tế</h3>
+      <p>Như KH, cộng thêm việc tìm một doanh nghiệp đồng ý hỗ trợ (“công ty Z”):</p>
+      <ul>
+        <li>Khảo sát hiện trạng ở công ty Z, đề xuất quy trình cho một khâu phân tích/phát triển phần mềm.</li>
+        <li>Ít nhất 3 RQ gắn với triển khai ở công ty Z.</li>
+        <li>Nêu rõ phương pháp đo lường, đánh giá hiệu quả triển khai.</li>
+        <li>Báo cáo triển khai thực nghiệm, đủ điều kiện đăng arXiv.</li>
+      </ul>
+      <p class="grade"><b>A:</b> báo cáo chi tiết, thấy rõ hiệu quả ở công ty Z, <b>có xác nhận của công ty</b>. <b>B:</b> đủ khâu nhưng chưa thấy hiệu quả. Hướng này hợp nhóm có thành viên đang đi làm, có quyền chạy công cụ trên mã nguồn thật.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <span class="eyebrow">So sánh nhanh</span>
+  <h2>7 chủ đề trên một bảng</h2>
+  <p class="lead">Mức độ khó và chi phí là đánh giá của tôi dựa trên phần tóm tắt, công cụ và dữ liệu trong các bài báo, xét cho khung thời gian 3 tuần.</p>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>#</th><th>Chủ đề (chương)</th><th>Kỹ thuật chính trong 3 bài</th><th>Công cụ / ngôn ngữ</th><th>Độ khó KH</th><th>Độ khó TT</th></tr></thead>
+      <tbody>
+        <tr><td class="num">1</td><td>Phân tích chương trình cho kiểm thử (Ch.9)</td><td>Metamorphic coverage; chọn kiểm thử hồi quy cho Python; khảo sát sinh test bằng LLM</td><td>Python, pytest, coverage; code mở</td><td><span class="pill p-good">Vừa</span></td><td><span class="pill p-good">Dễ</span></td></tr>
+        <tr><td class="num">2</td><td>Phát hiện và định vị lỗi (Ch.10)</td><td>LLM + phổ vi phạm ngữ nghĩa; profiling vi sai cho lỗi hiệu năng; crash report + LLM ở doanh nghiệp</td><td>Python, Java, LLM nhỏ/lớn</td><td><span class="pill p-mid">Vừa–khó</span></td><td><span class="pill p-good">Dễ–vừa</span></td></tr>
+        <tr><td class="num">3</td><td>Phân tích hướng bảo mật (Ch.11)</td><td>Sinh truy vấn CodeQL từ CVE; fuzzing hướng sink + agent; quét OSS vệ tinh; sửa lỗ hổng có exploit đối kháng</td><td>CodeQL, Semgrep, Jazzer, SCA/SAST</td><td><span class="pill p-hard">Khó</span></td><td><span class="pill p-good">Dễ</span></td></tr>
+        <tr><td class="num">4</td><td>Sửa lỗi, tái cấu trúc, kiểm chứng bản vá (Ch.12)</td><td>Khảo sát APR dùng LLM; bằng chứng kiểm chứng của repair agent; rủi ro refactor do LLM sinh</td><td>SWE-bench, Java, agent LLM</td><td><span class="pill p-mid">Vừa–khó</span></td><td><span class="pill p-mid">Vừa</span></td></tr>
+        <tr><td class="num">5</td><td>LLM cho hiểu mã nguồn (Ch.13)</td><td>Khảo sát LLM4SE; semantic recall trong ngữ cảnh dài; khảo sát SE ∩ bảo mật; RAG trên kho mã lớn (Ericsson)</td><td>LLM, RAG, embedding, call graph</td><td><span class="pill p-mid">Vừa</span></td><td><span class="pill p-good">Dễ–vừa</span></td></tr>
+        <tr><td class="num">6</td><td>Phân tích lai: tĩnh + động + LLM (Ch.14)</td><td>Literate programming kiểm chứng được; sửa C sinh bởi LLM nhờ CodeQL + KLEE + RAG; phân loại lỗi CI</td><td>CodeQL, KLEE, model checking, CI</td><td><span class="pill p-good">Vừa</span></td><td><span class="pill p-mid">Vừa</span></td></tr>
+        <tr><td class="num">7</td><td>Phân tích mã do AI sinh (Ch.15)</td><td>Phân loại sự cố an toàn của coding agent; sinh C + đặc tả ACSL kiểm chứng được; độ trung thực của đặc tả do LLM sinh</td><td>Frama-C/ACSL, khai phá GitHub issues</td><td><span class="pill p-hard">Khó</span></td><td><span class="pill p-mid">Vừa</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <span class="eyebrow">Chi tiết</span>
+  <h2>Từng chủ đề và các bài báo</h2>
+
+  <article class="topic">
+    <div class="topic-head"><span class="n">Đề tài 1 · Chương 9</span><h3>Phân tích chương trình cho kiểm thử phần mềm</h3></div>
+    <p class="kw">Từ khóa: metamorphic testing, test oracle, coverage criteria, mutation testing, regression test selection (RTS), LLM test generation.</p>
+    <div class="papers">
+      <div class="paper"><span class="t">Metamorphic Coverage</span><span class="src">Ba, Jiang, Rigger · ISSTA 2026 · <span class="mono">2508.16307</span> · code: github.com/nus-test/metamorphic_coverage</span><p>Đề xuất độ đo MC: phần mã chạy khác nhau giữa hai đầu vào của một quan hệ biến hình. MC tương quan với số lỗi tốt hơn line coverage, nhanh hơn mutation testing 359 lần, tìm thêm 41% lỗi khi dùng làm phản hồi cho fuzzing DBMS.</p></div>
+      <div class="paper"><span class="t">Names Are All You Need: Effective and Safe RTS for Python (NameRTS)</span><span class="src">Wang, Pradel, Liu · 2026 · <span class="mono">2605.25356</span> · code: github.com/ZJU-CTAG/NameRTS</span><p>Chọn test hồi quy cho Python bằng đồ thị hai phía phần tử mã ↔ tên định danh, không cần call graph. Bỏ qua 69.9% file test, giảm 45.6% thời gian, an toàn ở 99.6% commit. Có bộ dữ liệu 500 commit từ 10 dự án.</p></div>
+      <div class="paper"><span class="t">LLM-Based Test Generation: Information Sources, Generation Strategies, and Quality Evidence</span><span class="src">Liang và cộng sự · khảo sát, 10/2026 · <span class="mono">2610.05001</span></span><p>Khảo sát 95 nguồn, chia theo mục tiêu kiểm thử, thông tin đầu vào, cơ chế sinh và loại bằng chứng chất lượng. Hữu ích để viết phần tổng quan và tìm khoảng trống nghiên cứu.</p></div>
+    </div>
+    <div class="ideas">
+      <div class="idea"><h4>Gợi ý 1KH</h4><ul><li>Chạy lại NameRTS trên dự án Python mới, so với chọn test bằng LLM hoặc kết hợp hai cách.</li><li>Dùng LLM sinh quan hệ biến hình rồi đánh giá bằng MC thay cho line coverage.</li></ul></div>
+      <div class="idea"><h4>Gợi ý 1TT</h4><ul><li>Đưa RTS vào pipeline CI của công ty Z (Python), đo thời gian CI tiết kiệm và số lỗi bị bỏ sót.</li><li>Số liệu dễ đo, dễ xin xác nhận.</li></ul></div>
+    </div>
+    <p class="risk"><b>Rủi ro:</b> NameRTS chỉ cho Python; nếu công ty Z dùng Java/.NET phải tìm công cụ RTS khác (Ekstazi, STARTS).</p>
+  </article>
+
+  <article class="topic">
+    <div class="topic-head"><span class="n">Đề tài 2 · Chương 10</span><h3>Phát hiện lỗi và định vị lỗi</h3></div>
+    <p class="kw">Từ khóa: spectrum-based fault localization (Tarantula, Ochiai), semantic bugs, LLM-based FL, performance profiling, crash report clustering, root-cause analysis.</p>
+    <div class="papers">
+      <div class="paper"><span class="t">SemLoc: Structured Grounding of Free-Form LLM Reasoning for Fault Localization</span><span class="src">Yang và cộng sự (UC Riverside, Cisco) · 03/2026 · <span class="mono">2603.29109</span></span><p>LLM suy ra ràng buộc ngữ nghĩa gắn vào vị trí cụ thể trong chương trình, chèn mã kiểm tra khi chạy, lập ma trận vi phạm ràng buộc × test rồi tính điểm nghi ngờ như SBFL. Top-1 42.8%, Top-3 68% trên 250 chương trình Python (SemFault-250).</p></div>
+      <div class="paper"><span class="t">EffiHolmes: Differential Profiling-Guided Repository-Level Time Inefficiency Fix Localization</span><span class="src">Yang, Peng, Ding · ASE 2026 · <span class="mono">2608.03558</span></span><p>Định vị chỗ cần sửa cho lỗi chậm (không có test fail): profiling so sánh tải mặc định và tải phóng to, trích đường thực thi, rồi để LLM suy luận. Có benchmark RepoEffi-Bench gồm 140 issue Python.</p></div>
+      <div class="paper"><span class="t">Integrating Crash Report Mining and LLMs for Bug Localization and Repair: An Industrial Report</span><span class="src">Medeiros và cộng sự · báo cáo công nghiệp · <span class="mono">2609.04483</span></span><p>Gom cụm stack trace, xếp hạng file/method nghi ngờ rồi đưa cho LLM định vị và sửa. Trên 38 lỗi crash ở hai hệ Java doanh nghiệp: định vị đúng tới 71%, sửa đúng 52%.</p></div>
+    </div>
+    <div class="ideas">
+      <div class="idea"><h4>Gợi ý 2KH</h4><ul><li>Tái hiện SemLoc với LLM nhỏ chạy local (Qwen, DeepSeek-Coder), so với Ochiai/Tarantula trong đề cương.</li><li>Mở rộng sang Java hoặc lỗi đa vị trí.</li></ul></div>
+      <div class="idea"><h4>Gợi ý 2TT</h4><ul><li>Làm lại đúng quy trình của bài báo công nghiệp trên log crash/exception của công ty Z.</li><li>Bài báo thứ 3 là khuôn mẫu sẵn cho báo cáo triển khai.</li></ul></div>
+    </div>
+    <p class="risk"><b>Rủi ro:</b> 2TT cần quyền đọc log lỗi thật và mã nguồn; dữ liệu có thể nhạy cảm nên khó công bố trên arXiv nếu không ẩn danh hóa.</p>
+  </article>
+
+  <article class="topic">
+    <div class="topic-head"><span class="n">Đề tài 3 · Chương 11</span><h3>Phân tích chương trình hướng bảo mật</h3></div>
+    <p class="kw">Từ khóa: taint analysis (source–sink–sanitizer), CodeQL, SAST, SCA/SBOM, secret scanning, directed fuzzing, CVE, vulnerability repair. Thư mục này có 4 bài.</p>
+    <div class="papers">
+      <div class="paper"><span class="t">QLCoder: A Query Synthesizer for Static Analysis of Security Vulnerabilities</span><span class="src">Wang, Li, Dutta, Naik · ICLR 2026 · <span class="mono">2511.08462</span> · code: github.com/neuralprogram/qlcoder</span><p>Agent dựa trên Claude Code tự viết truy vấn CodeQL từ thông tin CVE, có LSP và RAG hỗ trợ. Đúng 53.4% trên 176 CVE Java (Claude Code thuần chỉ 10%), F1 0.7.</p></div>
+      <div class="paper"><span class="t">Contextualizing Sink Knowledge for Java Vulnerability Discovery (GONDAR)</span><span class="src">Fleischer, Zhang và cộng sự (Georgia Tech, Samsung) · <span class="mono">2604.01645</span></span><p>Fuzzing hướng vào các API nguy hiểm (sink) với hai agent LLM: một agent tìm đường tới sink, một agent tạo exploit. Tìm gấp 4 lần lỗ hổng so với Jazzer; từng góp phần cho đội vô địch DARPA AIxCC.</p></div>
+      <div class="paper"><span class="t">An Empirical Security Analysis of Open-Source Software Used in Onboard Satellite Systems</span><span class="src">Idan và cộng sự · 09/2026 · <span class="mono">2609.15425</span></span><p>Pipeline SBOM + SCA + SAST + quét IaC + quét secret trên 126 repo, lọc và khử trùng lặp còn 2,827 phát hiện, phân loại theo CWE.</p></div>
+      <div class="paper"><span class="t">P2Patch: Exploit-Guided Vulnerability Repair</span><span class="src">Iranmanesh và cộng sự · 10/2026 · <span class="mono">2610.20245</span> · code: github.com/P2Patch/P2patch</span><p>Vòng lặp đối kháng: agent tấn công tìm exploit mới cho bản vá, agent sửa phải chặn mọi exploit tích lũy. 41% lần chạy lộ thêm exploit sau khi bản vá đã chặn PoV ban đầu.</p></div>
+    </div>
+    <div class="ideas">
+      <div class="idea"><h4>Gợi ý 3KH</h4><ul><li>Phiên bản nhẹ của QLCoder: LLM sinh luật Semgrep (dễ hơn CodeQL) từ CVE, đánh giá trên phiên bản lỗi và phiên bản đã vá.</li></ul></div>
+      <div class="idea"><h4>Gợi ý 3TT</h4><ul><li>Áp dụng pipeline của bài báo vệ tinh cho các repo của công ty Z: Syft (SBOM), Trivy/OSV (SCA), Semgrep (SAST), Gitleaks (secret).</li><li>Đo số phát hiện, tỉ lệ cảnh báo sai, thời gian xử lý trước/sau. Công cụ miễn phí, hầu như công ty nào cũng làm được.</li></ul></div>
+    </div>
+    <p class="risk"><b>Rủi ro:</b> 3KH theo hướng fuzzing/exploit cần nhiều tài nguyên và kinh nghiệm bảo mật. 3TT cần công ty đồng ý cho quét mã nguồn và công khai số liệu đã ẩn danh.</p>
+  </article>
+
+  <article class="topic">
+    <div class="topic-head"><span class="n">Đề tài 4 · Chương 12</span><h3>Sửa lỗi chương trình, tái cấu trúc và kiểm chứng bản vá</h3></div>
+    <p class="kw">Từ khóa: automated program repair (APR), repair agents, patch validation, overfitting patches, SWE-bench, behavior-preserving refactoring.</p>
+    <div class="papers">
+      <div class="paper"><span class="t">A Survey of LLM-based Software Repair: Taxonomies, Design Paradigms, and Applications</span><span class="src">Yang và cộng sự · khảo sát, bản v3 · <span class="mono">2506.23749</span> · code: github.com/GLEAM-Lab/ProgramRepair</span><p>Phân loại 66 hệ thống sửa lỗi bằng LLM theo 4 kiểu: fine-tuning, prompting, quy trình cố định, agentic. Có kiểm tra xem kết quả các bài có so sánh được với nhau không.</p></div>
+      <div class="paper"><span class="t">Validation Evidence in LLM Repair Agents: How Much of What Passes Actually Tests the Bug?</span><span class="src">Xu, Wu · 07/2026 · <span class="mono">2607.28871</span></span><p>Chạy lại mỗi lệnh test của agent trên mã lỗi, mã ứng viên và bản vá chuẩn. 46% lần test “pass” không mang thông tin gì về lỗi. Phản hồi “test này có pass trên mã lỗi không” giảm tình trạng đóng bản vá thiếu bằng chứng 7.8 điểm %.</p></div>
+      <div class="paper"><span class="t">When LLM-Generated Refactorings Ripple: An Empirical Study of Repository Adoption Readiness</span><span class="src">Waseem, Ahmad, Abrahamsson · 10/2026 · <span class="mono">2610.24790</span></span><p>1,500 lần refactor bằng LLM trên 150 file Java từ 15 repo. 93.8% có rủi ro cao về hợp đồng/phụ thuộc, 7.3% làm hỏng nơi gọi, chỉ 8 ứng viên đạt mức rủi ro thấp.</p></div>
+    </div>
+    <div class="ideas">
+      <div class="idea"><h4>Gợi ý 4KH</h4><ul><li>Lặp lại nghiên cứu refactoring cho Python/TypeScript với LLM nhỏ, thêm bước kiểm chứng bằng phân tích tĩnh.</li><li>Hoặc áp dụng ý tưởng B/S/G replay vào một agent mã nguồn mở trên tập con SWE-bench Lite.</li></ul></div>
+      <div class="idea"><h4>Gợi ý 4TT</h4><ul><li>Quy trình duyệt bản vá/refactor do AI sinh ở công ty Z: kiểm tra phá vỡ API, chạy test hồi quy, có người duyệt. Đo tỉ lệ bản vá được chấp nhận.</li></ul></div>
+    </div>
+    <p class="risk"><b>Rủi ro:</b> chạy repair agent trên SWE-bench tốn chi phí API và cần Docker, máy đủ mạnh.</p>
+  </article>
+
+  <article class="topic">
+    <div class="topic-head"><span class="n">Đề tài 5 · Chương 13</span><h3>Mô hình ngôn ngữ lớn cho hiểu mã nguồn và phân tích chương trình</h3></div>
+    <p class="kw">Từ khóa: code embeddings, code summarization, repository-level code understanding, RAG, long-context, semantic recall, hallucination. Thư mục này có 4 bài.</p>
+    <div class="papers">
+      <div class="paper"><span class="t">A Survey on Large Language Models for Software Engineering</span><span class="src">Zhang và cộng sự · khảo sát, 61 trang · <span class="mono">2312.15223</span></span><p>Tổng hợp 947 nghiên cứu cho 112 tác vụ SE. Bản gốc từ 2023 nên dùng làm nền, không phải bài mới nhất.</p></div>
+      <div class="paper"><span class="t">Sense and Sensitivity: Semantic Recall in Long-Context Code Understanding</span><span class="src">Štorek và cộng sự (Columbia) · <span class="mono">2505.13353</span> · code có trên GitHub</span><p>LLM nhớ nguyên văn mã rất tốt nhưng hiểu ngữ nghĩa kém đi khi đoạn mã nằm giữa ngữ cảnh dài. Đề xuất tác vụ SemTrace; độ chính xác trung vị giảm 92.7%.</p></div>
+      <div class="paper"><span class="t">LLMs at the Intersection of Software Engineering and Software Security</span><span class="src">Lin và cộng sự · khảo sát, 08/2026 · <span class="mono">2608.21107</span></span><p>Khung đảm bảo gồm 5 mặt: đúng chức năng, bảo mật, độ tin cậy vận hành, nguồn gốc bằng chứng, quyền hạn agent. Kèm giao thức báo cáo tối thiểu.</p></div>
+      <div class="paper"><span class="t">Code Comprehensor: Hierarchical Documentation and Cross-Modal Retrieval for Large Repositories</span><span class="src">Roychowdhury và cộng sự (Ericsson) · 10/2026 · <span class="mono">2610.30016</span></span><p>Call graph + LLM sinh tài liệu phân cấp + bộ mã hóa kiểu CLIP để tìm mã theo câu hỏi, trả lời qua MCP. Thử trên OpenCV và kho 5 triệu dòng nội bộ, faithfulness trên 90%.</p></div>
+    </div>
+    <div class="ideas">
+      <div class="idea"><h4>Gợi ý 5KH</h4><ul><li>Đo semantic recall với LLM nhỏ/mã nguồn mở, hoặc với câu hỏi tiếng Việt.</li><li>Xem RAG có giảm hiệu ứng “lạc giữa ngữ cảnh” không.</li></ul></div>
+      <div class="idea"><h4>Gợi ý 5TT</h4><ul><li>Dựng hệ hỏi–đáp RAG trên kho mã của công ty Z để hỗ trợ nhân viên mới. Đo độ chính xác câu trả lời và thời gian onboarding.</li><li>Gắn với bài tập cá nhân chương 13 (RAG trên kho mã).</li></ul></div>
+    </div>
+    <p class="risk"><b>Rủi ro:</b> đưa mã nguồn công ty vào LLM đám mây có thể bị cấm; nên chuẩn bị phương án LLM chạy local.</p>
+  </article>
+
+  <article class="topic">
+    <div class="topic-head"><span class="n">Đề tài 6 · Chương 14</span><h3>Phân tích chương trình lai: công cụ tĩnh, bằng chứng động và LLM</h3></div>
+    <p class="kw">Từ khóa: hybrid analysis, symbolic execution (KLEE), CodeQL, retrieval-augmented repair, human-in-the-loop, model checking, CI test failure triage.</p>
+    <div class="papers">
+      <div class="paper"><span class="t">Guiding Human Validation of LLM-Generated Code via Verifiable Literate Programming (VLP)</span><span class="src">Yuan, Lu và cộng sự (HKU) · 07/2026 · <span class="mono">2607.02333</span></span><p>Chèn một tầng tài liệu ngôn ngữ tự nhiên không mơ hồ giữa prompt và mã để người dùng duyệt; sinh kiểm tra và thuộc tính hình thức rồi kiểm bằng model checking. pass@1 tăng từ 28.7–73.2% lên 65.4–93.5%.</p></div>
+      <div class="paper"><span class="t">Tool-Guided Retrieval-Augmented Repair for Securing LLM-Generated C Code</span><span class="src">Sriram, Pradhan, Saha (Penn State) · bài ngắn 6 trang · <span class="mono">2607.21641</span></span><p>Vòng lặp: lỗi biên dịch + CodeQL + KLEE + truy xuất mẫu sửa trước đó → LLM sửa lại. Với CodeLlama 7B, tỉ lệ lỗi bảo mật giảm từ 49% xuống 19%.</p></div>
+      <div class="paper"><span class="t">HyTri: Hybrid Triage of CI Failures via LLM-Guided Semantic Reasoning and Change Attribution</span><span class="src">Broide, Mordoch, Stern · ASE 2026 · DOI 10.1145/3832783.3837467</span><p>Gom các test fail trong một bản build CI theo nguyên nhân gốc, kết hợp suy luận LLM với tín hiệu từ thay đổi mã. Có benchmark MFCI và thử trên Defects4J đa lỗi.</p></div>
+    </div>
+    <div class="ideas">
+      <div class="idea"><h4>Gợi ý 6KH</h4><ul><li>Bài thứ 2 ngắn, dùng LLM nhỏ, dễ tái hiện. Mở rộng sang Python (Bandit/Semgrep + Hypothesis/CrossHair) hoặc thêm bằng chứng động (sanitizer, fuzzing).</li><li>So sánh đóng góp riêng của từng nguồn bằng chứng (ablation).</li></ul></div>
+      <div class="idea"><h4>Gợi ý 6TT</h4><ul><li>Áp dụng ý tưởng HyTri cho CI của công ty Z: tự gom nhóm test fail theo nguyên nhân, đo thời gian xử lý build lỗi.</li></ul></div>
+    </div>
+    <p class="risk"><b>Rủi ro:</b> KLEE chỉ chạy tốt trên Linux/Docker; cần thành viên quen C và LLVM. 6TT cần công ty có CI với nhiều test.</p>
+  </article>
+
+  <article class="topic">
+    <div class="topic-head"><span class="n">Đề tài 7 · Chương 15</span><h3>Phân tích chương trình cho mã nguồn do AI sinh</h3></div>
+    <p class="kw">Từ khóa: AI-generated code, coding agents, operational safety, formal verification, ACSL, Frama-C/WP, specification generation, requirement–code consistency.</p>
+    <div class="papers">
+      <div class="paper"><span class="t">What Breaks When LLMs Code? Operational Safety Failures of Agentic Code Assistants</span><span class="src">Al Hasan, Biswas · ASE 2026 · <span class="mono">2605.30777</span></span><p>Khai phá 16,586 issue GitHub của các công cụ coding agent, xác nhận 547 sự cố thật, xây dựng phân loại 33 loại rủi ro theo 7 chiều. 326/547 sự cố ở mức cao hoặc nghiêm trọng.</p></div>
+      <div class="paper"><span class="t">From Natural Language to Verified C: Verification-Guided Generation with ACSL (VeriGen-C)</span><span class="src">Wang, Li, Sun, Cai · 10/2026 · <span class="mono">2610.30725</span></span><p>Sinh đồng thời mã C và đặc tả ACSL, ràng buộc cả hai để Frama-C chứng minh được. Tỉ lệ lời giải được kiểm chứng tăng từ 5.5% lên 44.5% trên HumanEval-X.</p></div>
+      <div class="paper"><span class="t">Are LLM-Generated Formal Specifications Faithful to Their Requirements?</span><span class="src">Wang, Chen, Sun, Feng · 10/2026 · <span class="mono">2610.32053</span></span><p>Khi mã sai, LLM có thể sinh đặc tả yếu hoặc chạy theo mã nên vẫn “qua” kiểm chứng. Benchmark 1,403 chương trình C.</p></div>
+    </div>
+    <div class="ideas">
+      <div class="idea"><h4>Gợi ý 7KH</h4><ul><li>Lặp lại nghiên cứu đặc tả hai chiều với LLM khác, hoặc thêm bước sinh test/đột biến để phát hiện đặc tả yếu.</li><li>Hoặc làm phân loại sự cố cho một công cụ agent khác (chỉ cần khai phá issue, không cần GPU).</li></ul></div>
+      <div class="idea"><h4>Gợi ý 7TT</h4><ul><li>Bộ checklist và guardrail cho mã do AI sinh ở công ty Z (tham chiếu mục 15.10 trong đề cương). Đo số lỗi/sự cố phát hiện trước và sau khi áp dụng.</li></ul></div>
+    </div>
+    <p class="risk"><b>Rủi ro:</b> Frama-C/ACSL có đường học dốc, 3 tuần là gấp nếu nhóm chưa từng dùng phương pháp hình thức.</p>
+  </article>
+</section>
+
+<section>
+  <span class="eyebrow">Gợi ý</span>
+  <h2>Nên cân nhắc trước</h2>
+  <p class="lead">Ưu tiên đề tài có mã nguồn mở và dữ liệu sẵn, chạy được trên máy của nhóm, kết quả đo được trong 2 tuần. Hai lựa chọn cho mỗi hướng:</p>
+  <div class="shortlist">
+    <div class="pick"><span class="code">6KH</span><p>Bài sửa mã C bằng CodeQL + KLEE + RAG ngắn, dùng LLM nhỏ, dễ tái hiện và mở rộng thành bài báo.</p></div>
+    <div class="pick"><span class="code">1KH</span><p>NameRTS và Metamorphic Coverage đều có code và dữ liệu công khai; Python dễ tiếp cận.</p></div>
+    <div class="pick"><span class="code">3TT</span><p>Pipeline quét bảo mật bằng công cụ miễn phí, áp dụng được cho gần như mọi công ty, số liệu rõ ràng.</p></div>
+    <div class="pick"><span class="code">2TT</span><p>Bài báo công nghiệp về crash report + LLM là khuôn mẫu gần như đầy đủ cho báo cáo triển khai.</p></div>
+  </div>
+  <p><b>Nên tránh nếu nhóm chưa có kinh nghiệm:</b> 3KH theo hướng fuzzing/exploit, 7KH theo hướng Frama-C, 4KH nếu không có ngân sách API.</p>
+  <h3>Trước khi đăng ký, nhóm nên trả lời</h3>
+  <ul>
+    <li>Có thành viên nào đang làm ở công ty có thể đóng vai công ty Z và ký xác nhận không? Nếu không, chọn KH.</li>
+    <li>Nhóm mạnh ngôn ngữ nào: Python, Java hay C? Mỗi chủ đề nghiêng về một ngôn ngữ.</li>
+    <li>Có GPU hoặc ngân sách API LLM không? Đề tài 2, 4, 5 dùng LLM nhiều.</li>
+    <li>Đã chọn được một bài “xương sống” để tái hiện kết quả trước báo cáo lần 1 chưa?</li>
+    <li>Đã có sẵn đề tài dự phòng nếu nhóm khác đăng ký trước chưa?</li>
+  </ul>
+  <p class="note">Ghi chú: file phân nhóm có 14 nhóm (12 KHMT, 2 CNTT), đúng bằng 14 mã đề tài, nên nhiều khả năng mỗi nhóm nhận một mã riêng. Đây là suy luận, cần hỏi lại thầy về cách phân đề (đăng ký trước được trước hay bốc thăm). Hướng dẫn chỉ nói “khoảng 100 học viên, 7 chủ đề, hai hướng”.</p>
+</section>
+</main>
+
+</body></html>

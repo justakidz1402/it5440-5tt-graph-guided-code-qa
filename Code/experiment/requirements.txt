@@ -1,0 +1,27 @@
+# Experiment IT5440 – 5TT. Phiên bản lấy từ `pip freeze` của ../.venv (Python 3.11.8, 2026-12-08).
+# Lượt chính 2026-12-05 được chạy trên Python 3.12.10 (xem runs/2026-12-05-80q-qwen3-claude/manifest.json).
+#
+#   python -m venv ../.venv
+#   ../.venv/Scripts/python -m pip install -r requirements.txt
+#   ../.venv/Scripts/python -m pip install -e ../graphify      # Graphify, xem dưới
+#
+# Graphify (gói `graphifyy`, lệnh `graphify`) KHÔNG cài từ PyPI: dùng bản cục bộ ../graphify
+# cài dạng editable, commit 5eedffa87476a063a05bed96f17275ed63f05c1a (báo version 0.9.105,
+# trùng graphify_version trong manifest lượt chính). Graphify tự kéo networkx, rapidfuzz,
+# pyyaml, tree-sitter + các grammar. Chỉ cần Graphify để dựng lại graph (`graphify update`)
+# và cho B2/B3 khi truy hồi; reproduce.py và linkcheck.py không cần Graphify.
+
+# Bắt buộc (mã trong experiment/ import trực tiếp)
+numpy==2.4.6
+requests==2.34.2
+rank-bm25==0.2.2
+scipy==1.17.1
+networkx==3.6.1
+
+# Kiểm thử
+pytest==9.2.0
+
+# Tùy chọn – chỉ khi đổi backend embedding (config.EMBED_BACKEND), không dùng ở lượt chính:
+#   sentence-transformers + torch   (EXP_EMBED_BACKEND=sentence-transformers)
+#   voyageai                        (EXP_EMBED_BACKEND=voyage, cần VOYAGE_API_KEY)
+# Tùy chọn – make_claude_report.py xuất xlsx/docx/pdf: openpyxl, python-docx, docx2pdf

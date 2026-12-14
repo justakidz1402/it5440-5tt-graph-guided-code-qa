@@ -1,0 +1,584 @@
+{
+  "status": "provisional/awaiting company validation",
+  "benchmark_sha256": "f0d2eb509365c895c7a83a08d47cbdcf95d11a8b45ca1eda586d7f7a5bc69952",
+  "retrieval_rows": 400,
+  "answer_rows": 400,
+  "hashes": {
+    "questions.json": "f0d2eb509365c895c7a83a08d47cbdcf95d11a8b45ca1eda586d7f7a5bc69952",
+    "COMMIT": "874b99c7e656594d6a79a3d16bf5bfdd467defbaf93d870349b698db24629814",
+    "graph.json": "fadf82debc9673d4392cbbee82af8b867dbe2fce1d87895eb31da1fda6635335",
+    "retrieval.jsonl": "73a1d3068ed5836b3dbf8d05b1e02bbecd042f729dd4de91bdf8f5279842f66c"
+  },
+  "retrieval": {
+    "B0": {
+      "all": {
+        "n": 80,
+        "sym_recall": 0.57517625,
+        "all_found": 0.425,
+        "file_recall": 0.79476125,
+        "ctx_precision": 0.1484025,
+        "mrr": 0.53639125,
+        "hit@1": 0.425,
+        "hit@3": 0.575,
+        "hit@5": 0.7,
+        "ctx_tokens": 2942.075,
+        "latency_s": 0.00652125,
+        "sym_recall_ci95": [
+          0.48422,
+          0.66333
+        ]
+      },
+      "locate": {
+        "n": 20,
+        "sym_recall": 0.7,
+        "all_found": 0.7,
+        "file_recall": 0.9,
+        "ctx_precision": 0.080665,
+        "mrr": 0.49874999999999997,
+        "hit@1": 0.4,
+        "hit@3": 0.5,
+        "hit@5": 0.65,
+        "ctx_tokens": 2929,
+        "latency_s": 0.00568,
+        "sym_recall_ci95": [
+          0.5,
+          0.9
+        ]
+      },
+      "behavior": {
+        "n": 20,
+        "sym_recall": 0.474995,
+        "all_found": 0.35,
+        "file_recall": 0.775,
+        "ctx_precision": 0.097475,
+        "mrr": 0.376395,
+        "hit@1": 0.25,
+        "hit@3": 0.35,
+        "hit@5": 0.6,
+        "ctx_tokens": 2947.35,
+        "latency_s": 0.007665,
+        "sym_recall_ci95": [
+          0.29166,
+          0.666665
+        ]
+      },
+      "trace": {
+        "n": 20,
+        "sym_recall": 0.31416499999999997,
+        "all_found": 0.05,
+        "file_recall": 0.55333,
+        "ctx_precision": 0.12089,
+        "mrr": 0.34542,
+        "hit@1": 0.2,
+        "hit@3": 0.45,
+        "hit@5": 0.55,
+        "ctx_tokens": 2943.15,
+        "latency_s": 0.005525,
+        "sym_recall_ci95": [
+          0.18083,
+          0.458335
+        ]
+      },
+      "impact": {
+        "n": 20,
+        "sym_recall": 0.811545,
+        "all_found": 0.6,
+        "file_recall": 0.950715,
+        "ctx_precision": 0.29458,
+        "mrr": 0.925,
+        "hit@1": 0.85,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "ctx_tokens": 2948.8,
+        "latency_s": 0.007215,
+        "sym_recall_ci95": [
+          0.69142,
+          0.92202
+        ]
+      }
+    },
+    "B1": {
+      "all": {
+        "n": 80,
+        "sym_recall": 0.6390487499999999,
+        "all_found": 0.4625,
+        "file_recall": 0.87714375,
+        "ctx_precision": 0.14058375,
+        "mrr": 0.59188,
+        "hit@1": 0.425,
+        "hit@3": 0.7125,
+        "hit@5": 0.8125,
+        "ctx_tokens": 2949.575,
+        "latency_s": 0.30453874999999997,
+        "sym_recall_ci95": [
+          0.55723125,
+          0.7210125
+        ]
+      },
+      "locate": {
+        "n": 20,
+        "sym_recall": 0.875,
+        "all_found": 0.85,
+        "file_recall": 1.0,
+        "ctx_precision": 0.090725,
+        "mrr": 0.627975,
+        "hit@1": 0.5,
+        "hit@3": 0.7,
+        "hit@5": 0.8,
+        "ctx_tokens": 2955,
+        "latency_s": 1.095785,
+        "sym_recall_ci95": [
+          0.725,
+          1.0
+        ]
+      },
+      "behavior": {
+        "n": 20,
+        "sym_recall": 0.691665,
+        "all_found": 0.55,
+        "file_recall": 0.975,
+        "ctx_precision": 0.14248,
+        "mrr": 0.5387,
+        "hit@1": 0.35,
+        "hit@3": 0.7,
+        "hit@5": 0.75,
+        "ctx_tokens": 2954.35,
+        "latency_s": 0.038485,
+        "sym_recall_ci95": [
+          0.516665,
+          0.841665
+        ]
+      },
+      "trace": {
+        "n": 20,
+        "sym_recall": 0.490835,
+        "all_found": 0.25,
+        "file_recall": 0.74917,
+        "ctx_precision": 0.16792,
+        "mrr": 0.537835,
+        "hit@1": 0.35,
+        "hit@3": 0.65,
+        "hit@5": 0.8,
+        "ctx_tokens": 2943.2,
+        "latency_s": 0.03495,
+        "sym_recall_ci95": [
+          0.33916999999999997,
+          0.654165
+        ]
+      },
+      "impact": {
+        "n": 20,
+        "sym_recall": 0.498695,
+        "all_found": 0.2,
+        "file_recall": 0.784405,
+        "ctx_precision": 0.16121,
+        "mrr": 0.66301,
+        "hit@1": 0.5,
+        "hit@3": 0.8,
+        "hit@5": 0.9,
+        "ctx_tokens": 2945.75,
+        "latency_s": 0.048935,
+        "sym_recall_ci95": [
+          0.358455,
+          0.635835
+        ]
+      }
+    },
+    "B1f": {
+      "all": {
+        "n": 80,
+        "sym_recall": 0.8487225,
+        "all_found": 0.6875,
+        "file_recall": 0.91401875,
+        "ctx_precision": 0.22347125,
+        "mrr": 0.79520625,
+        "hit@1": 0.675,
+        "hit@3": 0.9125,
+        "hit@5": 0.95,
+        "ctx_tokens": 2958.3,
+        "latency_s": 0.04545875,
+        "sym_recall_ci95": [
+          0.79277125,
+          0.9014
+        ]
+      },
+      "locate": {
+        "n": 20,
+        "sym_recall": 1.0,
+        "all_found": 1.0,
+        "file_recall": 1.0,
+        "ctx_precision": 0.089465,
+        "mrr": 0.799585,
+        "hit@1": 0.7,
+        "hit@3": 0.85,
+        "hit@5": 0.9,
+        "ctx_tokens": 2954.75,
+        "latency_s": 0.050335,
+        "sym_recall_ci95": [
+          1.0,
+          1.0
+        ]
+      },
+      "behavior": {
+        "n": 20,
+        "sym_recall": 0.95,
+        "all_found": 0.9,
+        "file_recall": 0.975,
+        "ctx_precision": 0.25766,
+        "mrr": 0.699995,
+        "hit@1": 0.5,
+        "hit@3": 0.95,
+        "hit@5": 0.95,
+        "ctx_tokens": 2957.35,
+        "latency_s": 0.046445,
+        "sym_recall_ci95": [
+          0.866665,
+          1.0
+        ]
+      },
+      "trace": {
+        "n": 20,
+        "sym_recall": 0.77667,
+        "all_found": 0.5,
+        "file_recall": 0.86167,
+        "ctx_precision": 0.311975,
+        "mrr": 0.78333,
+        "hit@1": 0.65,
+        "hit@3": 0.9,
+        "hit@5": 1.0,
+        "ctx_tokens": 2962.2,
+        "latency_s": 0.040885,
+        "sym_recall_ci95": [
+          0.66,
+          0.88417
+        ]
+      },
+      "impact": {
+        "n": 20,
+        "sym_recall": 0.66822,
+        "all_found": 0.35,
+        "file_recall": 0.819405,
+        "ctx_precision": 0.234785,
+        "mrr": 0.897915,
+        "hit@1": 0.85,
+        "hit@3": 0.95,
+        "hit@5": 0.95,
+        "ctx_tokens": 2958.9,
+        "latency_s": 0.04417,
+        "sym_recall_ci95": [
+          0.5433399999999999,
+          0.78834
+        ]
+      }
+    },
+    "B2": {
+      "all": {
+        "n": 80,
+        "sym_recall": 0.5975,
+        "all_found": 0.4375,
+        "file_recall": 0.7397025,
+        "ctx_precision": 0.16795,
+        "mrr": 0.4134775,
+        "hit@1": 0.2625,
+        "hit@3": 0.4875,
+        "hit@5": 0.5875,
+        "ctx_tokens": 2799.2375,
+        "latency_s": 0.07289875,
+        "sym_recall_ci95": [
+          0.50488,
+          0.68020875
+        ]
+      },
+      "locate": {
+        "n": 20,
+        "sym_recall": 0.675,
+        "all_found": 0.65,
+        "file_recall": 0.85,
+        "ctx_precision": 0.05015,
+        "mrr": 0.208185,
+        "hit@1": 0.05,
+        "hit@3": 0.3,
+        "hit@5": 0.35,
+        "ctx_tokens": 2757.25,
+        "latency_s": 0.046275000000000004,
+        "sym_recall_ci95": [
+          0.475,
+          0.85
+        ]
+      },
+      "behavior": {
+        "n": 20,
+        "sym_recall": 0.55,
+        "all_found": 0.45,
+        "file_recall": 0.775,
+        "ctx_precision": 0.128835,
+        "mrr": 0.322765,
+        "hit@1": 0.2,
+        "hit@3": 0.35,
+        "hit@5": 0.4,
+        "ctx_tokens": 2958.8,
+        "latency_s": 0.047385000000000004,
+        "sym_recall_ci95": [
+          0.366665,
+          0.733335
+        ]
+      },
+      "trace": {
+        "n": 20,
+        "sym_recall": 0.50083,
+        "all_found": 0.25,
+        "file_recall": 0.599165,
+        "ctx_precision": 0.20495,
+        "mrr": 0.380815,
+        "hit@1": 0.2,
+        "hit@3": 0.5,
+        "hit@5": 0.65,
+        "ctx_tokens": 2836.9,
+        "latency_s": 0.07929,
+        "sym_recall_ci95": [
+          0.35333,
+          0.65083
+        ]
+      },
+      "impact": {
+        "n": 20,
+        "sym_recall": 0.66417,
+        "all_found": 0.4,
+        "file_recall": 0.734645,
+        "ctx_precision": 0.287865,
+        "mrr": 0.742145,
+        "hit@1": 0.6,
+        "hit@3": 0.8,
+        "hit@5": 0.95,
+        "ctx_tokens": 2644,
+        "latency_s": 0.118645,
+        "sym_recall_ci95": [
+          0.53357,
+          0.792865
+        ]
+      }
+    },
+    "B3": {
+      "all": {
+        "n": 80,
+        "sym_recall": 0.85628,
+        "all_found": 0.725,
+        "file_recall": 0.910685,
+        "ctx_precision": 0.242165,
+        "mrr": 0.792955,
+        "hit@1": 0.675,
+        "hit@3": 0.9125,
+        "hit@5": 0.95,
+        "ctx_tokens": 2964.0375,
+        "latency_s": 0.050825,
+        "sym_recall_ci95": [
+          0.79705375,
+          0.91255875
+        ]
+      },
+      "locate": {
+        "n": 20,
+        "sym_recall": 1.0,
+        "all_found": 1.0,
+        "file_recall": 1.0,
+        "ctx_precision": 0.08921,
+        "mrr": 0.80048,
+        "hit@1": 0.7,
+        "hit@3": 0.85,
+        "hit@5": 0.9,
+        "ctx_tokens": 2965,
+        "latency_s": 0.055325,
+        "sym_recall_ci95": [
+          1.0,
+          1.0
+        ]
+      },
+      "behavior": {
+        "n": 20,
+        "sym_recall": 0.916665,
+        "all_found": 0.9,
+        "file_recall": 0.925,
+        "ctx_precision": 0.24136,
+        "mrr": 0.69301,
+        "hit@1": 0.5,
+        "hit@3": 0.95,
+        "hit@5": 0.95,
+        "ctx_tokens": 2963.95,
+        "latency_s": 0.049705,
+        "sym_recall_ci95": [
+          0.78333,
+          1.0
+        ]
+      },
+      "trace": {
+        "n": 20,
+        "sym_recall": 0.76,
+        "all_found": 0.5,
+        "file_recall": 0.875835,
+        "ctx_precision": 0.331135,
+        "mrr": 0.78333,
+        "hit@1": 0.65,
+        "hit@3": 0.9,
+        "hit@5": 1.0,
+        "ctx_tokens": 2964.15,
+        "latency_s": 0.04876,
+        "sym_recall_ci95": [
+          0.63333,
+          0.88
+        ]
+      },
+      "impact": {
+        "n": 20,
+        "sym_recall": 0.748455,
+        "all_found": 0.5,
+        "file_recall": 0.841905,
+        "ctx_precision": 0.306955,
+        "mrr": 0.895,
+        "hit@1": 0.85,
+        "hit@3": 0.95,
+        "hit@5": 0.95,
+        "ctx_tokens": 2963.05,
+        "latency_s": 0.04951,
+        "sym_recall_ci95": [
+          0.615365,
+          0.87357
+        ]
+      }
+    }
+  },
+  "answer": {
+    "B0": {
+      "n": 80,
+      "prompt_tokens": 2594.9625,
+      "output_tokens": 126.35,
+      "gen_s": 6.150125
+    },
+    "B1": {
+      "n": 80,
+      "prompt_tokens": 2566.55,
+      "output_tokens": 127.125,
+      "gen_s": 4.306375
+    },
+    "B1f": {
+      "n": 80,
+      "prompt_tokens": 2656.5375,
+      "output_tokens": 124.575,
+      "gen_s": 3.9845
+    },
+    "B2": {
+      "n": 80,
+      "prompt_tokens": 2585.6,
+      "output_tokens": 122.275,
+      "gen_s": 2.623375
+    },
+    "B3": {
+      "n": 80,
+      "prompt_tokens": 2620.4125,
+      "output_tokens": 130.0875,
+      "gen_s": 2.736625
+    }
+  },
+  "paired_sym_recall": {
+    "B2": {
+      "B0": {
+        "n": 80,
+        "mean_difference": 0.02232375,
+        "bootstrap_paired_ci95": [
+          -0.08606875,
+          0.13110375
+        ],
+        "wins": 24,
+        "ties": 34,
+        "losses": 22,
+        "wilcoxon_p": 0.7749282947350401
+      },
+      "B1": {
+        "n": 80,
+        "mean_difference": -0.04154875,
+        "bootstrap_paired_ci95": [
+          -0.16726125,
+          0.07985125
+        ],
+        "wins": 26,
+        "ties": 32,
+        "losses": 22,
+        "wilcoxon_p": 0.4651975938019919
+      },
+      "B1f": {
+        "n": 80,
+        "mean_difference": -0.2512225,
+        "bootstrap_paired_ci95": [
+          -0.34640125,
+          -0.15768375
+        ],
+        "wins": 7,
+        "ties": 39,
+        "losses": 34,
+        "wilcoxon_p": 3.5972042780338027e-06
+      },
+      "B3": {
+        "n": 80,
+        "mean_difference": -0.25878,
+        "bootstrap_paired_ci95": [
+          -0.35330625,
+          -0.1607125
+        ],
+        "wins": 4,
+        "ties": 42,
+        "losses": 34,
+        "wilcoxon_p": 1.6205311374637372e-05
+      }
+    },
+    "B3": {
+      "B0": {
+        "n": 80,
+        "mean_difference": 0.28110375,
+        "bootstrap_paired_ci95": [
+          0.180625,
+          0.3862525
+        ],
+        "wins": 36,
+        "ties": 38,
+        "losses": 6,
+        "wilcoxon_p": 5.838460053076343e-06
+      },
+      "B1": {
+        "n": 80,
+        "mean_difference": 0.21723125,
+        "bootstrap_paired_ci95": [
+          0.14437625,
+          0.29303375
+        ],
+        "wins": 36,
+        "ties": 42,
+        "losses": 2,
+        "wilcoxon_p": 1.8876874528480284e-06
+      },
+      "B1f": {
+        "n": 80,
+        "mean_difference": 0.0075575,
+        "bootstrap_paired_ci95": [
+          -0.03393,
+          0.04148375
+        ],
+        "wins": 8,
+        "ties": 68,
+        "losses": 4,
+        "wilcoxon_p": 0.6085999085897409
+      },
+      "B2": {
+        "n": 80,
+        "mean_difference": 0.25878,
+        "bootstrap_paired_ci95": [
+          0.1607125,
+          0.35330625
+        ],
+        "wins": 34,
+        "ties": 42,
+        "losses": 4,
+        "wilcoxon_p": 1.6205311374637372e-05
+      }
+    }
+  },
+  "wilcoxon_method": "SciPy two-sided Wilcoxon signed-rank, wilcox zero handling, paired differences rounded to stored metric precision"
+}
