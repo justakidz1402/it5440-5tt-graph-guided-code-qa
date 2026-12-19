@@ -148,7 +148,7 @@ Chunk kế tiếp được đóng gói bắt đầu từ L421, nên phần ghép
 
 ---
 
-## 5. Thiết kế mẫu (khai báo trước)
+## 5. Thiết kế mẫu (chốt trước khi chấm bằng chứng đủ)
 
 - **Câu hỏi:** lấy mẫu phân tầng 6 câu cho mỗi loại (locate / behavior / trace / impact),
   tổng cộng 24 câu. Dùng `random.Random(42)` lần lượt trên danh sách id đã sắp xếp của
@@ -157,7 +157,9 @@ Chunk kế tiếp được đóng gói bắt đầu từ L421, nên phần ghép
   - behavior: H01, H02, H03, H04, H14, H18
   - trace: T01, T03, T07, T08, T09, T17
   - impact: I07, I08, I10, I14, I15, I18
-- **Cấu hình:** B1f và B3, tức phép so sánh chính đã khai báo trước (RQ2: B1f → B3).
+- **Cấu hình:** B1f và B3, tức phép so sánh chính (RQ2: B1f → B3). Mẫu và cấu hình được chốt trước khi chấm
+  bằng chứng đủ; còn việc chọn B3 − B1f làm phép so sánh chính do nhóm khai báo ngày 08/12/2026 **sau khi đã có dữ liệu**
+  (ngày do nhóm ghi; xem `giao-thuc-phan-tich.md`), nên đây là khai báo hậu nghiệm.
   24 × 2 = **48 ngữ cảnh**, tổng cộng 56 ý gold cho mỗi cấu hình. Có thể thêm B1 làm cấu
   hình thứ ba bằng `--configs B1f,B3,B1`, khi đó phân tích B3−B1 là **thăm dò**. Lưu ý:
   B1 dùng chunk 40 dòng nên người duyệt nhận ra được, còn B1f và B3 đều dùng đơn vị symbol
@@ -189,7 +191,7 @@ Chunk kế tiếp được đóng gói bắt đầu từ L421, nên phần ghép
 6. Nếu κ nhãn < 0,6: giữ nguyên điểm ban đầu, hai người họp rà các dòng lệch, sửa rubric
    (ghi lại phiên bản), rồi chấm lại phần chồng lấp. Báo cáo cả κ trước và sau.
 
-## 7. Kế hoạch phân tích (khai báo trước)
+## 7. Kế hoạch phân tích (chốt trước khi chấm bằng chứng đủ)
 
 Đơn vị phân tích là cặp (câu, cấu hình). Nhãn được lấy theo người duyệt 1.
 

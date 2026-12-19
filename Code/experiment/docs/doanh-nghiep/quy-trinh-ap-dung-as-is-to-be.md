@@ -6,7 +6,14 @@ Chương 5 (truy hồi → đóng gói → trả lời). Khung 6 khâu TO-BE l�
 của giảng viên (bản đánh giá 07/12, Kịch bản 2, "Quy trình áp dụng đề nghị").
 
 Ký hiệu: **[GĐ]** = giả định, cần khảo sát xác nhận (xem
-`khao-sat-hien-trang.md`); **[RP]** = có căn cứ trong repo.
+`khao-sat-hien-trang.md`); **[RP]** = có căn cứ trong repo; **[KS]** = có căn
+cứ trong khảo sát hiện trạng 3 người (S1–S3), thực hiện 14–17/12/2026, xem
+`khao-sat-hien-trang-tu-dien.md` mục "Kết quả đã thu thập" và
+`khao-sat-hien-trang.md` mục D.
+
+**Cập nhật 18/12/2026:** khảo sát hiện trạng đã có kết quả thật (3/3–5 người
+dự kiến). Bảng dưới đây đổi nhãn theo mức xác nhận; **[GĐ]** còn lại là phần
+khảo sát không hỏi tới, không phải phần đã hỏi mà chưa có câu trả lời.
 
 ---
 
@@ -14,21 +21,24 @@ Ký hiệu: **[GĐ]** = giả định, cần khảo sát xác nhận (xem
 
 | # | Bước | Người | Công cụ | Đầu ra | Căn cứ |
 |---|---|---|---|---|---|
-| 1 | Nhận việc (ticket/lỗi/yêu cầu) liên quan phần mã chưa quen | Dev | Hệ thống quản lý việc | Mô tả việc | [GĐ] |
-| 2 | Tìm điểm vào: tên API, màn hình, thông báo lỗi | Dev | grep / tìm toàn repo, IDE | Vài tệp ứng viên | [GĐ] |
-| 3 | Lần theo lời gọi | Dev | Go to definition, Find usages | Hiểu luồng (trong đầu, không ghi) | [GĐ] |
-| 4 | Hỏi người đã viết mã khi bế tắc | Dev, đồng nghiệp | Chat/trực tiếp | Giải thích miệng | [GĐ] |
-| 5 | (Tùy người) hỏi trợ lý AI, dán đoạn mã thủ công | Dev | ChatGPT/Copilot/… | Câu trả lời không kèm vị trí mã | [GĐ] — chính sách AI chưa rõ |
-| 6 | Sửa mã, review, test | Dev, reviewer | IDE, CI | Commit | [GĐ] |
+| 1 | Nhận việc (ticket/lỗi/yêu cầu) liên quan phần mã chưa quen | Dev | Hệ thống quản lý việc | Mô tả việc | [GĐ] — khảo sát chỉ hỏi loại nhiệm vụ (B2), không hỏi có qua hệ thống ticket hay không; biết được nhiệm vụ gần nhất của S1/S2/S3 lần lượt là "hỗ trợ vận hành"/"review"/"sửa lỗi" [KS] |
+| 2 | Tìm điểm vào: tên API, màn hình, thông báo lỗi | Dev | grep / tìm toàn repo, IDE | Vài tệp ứng viên | [KS] — tần suất dùng (thang 1–5) khác nhau rõ theo người: grep S1=4, S2=1, S3=4; IDE go-to-def S1=2, S2=1, S3=4. **Không đồng nhất như giả định ban đầu**: người kinh nghiệm nhất (S2, trưởng nhóm, >5 năm) dùng grep/IDE ít nhất, thiên về đọc docs (5) và debug (5) |
+| 3 | Lần theo lời gọi | Dev | Go to definition, Find usages | Hiểu luồng (trong đầu, không ghi) | [KS] một phần — cùng số liệu IDE go-to-def ở dòng 2; khảo sát không hỏi riêng "Find usages"; "hiểu luồng không ghi lại" vẫn là [GĐ] (không có câu hỏi về việc có ghi chép hay không) |
+| 4 | Hỏi người đã viết mã khi bế tắc | Dev, đồng nghiệp | Chat/trực tiếp | Giải thích miệng | [KS] — "hỏi đồng nghiệp" (tần suất 1–5): S1=5, S2=2, S3=5; số lần hỏi ở nhiệm vụ gần nhất: S1=1, S2=1, S3=3. Xác nhận là hành vi có thật nhưng mức phụ thuộc khác nhau theo người, không đồng đều |
+| 5 | (Tùy người) hỏi trợ lý AI, dán đoạn mã thủ công | Dev | ChatGPT/Copilot/… | Câu trả lời không kèm vị trí mã | [KS] **xác nhận mạnh** — cả 3 người dùng trợ lý AI "hằng ngày"/"hằng ngày"/"thường xuyên" (B1); mục B4 xác nhận đúng giả định "chính sách AI chưa rõ": cả 3 đều ghi HAFC **không có quy định bằng văn bản**, "dịch vụ được phép" đều ghi tay tự do (không ai tick ô có sẵn), cả 3 đều ghi "Tổng giám đốc" là người có quyền cho phép |
+| 6 | Sửa mã, review, test | Dev, reviewer | IDE, CI | Commit | [KS] một phần — B3 xác nhận lỗi/bỏ sót "thường phát hiện ở" review/test/production (S1: test; S2: review+test+production; S3: review+production), **không phải tự thấy trước khi sửa mã** — khớp giả định ban đầu rằng bước review/test là nơi bắt lỗi chính, không phải bước tự kiểm |
 
-Điểm yếu cần khảo sát xác nhận **[GĐ]**: không có bước ghi lại kết quả tìm
-hiểu; phụ thuộc người nắm mã; đánh giá ảnh hưởng (impact) dựa vào Find usages
-nên dễ sót lời gọi gián tiếp; không đo được thời gian.
+Điểm yếu, nay có căn cứ khảo sát **[KS]** (trừ câu ghi chú riêng):
+- Không có bước ghi lại kết quả tìm hiểu — vẫn **[GĐ]**, khảo sát không hỏi câu này.
+- Phụ thuộc người nắm mã — **[KS]**: "hỏi đồng nghiệp" là công cụ có tần suất cao nhất hoặc ngang AI ở 2/3 người (S1, S3); S2 ít hỏi đồng nghiệp hơn nhưng phụ thuộc đọc docs/debug/AI ở mức tối đa (5/5).
+- Đánh giá ảnh hưởng (impact) dễ sót — **[KS]**: mục B3 "bỏ sót đánh giá ảnh hưởng" được S3 chấm cao nhất (5/5, người ít kinh nghiệm với repo nhất, <3 tháng); S1, S2 chấm thấp hơn (3, 1). Thời gian làm nhiệm vụ loại impact cũng dài nhất trong 4 loại ở cả 3 người (S1 30–60p, S2 và S3 >60p) — khớp giả định impact là khâu tốn thời gian và dễ sót nhất.
+- Không đo được thời gian — **[KS]** một phần: phiếu tự điền chỉ cho chọn **khoảng** thời gian (không phải số phút chính xác), nên xác nhận đúng giả định "không có số đo chính xác AS-IS", nhưng đã có khoảng ước lượng tự khai (xem bảng D2 ở `khao-sat-hien-trang.md`), không còn là "hoàn toàn không có dữ liệu".
 
-Số liệu hiện có liên quan **[RP]**: user study 30/11 (nhánh "không công cụ" =
-IDE + grep) — thời gian TB 300,7 s/nhiệm vụ, 5/12 lượt ghi `completed=0`
-(định nghĩa `completed` đang chờ giải trình). Đây là dữ liệu thăm dò, chưa dùng
-làm mốc AS-IS chính thức.
+Số liệu hiện có liên quan:
+- **[KS]** Khảo sát hiện trạng 3 người (14–17/12/2026, xác nhận HAFC 17/12/2026): mức khó khăn tự chấm khi gặp mã chưa quen tỷ lệ nghịch với thời gian làm việc với repo — S3 (<3 tháng) khó khăn 4/5, mất 45 phút, hỏi 3 lần; S1/S2 (>1 năm) khó khăn 2–3/5, mất 10–15 phút, hỏi 1 lần. Đây là **số tự khai** (self-report), không phải số đo, và cỡ mẫu 3 người không đại diện thống kê.
+- **[RP]** user study 30/11 (nhánh "không công cụ" = IDE + grep) — thời gian TB 300,7 s/nhiệm vụ, 5/12 lượt ghi `completed=0` (định nghĩa `completed` đang chờ giải trình). Đây là dữ liệu thăm dò, chưa dùng làm mốc AS-IS chính thức.
+
+**Giới hạn khi gộp hai nguồn:** khảo sát (tự khai, theo khoảng) và user study (đo, theo giây) dùng đơn vị và cách thu khác nhau, không cộng gộp hay quy đổi trực tiếp; chỉ dùng cùng nhau để mô tả bối cảnh định tính.
 
 ---
 
@@ -83,7 +93,7 @@ không phải thành viên nhóm 5TT.
 | Nhánh | Lệnh | Mã HAFC có gửi ra ngoài? | Điều kiện dùng |
 |---|---|---|---|
 | Cục bộ (Ollama) | `python ask.py "…"` | Không — embedding và trả lời chạy trên máy | Không cần thêm đồng ý ngoài phạm vi dùng mã hiện có |
-| Claude | `python ask.py --claude "…"` | **Có** — prompt chứa đoạn mã truy hồi được gửi tới Anthropic qua `claude -p` | **Chỉ khi** HAFC đồng ý bằng văn bản (`mau-bien-ban-xac-nhan-HAFC.md` mục 2); đặt `EXP_CLAUDE_MODEL` để ghi đúng phiên bản model |
+| Claude | `python ask.py --claude "…"` | **Có** — prompt chứa đoạn mã truy hồi được gửi tới Anthropic qua `claude -p` | **Chỉ khi** HAFC đồng ý bằng văn bản (`mau-bien-ban-xac-nhan-HAFC.md` mục 2); đặt `EXP_CLAUDE_MODEL` (bắt buộc với `--claude`) để ghi đúng phiên bản model; mức cô lập của `claude -p` chưa kiểm chứng, không coi là bảo đảm riêng tư |
 
 Quy tắc: điều phối viên kiểm tra văn bản đồng ý **trước** buổi; nếu chưa có thì
 cả buổi chỉ dùng nhánh cục bộ và ghi rõ vào phiếu.
@@ -102,9 +112,12 @@ cả buổi chỉ dùng nhánh cục bộ và ghi rõ vào phiếu.
 | Nhánh / mô hình trả lời | ☐ cục bộ: ___ ☐ Claude: ___ | `EXP_CHAT_MODEL` / `EXP_CLAUDE_MODEL` |
 | Văn bản đồng ý Claude (nếu dùng) | số/ngày: ___ | |
 
-> Lưu ý kỹ thuật: `ask.py` hiện **không tự ghi** run_id, graph hash hay câu trả
-> lời ra tệp — phải ghi tay theo bảng trên và lưu nguyên văn đầu ra terminal
-> (ví dụ `python ask.py … | tee logs/T-01_S1.txt`).
+> Lưu ý kỹ thuật: `ask.py` tự ghi nhật ký pilot dạng JSONL (mặc định `pilot_logs/`;
+> tắt bằng `--no-log`). Nhật ký ghi mã người dùng `U<n>` (`--user`), cấu hình, thời
+> gian và độ dài + hash câu trả lời; chỉ ghi nguyên văn câu trả lời khi có
+> `--log-answer`. Nhật ký **không ghi run_id hay graph hash**: hai mục này vẫn ghi
+> tay theo bảng trên. Câu hỏi và ghi chú do người dùng gõ được ghi nguyên văn nên có
+> thể chứa mã nếu người dùng dán vào. Chi tiết: `experiment/docs/HUONG-DAN-HAFC.md`.
 
 ---
 

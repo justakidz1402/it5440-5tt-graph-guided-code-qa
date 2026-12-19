@@ -1,5 +1,7 @@
 # Quy trình phần có con người tham gia (công ty Z)
 
+> **Tài liệu lịch sử (ghi chú 15/12/2026, cập nhật 19/12/2026):** đây là quy trình viết từ giai đoạn đầu và **không phản ánh đúng thực tế đã làm**. "Công ty Z" là tên cũ của HAFC. "Ẩn danh" ở dưới thực chất là **mã hóa bằng bút danh** (P1, P2…), không phải ẩn danh. Phần Claude sinh câu trả lời và chấm có gửi mã đã truy hồi ra ngoài (trong phạm vi và hạn 31/12/2026 của giấy cho phép dùng mã), không "chạy cục bộ" như thiết kế gốc. **Cập nhật 19/12/2026:** khảo sát hiện trạng và pilot tại HAFC nay **đã thực hiện** — khảo sát bằng phiếu tự điền (3 người S1–S3, không phải phỏng vấn 20 phút như tệp này mô tả, xác nhận HAFC 17/12/2026, xem `docs/doanh-nghiep/khao-sat-hien-trang.md`); pilot thăm dò 17–18/12/2026 (24 lượt, biên bản hiệu quả ký 17/12/2026, xem `docs/hafc/_chay-that/`). Quy trình phỏng vấn 20 phút/người ở mục 1 dưới đây vẫn chỉ là **mẫu gốc không dùng**, không phải quy trình đã chạy — lý do đổi sang phiếu tự điền là đến giữa tháng 12 nhóm không còn đủ thời gian xếp lịch phỏng vấn trực tiếp với đủ cả 3 người (lịch HAFC bận, hạn nộp 19/12/2026), không phải vì bỏ quên bước này. Số liệu và kết quả lấy ở báo cáo cuối và `ERRATA.md`, không lấy ở đây.
+
 Ba hoạt động: (1) khảo sát hiện trạng, (2) chấm câu trả lời, (3) user study cho RQ3.
 Mọi dữ liệu cá nhân được ẩn danh (P1, P2, …); không ghi tên vào file kết quả.
 
