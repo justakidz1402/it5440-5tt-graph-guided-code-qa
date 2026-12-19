@@ -1,0 +1,174 @@
+{
+ "judge": {
+  "old": "2026-12-05 (judge ghi \"claude-judge\", phiên bản không ghi lúc chạy; manifest khai báo sau)",
+  "new": "claude-opus-5-5 (claude -p, một lời gọi/dòng)"
+ },
+ "by_config": {
+  "all_400": {
+   "B0": {
+    "n": 80,
+    "old_mean": 1.5,
+    "new_mean": 1.35,
+    "changed": 24,
+    "up": 5,
+    "down": 19
+   },
+   "B1": {
+    "n": 80,
+    "old_mean": 1.65,
+    "new_mean": 1.375,
+    "changed": 20,
+    "up": 0,
+    "down": 20
+   },
+   "B1f": {
+    "n": 80,
+    "old_mean": 1.75,
+    "new_mean": 1.625,
+    "changed": 11,
+    "up": 1,
+    "down": 10
+   },
+   "B2": {
+    "n": 80,
+    "old_mean": 1.3125,
+    "new_mean": 1.1,
+    "changed": 18,
+    "up": 3,
+    "down": 15
+   },
+   "B3": {
+    "n": 80,
+    "old_mean": 1.6375,
+    "new_mean": 1.5875,
+    "changed": 23,
+    "up": 8,
+    "down": 15
+   },
+   "total_changed": 96,
+   "n_rows": 400,
+   "b3_minus_b1f_judge_old": -0.1125,
+   "b3_minus_b1f_judge_new": -0.0375
+  },
+  "without_11_misassigned": {
+   "B0": {
+    "n": 77,
+    "old_mean": 1.5584,
+    "new_mean": 1.3247,
+    "changed": 21,
+    "up": 2,
+    "down": 19
+   },
+   "B1": {
+    "n": 80,
+    "old_mean": 1.65,
+    "new_mean": 1.375,
+    "changed": 20,
+    "up": 0,
+    "down": 20
+   },
+   "B1f": {
+    "n": 80,
+    "old_mean": 1.75,
+    "new_mean": 1.625,
+    "changed": 11,
+    "up": 1,
+    "down": 10
+   },
+   "B2": {
+    "n": 80,
+    "old_mean": 1.3125,
+    "new_mean": 1.1,
+    "changed": 18,
+    "up": 3,
+    "down": 15
+   },
+   "B3": {
+    "n": 72,
+    "old_mean": 1.8056,
+    "new_mean": 1.5833,
+    "changed": 16,
+    "up": 1,
+    "down": 15
+   },
+   "total_changed": 86,
+   "n_rows": 389,
+   "b3_minus_b1f_judge_old": 0.0556,
+   "b3_minus_b1f_judge_new": -0.0417
+  }
+ },
+ "rows_total": 400,
+ "misassigned_11_old_to_new": {
+  "H06/B3": [
+   0,
+   2
+  ],
+  "H07/B3": [
+   0,
+   1
+  ],
+  "I13/B3": [
+   0,
+   2
+  ],
+  "I14/B3": [
+   0,
+   2
+  ],
+  "I15/B3": [
+   0,
+   2
+  ],
+  "T18/B3": [
+   1,
+   1
+  ],
+  "T19/B3": [
+   0,
+   2
+  ],
+  "T20/B3": [
+   0,
+   1
+  ],
+  "L13/B0": [
+   0,
+   2
+  ],
+  "L14/B0": [
+   0,
+   2
+  ],
+  "L15/B0": [
+   0,
+   2
+  ]
+ },
+ "protocol_differences": [
+  "Prompt trả lời và prompt judge giữ nguyên (run.ANSWER_PROMPT, run.JUDGE_PROMPT); đổi cách gọi: nhóm tác nhân con (05/12) thành claude -p, một lời gọi cho mỗi dòng, --tools rỗng, --strict-mcp-config, --disable-slash-commands, --setting-sources rỗng, --no-session-persistence, system prompt cố định, thư mục làm việc rỗng mới mỗi lần.",
+  "CLI 2.1.334; --bare không bật (không có ANTHROPIC_API_KEY); probe 15/12 không kết luận được cô lập hoàn toàn (isolated_cleanly=False).",
+  "Tên model khai báo trước khi chạy: claude-sonnet-5-5 (trả lời), claude-opus-5-5 (judge); model_reported ghi từng dòng, phần lớn dòng có thêm claude-haiku-5-5 do CLI dùng phụ trợ.",
+  "Câu trả lời dài hơn (trung bình ký tự tăng từ khoảng 1245 lên 1988).",
+  "Không đặt được temperature và seed qua CLI."
+ ],
+ "parse_fix": {
+  "note": "3 judge scores corrected on 2026-12-15 after claude_bridge._parse_score was fixed (last-line rule); the numbers above are after the fix. Re-computed from the saved raw replies, no new model call, except one reply with no score digit (H01/B2) which was judged again by one claude -p call (same score, 1).",
+  "rows": {
+   "H18/B0": [
+    1,
+    2
+   ],
+   "H19/B0": [
+    0,
+    1
+   ],
+   "I06/B1": [
+    2,
+    0
+   ]
+  },
+  "rejudged_rows": [
+   "H01/B2"
+  ]
+ }
+}

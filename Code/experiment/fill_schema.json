@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "description": "Ánh xạ khóa token {{khóa}} (danh sách khóa token của tài liệu nộp) sang chỗ lấy số. Chỉ ĐIỀN SỐ; câu do người viết (regen.table_note, regen.protocol_vs_fix, regen.misc.*) chỉ lấy từ fill_inputs.json; với tệp :en lấy bản misc.<khóa>_en, thiếu thì để nguyên token. Khóa pilot.* KHÔNG thuộc FILL (docs/hafc/_build/fill_bien_ban.py điền; FILL từ chối tệp trong docs/hafc/). Khóa không tìm thấy dữ liệu thì để nguyên token.",
+  "sources": {
+    "analysis": {"where": "run", "file": "analysis.json"},
+    "grading_report": {"where": "run", "file": "grading_report.json"},
+    "extra": {"where": "run", "file": "fill_inputs.json"},
+    "regrade_report": {"where": "regrade", "file": "regrade_report.json"},
+    "regrade_key": {"where": "regrade", "file": "regrade_key.json", "note": "chỉ đọc bộ đếm meta.n_new / meta.n_decoys; không in nội dung khóa hay seed"}
+  },
+  "graded_gate": {
+    "certificates": [
+      {"source": "regrade_report", "status_path": "status", "final_value": "final", "paired_path": "n_paired_all_graders", "total_path": "n_rows"},
+      {"source": "grading_report", "status_path": "status", "final_value": "final", "paired_path": "coverage.paired", "total_path": "coverage.total"}
+    ],
+    "rule": "Khóa có needs_graded=true chỉ được điền khi có ít nhất một chứng nhận 'đã chấm đủ' và không chứng nhận nào báo 'chưa đủ'. Có chứng nhận chưa đủ thì TỪ CHỐI cả lần chạy (mã thoát 2). Không có chứng nhận nào thì các khóa đó giữ nguyên token."
+  },
+  "formats": {
+    "int": "số nguyên",
+    "dec1": "1 chữ số thập phân",
+    "dec3": "3 chữ số thập phân, làm tròn nửa lên, dấu phẩy (vi) hoặc dấu chấm (en); số âm dùng dấu trừ U+2212",
+    "dec4": "4 chữ số thập phân (kappa)",
+    "pct1": "tỉ lệ 0..1 thành phần trăm 1 chữ số thập phân",
+    "range4": "danh sách số thành 'min–max' 4 chữ số thập phân (hoặc một số nếu mọi giá trị bằng nhau)",
+    "text": "chuỗi do người viết, giữ nguyên"
+  },
+  "groups": {
+    "regen.score": {
+      "needs_graded": true,
+      "alternatives": [
+        {"source": "analysis", "base": "human_mean_per_config", "fields": {"B0": "B0", "B1": "B1", "B1f": "B1f", "B2": "B2", "B3": "B3"}},
+        {"source": "regrade_report", "base": "by_config_before_after", "fields": {"B0": "B0.after_mean", "B1": "B1.after_mean", "B1f": "B1f.after_mean", "B2": "B2.after_mean", "B3": "B3.after_mean"}}
+      ]
+    },
+    "regen.diff.b3_b1f": {
+      "needs_graded": true,
+      "alternatives": [
+        {"source": "analysis", "base": "secondary_answer_human.RQ2", "expect": {"a": "B3", "b": "B1f"},
+         "fields": {"est": "diff", "ci_lo": "ci95.0", "ci_hi": "ci95.1", "p_holm": "p_holm"}},
+        {"source": "regrade_report", "base": "b3_minus_b1f.after",
+         "fields": {"est": "diff", "ci_lo": "ci95_question.0", "ci_hi": "ci95_question.1"}}
+      ]
+    },
+    "regen.diff.b1f_b1": {
+      "needs_graded": true,
+      "alternatives": [
+        {"source": "analysis", "base": "secondary_answer_human.RQ1", "expect": {"a": "B1f", "b": "B1"},
+         "fields": {"est": "diff", "ci_lo": "ci95.0", "ci_hi": "ci95.1", "p_holm": "p_holm"}}
+      ]
+    }
+  },
+  "keys": {
+    "regrade.n_rows": {"format": "int", "alternatives": [
+      {"source": "regrade_key", "sum": ["meta.n_new", "meta.n_decoys"]},
+      {"source": "regrade_report", "path": "n_rows"}]},
+    "regrade.n_decoys": {"format": "int", "alternatives": [
+      {"source": "regrade_key", "path": "meta.n_decoys"},
+      {"source": "regrade_report", "path": "kappa_between_graders.decoy_rows.n"}]},
+
+    "regen.misassigned": {"format": "int", "note": "chỉ điền khi nhóm đã xác nhận bản đọc tay (read_confirmed_by_group == true)",
+      "require": {"source": "extra", "path": "read_confirmed_by_group", "equals": true},
+      "alternatives": [{"source": "extra", "path": "misassigned"}]},
+    "regen.leak_read": {"format": "int", "note": "như regen.misassigned",
+      "require": {"source": "extra", "path": "read_confirmed_by_group", "equals": true},
+      "alternatives": [{"source": "extra", "path": "leak_read"}]},
+
+    "regen.kappa_linear": {"format": "dec4", "needs_graded": true, "alternatives": [
+      {"source": "regrade_report", "path": "kappa_between_graders.new_rows.kappa"},
+      {"source": "grading_report", "path": "kappa"}]},
+    "regen.kappa_decoy": {"format": "range4", "needs_graded": true, "note": "không biết người chấm mới nào là người chấm cũ nào nên báo khoảng của bốn so sánh, không chọn một",
+      "alternatives": [{"source": "regrade_report", "path": "decoy_kappa_new_vs_old.*.kappa"}]},
+
+    "regen.score.B0": {"group": "regen.score", "field": "B0", "format": "dec3"},
+    "regen.score.B1": {"group": "regen.score", "field": "B1", "format": "dec3"},
+    "regen.score.B1f": {"group": "regen.score", "field": "B1f", "format": "dec3"},
+    "regen.score.B2": {"group": "regen.score", "field": "B2", "format": "dec3"},
+    "regen.score.B3": {"group": "regen.score", "field": "B3", "format": "dec3"},
+
+    "regen.diff.b3_b1f.est": {"group": "regen.diff.b3_b1f", "field": "est", "format": "dec3"},
+    "regen.diff.b3_b1f.ci_lo": {"group": "regen.diff.b3_b1f", "field": "ci_lo", "format": "dec3"},
+    "regen.diff.b3_b1f.ci_hi": {"group": "regen.diff.b3_b1f", "field": "ci_hi", "format": "dec3"},
+    "regen.diff.b3_b1f.p_holm": {"group": "regen.diff.b3_b1f", "field": "p_holm", "format": "dec3"},
+    "regen.diff.b1f_b1.est": {"group": "regen.diff.b1f_b1", "field": "est", "format": "dec3"},
+    "regen.diff.b1f_b1.ci_lo": {"group": "regen.diff.b1f_b1", "field": "ci_lo", "format": "dec3"},
+    "regen.diff.b1f_b1.ci_hi": {"group": "regen.diff.b1f_b1", "field": "ci_hi", "format": "dec3"},
+    "regen.diff.b1f_b1.p_holm": {"group": "regen.diff.b1f_b1", "field": "p_holm", "format": "dec3"},
+
+    "regen.judge_agree": {"format": "pct1", "needs_graded": true, "alternatives": [{"source": "extra", "path": "judge_agree"}]},
+    "regen.table_note": {"format": "text", "needs_graded": true, "note": "chú thích bảng/hình, ngắn, trung tính; :en lấy misc.table_note_en",
+      "alternatives": [{"source": "extra", "path": "table_note"}],
+      "locale_alternatives": {"en": [{"source": "extra", "path": "misc.table_note_en"}]}},
+    "regen.protocol_vs_fix": {"format": "text", "needs_graded": true, "note": "viết lại sau khi có điểm người; :en lấy misc.protocol_vs_fix_en",
+      "alternatives": [{"source": "extra", "path": "protocol_vs_fix"}],
+      "locale_alternatives": {"en": [{"source": "extra", "path": "misc.protocol_vs_fix_en"}]}},
+    "regen.summary_b3_b1f": {"format": "text", "needs_graded": true,
+      "note": "chỉ phần giá trị (báo cáo viết 'B3 − B1f = {{regen.summary_b3_b1f}}'); sinh từ regen.diff.b3_b1f.*; CI chứa 0 -> 'chưa phân biệt được', không chứa 0 -> nêu số và 'kết luận do nhóm viết'; không bao giờ nêu chiều",
+      "summary": {"group": "regen.diff.b3_b1f"}}
+  },
+  "misc_keys": "Khóa mới của gói khác (regen.misc.<slug>): lấy từ fill_inputs.json mục 'misc' (chuỗi do người viết), ví dụ {\"misc\": {\"slug\": \"văn bản\", \"slug_en\": \"text\"}}; tệp :en lấy <slug>_en."
+}

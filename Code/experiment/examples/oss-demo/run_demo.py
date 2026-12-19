@@ -67,6 +67,9 @@ def summarise(retrieval: Path) -> dict:
     return out
 
 
+PACK_TOL = {"ctx_tokens": 0.005, "n_units": 1.0}   # ctx_tokens: relative (0.5%); n_units: absolute
+
+
 def compare(actual: dict, expected: dict, configs: list[str]) -> list[str]:
     diffs = []
     for cfg in configs:
@@ -76,7 +79,12 @@ def compare(actual: dict, expected: dict, configs: list[str]) -> list[str]:
         for sect in ("mean", "sym_recall_by_question"):
             for k, v in expected[cfg][sect].items():
                 a = actual.get(cfg, {}).get(sect, {}).get(k)
-                if a is None or abs(a - v) > TOL:
+                # Packing size can shift by one unit at the token-budget edge when the local
+                # embedding server's arithmetic differs slightly (seen with Ollama 0.40.22: B1f/B3
+                # ctx_tokens 2955 vs 2951, recall metrics identical). Quality metrics stay exact.
+                tol = PACK_TOL.get(k, TOL) if sect == "mean" else TOL
+                tol = tol * abs(v) if k == "ctx_tokens" else tol
+                if a is None or abs(a - v) > tol:
                     diffs.append(f"{cfg} {sect}.{k}: got {a}, expected {v}")
     return diffs
 

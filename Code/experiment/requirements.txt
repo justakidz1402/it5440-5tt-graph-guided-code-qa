@@ -1,9 +1,11 @@
-# Experiment IT5440 – 5TT. Phiên bản lấy từ `pip freeze` của ../.venv (Python 3.11.8, 2026-12-08).
-# Lượt chính 2026-12-05 được chạy trên Python 3.12.10 (xem runs/2026-12-05-80q-qwen3-claude/manifest.json).
+# Experiment IT5440 – 5TT. Phiên bản lấy từ `pip freeze` của môi trường ảo của nhóm, chụp ngày 2026-12-08 trên Python 3.11.8.
+# Lượt chính 2026-12-05 được chạy trên Python 3.12.10 (xem runs/2026-12-05-80q-qwen3-claude/manifest.json), tức KHÁC
+# phiên bản Python của môi trường chụp danh sách này; bản ghim chưa được kiểm lại trên 3.12. Hỗ trợ: 3.11 hoặc 3.12; ngày 16/12/2026 đã cài và chạy được trên 3.13.17 (pytest đạt, Ollama 0.40.22).
 #
-#   python -m venv ../.venv
-#   ../.venv/Scripts/python -m pip install -r requirements.txt
-#   ../.venv/Scripts/python -m pip install -e ../graphify      # Graphify, xem dưới
+#   cd experiment
+#   python -m venv .venv                                     # .venv nằm trong experiment/ (như README)
+#   .venv/Scripts/python -m pip install -r requirements.txt
+#   .venv/Scripts/python -m pip install -e ../graphify       # Graphify, xem dưới
 #
 # Graphify (gói `graphifyy`, lệnh `graphify`) KHÔNG cài từ PyPI: dùng bản cục bộ ../graphify
 # cài dạng editable, commit 5eedffa87476a063a05bed96f17275ed63f05c1a (báo version 0.9.105,
@@ -24,4 +26,9 @@ pytest==9.2.0
 # Tùy chọn – chỉ khi đổi backend embedding (config.EMBED_BACKEND), không dùng ở lượt chính:
 #   sentence-transformers + torch   (EXP_EMBED_BACKEND=sentence-transformers)
 #   voyageai                        (EXP_EMBED_BACKEND=voyage, cần VOYAGE_API_KEY)
+# Tùy chọn – pypdf: chỉ để check_consistency.py đọc lớp chữ của PDF (slide nộp là PDF); không ghim phiên bản.
+#   Không cài thì check_consistency.py bỏ qua tệp PDF và in cảnh báo "skipped (no PDF library)".
+# Ghi chú – check_consistency.py đọc .docx/.pptx bằng zipfile (không cần thư viện); chỉ PDF cần pypdf (xem trên).
 # Tùy chọn – make_claude_report.py xuất xlsx/docx/pdf: openpyxl, python-docx, docx2pdf
+# Tùy chọn – dựng/kiểm tài liệu Word, PowerPoint, PDF (check_consistency.py, public_scan.py, docs/hafc/_build, fill_placeholders.py):
+#   lxml, python-docx, python-pptx, pypdf (không ghim phiên bản; không cần cho reproduce.py)

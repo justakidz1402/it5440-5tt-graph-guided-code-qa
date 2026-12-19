@@ -1,5 +1,5 @@
 """Build the human-readable report folder (CSV, XLSX, MD, DOCX, PDF) for the
-Claude-answered 80-question run, in the same shape as HAFT_BaoCao_2_Case_80_Cau.
+Claude-answered 80-question run, in the same layout as the group's earlier report folders.
 
     python make_claude_report.py OUT_DIR
 """
@@ -252,4 +252,4 @@ def main(out: Path) -> None:
 
 
 if __name__ == "__main__":
-    main(Path(sys.argv[1]) if len(sys.argv) > 1 else Path("../HAFT_BaoCao_Claude_80_Cau"))
+    main(Path(sys.argv[1]) if len(sys.argv) > 1 else Path("../claude_80_report"))

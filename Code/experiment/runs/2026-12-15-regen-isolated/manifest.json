@@ -1,0 +1,93 @@
+{
+  "run_id": "2026-12-15-regen-isolated",
+  "created_utc": "2026-12-15T10:51:34+00:00",
+  "corpus_commit": "7ffab7dac5f9557e61bd7e8576c7f9b2568b2748",
+  "corpus_files": 151,
+  "graph": {
+    "nodes": 1682,
+    "edges": 5343,
+    "graphify_version": "0.9.105"
+  },
+  "units": {
+    "symbols": 1190,
+    "chunks": 936
+  },
+  "models": {
+    "qwen3-embedding:0.6b": "ac6da0dfba84a81fdbfbaf330198c33cd77c4cdfc53e8bc50eb581914a15621d",
+    "qwen2.5-coder:3b": null,
+    "llama3.1:8b": null
+  },
+  "params": {
+    "ROOT": "<redacted>",
+    "SOURCE_EXTS": [
+      ".py",
+      ".ts",
+      ".tsx"
+    ],
+    "EXCLUDE_DIRS": [
+      "__pycache__",
+      "graphify-out",
+      "node_modules"
+    ],
+    "OLLAMA_URL": "http://127.0.0.1:11434",
+    "EMBED_MODEL": "qwen3-embedding:0.6b",
+    "EMBED_BACKEND": "ollama",
+    "VOYAGE_API_KEY": null,
+    "CHAT_MODEL": "qwen2.5-coder:3b",
+    "JUDGE_MODEL": "llama3.1:8b",
+    "QUERY_PREFIX": "Represent this sentence for searching relevant passages: ",
+    "CHUNK_LINES": 40,
+    "CHUNK_OVERLAP": 10,
+    "UNIT_MAX_LINES": 80,
+    "TOKEN_BUDGET": 3000,
+    "CHARS_PER_TOKEN": 4,
+    "NUM_CTX": 8192,
+    "TEMPERATURE": 0.0,
+    "SEED": 42,
+    "B3_SEEDS": 5,
+    "B3_HOPS": 2,
+    "B3_ALPHA": 0.5,
+    "B3_GAMMA": 0.5,
+    "B3_DENSE_POOL": 50,
+    "B3_RELATIONS": [
+      "calls",
+      "indirect_call",
+      "inherits",
+      "method",
+      "references",
+      "uses"
+    ],
+    "B3_IMPACT_CALLER_BOOST": false
+  },
+  "questions": 80,
+  "python": "3.12.16",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "models_used": {
+    "embedding": "qwen3-embedding:0.6b (retrieval copied from 2026-12-05; digest in \"models\")",
+    "answer": "claude-sonnet-5-5 via claude -p, one isolated call per prompt (claude_bridge.py answer); name as passed to the CLI, model_reported recorded per row in answers.jsonl and claude_run_meta.json",
+    "judge": "claude-opus-5-5 via claude -p, one isolated call per blinded prompt (claude_bridge.py judge); model_reported recorded per row",
+    "note": "params.CHAT_MODEL / JUDGE_MODEL are the unused Ollama defaults; they did not produce this run."
+  },
+  "human_grading": {
+    "status": "final",
+    "graded": "16/12/2026, two blind graders, 424 rows (400 new + 24 decoys)",
+    "scores": "human_scores.csv (de-blinded new rows) -> human_report.json; reproduce.py check 'human'",
+    "note": "blind key, graded sheets and regrade_report.json are kept outside this folder (private)"
+  },
+  "derived_from": {
+    "run_id": "2026-12-05-80q-qwen3-claude",
+    "copied": [
+      "questions.json",
+      "retrieval.jsonl",
+      "manifest.json (this file, edited)"
+    ],
+    "not_copied": "answers, judge, grading, linkage, sufficiency files",
+    "note": "retrieval (contexts, packed unit ids) is the 2026-12-05 retrieval, unchanged; only answers and judge scores are regenerated. created_utc is the creation time of THIS run (= regen_created_utc); source_created_utc is the creation time of the 2026-12-05 manifest this file was copied from. python is the interpreter of this run (copied value 3.12.10 corrected); params.ROOT was a personal path in the 2026-12-05 manifest and is redacted here.",
+    "source_created_utc": "2026-12-05T04:40:30+00:00"
+  },
+  "regen_created_utc": "2026-12-15T10:51:34+00:00",
+  "python_regen": "3.12.16",
+  "platform_regen": "Windows-11-10.0.26300-SP0",
+  "frozen": true,
+  "frozen_date": "2026-12-16"
+}

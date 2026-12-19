@@ -17,14 +17,25 @@ copy, so the frozen files are never rewritten. Checks:
              rebuild every context from the packed unit ids, check the evidence
              chain and compare the hashes with the stored linkage.jsonl.
              SKIP with a message when the corpus is not available.
+4. human   - runs re-graded with regrade.py (no grading_key.json in the run): recompute
+             kappa, per-config means and RQ1/RQ2 from human_scores.csv and compare with
+             the stored human_report.json. SKIP when the run has neither file.
 
 Prints PASS / FAIL / SKIP per check; exit code 1 when any check FAILs.
+
+Supported runs: those whose stored REPORT.md was written by the current
+report.py, i.e. runs/2026-12-05-80q-qwen3-claude and later runs. Older runs
+(2026-11-23 .. 2026-11-30) were reported by earlier report.py versions, so their
+'report' sections FAIL by design (2026-11-23 has no 'hops' in its sensitivity
+rows and stops with KeyError); see their README.md for known caveats.
+Never edit files in runs/* after freezing: corrections go to ERRATA.md.
 """
 from __future__ import annotations
 
 import contextlib
 import io
 import json
+import re
 import shutil
 import sys
 import tempfile
@@ -65,6 +76,31 @@ def pointed_at(d: Path):
             setattr(mod, name, value)
 
 
+# The "- Models used:" line of REPORT.md restates manifest["models_used"], and the answer /
+# judge parts of it were edited after freezing (team's post-hoc declaration of the model
+# names, "confirmed by team 2026-12-14"; commit 8ea835c; see ERRATA.md E1), while the stored
+# REPORT.md still shows the older wording. Only those two parts are ignored: everything up
+# to the `answer:` part (the `embedding:` part) is still compared, and so is every other line
+# (the "- Ollama digests:" line, corpus commit, graph size, units, token budget, all tables).
+MODELS_PREFIX = "- Models used:"
+DECLARED_LATER_MARKER = "(answer/judge model names declared later: ignored)"
+_ANSWER_PART = re.compile(r"(?:(?<=- Models used:)\s*|;\s*)answer:")
+
+
+def strip_declared_later(text: str) -> str:
+    """Cut the `answer:` / `judge:` part off the "- Models used:" line (post-hoc
+    declaration); the `embedding:` part and all other lines are kept as they are."""
+    out = []
+    for line in text.replace("\r\n", "\n").split("\n"):
+        if line.startswith(MODELS_PREFIX):
+            m = _ANSWER_PART.search(line)
+            if m:
+                head = line[:m.start()]
+                line = head + (" " if head.endswith(":") else "; ") + DECLARED_LATER_MARKER
+        out.append(line)
+    return "\n".join(out)
+
+
 def _sections(text: str) -> dict[str, str]:
     """Split a REPORT.md into {heading: body}; the preamble is keyed '(header)'."""
     out, head, buf = {}, "(header)", []
@@ -98,8 +134,8 @@ def check_report(work: Path, frozen: Path) -> list[tuple[str, str, str]]:
         return [("report", "SKIP", "no REPORT.md in the run")]
     with contextlib.redirect_stdout(io.StringIO()):
         report.main()
-    new = _sections((work / "REPORT.md").read_text(encoding="utf-8"))
-    old = _sections(stored_path.read_text(encoding="utf-8"))
+    new = _sections(strip_declared_later((work / "REPORT.md").read_text(encoding="utf-8")))
+    old = _sections(strip_declared_later(stored_path.read_text(encoding="utf-8")))
     results = []
     for head in old:
         name = f"report: {head}"
@@ -110,6 +146,22 @@ def check_report(work: Path, frozen: Path) -> list[tuple[str, str, str]]:
     for head in new.keys() - old.keys():
         results.append((f"report: {head}", "FAIL", "recomputed section missing from stored REPORT.md"))
     return results
+
+
+def check_human(frozen: Path) -> tuple[str, str]:
+    import regrade
+    scores, stored_path = frozen / regrade.HUMAN_SCORES, frozen / regrade.HUMAN_REPORT
+    if not scores.exists() or not stored_path.exists():
+        return "SKIP", f"no {regrade.HUMAN_SCORES} / {regrade.HUMAN_REPORT} in the run"
+    questions = {q["id"]: q for q in json.loads((frozen / "questions.json").read_text(encoding="utf-8"))["questions"]}
+    new = json.loads(json.dumps(regrade.human_summary(regrade.read_human_scores(scores), questions)))
+    stored = json.loads(stored_path.read_text(encoding="utf-8"))
+    diff = sorted(k for k in new.keys() | stored.keys() if new.get(k) != stored.get(k))
+    if diff:
+        return "FAIL", "differs in " + ", ".join(diff)
+    rq1 = new["secondary_answer_human"]["RQ1"]
+    return "PASS", (f"kappa={new['kappa_new_rows']['kappa']} ({new['n_paired']} rows), "
+                    f"RQ1 {rq1['diff']:+.4f} p_holm={rq1['p_holm']}; identical to stored")
 
 
 def check_linkage(work: Path, frozen: Path) -> tuple[str, str]:
@@ -149,6 +201,7 @@ def verify(run_dir: Path) -> list[tuple[str, str, str]]:
             results.append(("kappa", *check_kappa(work, run_dir)))
             results += check_report(work, run_dir)
             results.append(("linkcheck", *check_linkage(work, run_dir)))
+            results.append(("human", *check_human(run_dir)))
     return results
 
 

@@ -1,0 +1,15 @@
+{
+  "misassigned": 0,
+  "leak_read": 0,
+  "judge_agree": null,
+  "table_note": "Lượt sinh lại 15/12/2026 (claude -p, một lời gọi mỗi dòng; ngữ cảnh truy hồi giữ từ 05/12); điểm người: hai người chấm lại, κ 0,727.",
+  "protocol_vs_fix": "Theo điểm người, 11 dòng sai gán tăng từ 0 lên trung bình 1,77 sau khi sinh lại; 6 dòng rò hoặc nghi rò giảm về 0. Trên 389 dòng còn lại, 86 dòng đổi điểm judge (79 giảm, 7 tăng), nên khác biệt giao thức cũng làm đổi điểm. Người chấm lại có thể khác về mức khắt khe (κ 0,727 so với 0,933); không kết luận về B3 so với B1f từ so sánh trước/sau.",
+  "misc": {
+    "table_note_en": "Regenerated answers, 15 Dec 2026 (claude -p, one call per row; retrieval contexts kept from 5 Dec); human scores: two re-graders, κ = 0.727.",
+    "protocol_vs_fix_en": "In human scores, the 11 mis-assigned rows rose from 0 to a mean of 1.77 after regeneration; the 6 leaking or suspected rows fell to 0. On the other 389 rows, 86 changed judge score (79 down, 7 up), so the protocol change also moves scores. The re-graders may differ in strictness (κ 0.727 versus 0.933); no conclusion about B3 versus B1f follows from the before/after comparison.",
+    "read_label": "nhóm đọc toàn văn 40 dòng cờ, xác nhận 16/12/2026"
+  },
+  "note": "misassigned và leak_read (0/0) lấy từ read_by_hand.json: nhóm đọc toàn văn 40 dòng cờ và xác nhận 16/12/2026 (0 sai gán, 0 rò); fill_placeholders.py chỉ điền hai khóa này khi read_confirmed_by_group là true. Điểm judge đã sửa 3 dòng do lỗi tách điểm (before_after_judge.json, parse_fix).",
+  "read_confirmed_by_group": true,
+  "protocol_vs_fix_status": "viết lại 16/12/2026 theo điểm người (regrade_report.json)"
+}

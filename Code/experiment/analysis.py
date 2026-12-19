@@ -1,4 +1,8 @@
-"""Pre-declared statistical analysis and real-token measurement (plan item P0-4f).
+"""Post-hoc declared statistical analysis and real-token measurement (plan item P0-4f).
+
+The comparison, the rejection rule and the analysis plan were declared by the team on 2026-12-08, after the
+runs and with the data available (docs/giao-thuc-phan-tich.md; the date is the team's own record, git has
+no timestamp before 2026-12-11). B3 parameters (alpha, gamma) are equal in the pilot manifests since 2026-11-15; that does not prove they were fixed before the main-run data.
 
     python analysis.py                                   # main run + the two earlier runs
     python analysis.py runs/2026-12-05-80q-qwen3-claude  # one run only

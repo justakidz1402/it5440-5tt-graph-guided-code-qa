@@ -655,7 +655,34 @@ def _embeddings_ready() -> bool:
     return any(C.CACHE_DIR.glob("emb_symbols_*.npy")) and any(C.CACHE_DIR.glob("emb_chunks_*.npy"))
 
 
-@pytest.mark.skipif(not _embeddings_ready(), reason="embeddings not built yet")
+def _embed_backend_unavailable() -> str | None:
+    """Why a live query embedding cannot be computed here, or None when it can.
+
+    The cached unit matrices are not enough: every query is embedded at call
+    time, so with the default Ollama backend the server must be running and
+    must have C.EMBED_MODEL pulled. Other backends are not probed.
+    """
+    if not _embeddings_ready():
+        return "embeddings not built yet (no emb_symbols_*/emb_chunks_*.npy in cache)"
+    if C.EMBED_BACKEND != "ollama":
+        return None
+    import requests
+    try:
+        r = requests.get(f"{C.OLLAMA_URL}/api/tags", timeout=2)
+        r.raise_for_status()
+        names = {m.get("name") for m in r.json().get("models", [])}
+    except Exception as e:  # connection refused, timeout, bad JSON
+        return f"Ollama not reachable at {C.OLLAMA_URL} ({type(e).__name__}); start `ollama serve` to run this test"
+    if C.EMBED_MODEL not in names and f"{C.EMBED_MODEL}:latest" not in names:
+        return f"Ollama is running but model {C.EMBED_MODEL} is not pulled (`ollama pull {C.EMBED_MODEL}`)"
+    return None
+
+
+_NO_EMBED = _embed_backend_unavailable()
+needs_live_embedding = pytest.mark.skipif(_NO_EMBED is not None, reason=_NO_EMBED or "")
+
+
+@needs_live_embedding
 def test_dense_and_hybrid_return_ranked_units():
     import retrievers as R
     q = "Where is the Retry-After header parsed?"
@@ -665,7 +692,7 @@ def test_dense_and_hybrid_return_ranked_units():
         assert len({u.uid for u in ranked}) == len(ranked)
 
 
-@pytest.mark.skipif(not _embeddings_ready(), reason="embeddings not built yet")
+@needs_live_embedding
 def test_b3_with_alpha_one_and_no_hops_equals_dense_symbols_prefix():
     import retrievers as R
     q = "How is the login rate limit enforced?"
@@ -868,17 +895,15 @@ def test_claude_bridge_records_hashes(linked_run, monkeypatch, tmp_path):
                         ("JUDGE", "judge.jsonl")):
         monkeypatch.setattr(cb, name, linked_run / fname)
     monkeypatch.setattr(cb, "load_questions", lambda: qs)
+    import claude_cli
     work = tmp_path / "work"
-    cb.export_answers(work, 2)
-    keys = [it["key"] for p in sorted(work.glob("answer_*.json")) for it in json.loads(p.read_text(encoding="utf-8"))]
-    (work / "answer_01.out.json").write_text(json.dumps({k: f"Answer for {k}" for k in keys}), encoding="utf-8")
-    cb.import_answers(work, "claude-test")
+    cb.answer(work, "claude-test", call=lambda prompt, model: claude_cli.ClaudeReply(
+        f"Answer {len(prompt)}", [model]))
+    cb.import_answers(work, force=True)   # linked_run already holds answers.jsonl
     rows = run.read_jsonl(linked_run / "answers.jsonl")
-    assert all(r["context_hash"] and r["prompt_hash"] for r in rows)
-    cb.export_judge(work, 1)
-    batch = json.loads((work / "judge_01.json").read_text(encoding="utf-8"))
-    (work / "judge_01.out.json").write_text(json.dumps({it["code"]: 1 for it in batch}), encoding="utf-8")
-    cb.import_judge(work, "claude-judge-test")
+    assert all(r["context_hash"] and r["prompt_hash"] and r["model"] == "claude-test" for r in rows)
+    cb.judge(work, "claude-judge-test", call=lambda prompt, model: claude_cli.ClaudeReply("1", [model]))
+    cb.import_judge(work, force=True)
     rep = linkcheck.check(linked_run)
     assert rep["generation_hashes_checked"] == {"context_hash": 10, "prompt_hash": 10, "answer_hash": 10}
     assert not any("stored" in e for e in rep["errors"]), rep["errors"]

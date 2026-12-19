@@ -37,7 +37,7 @@ import metrics as M
 import units as U
 
 TYPES = ("locate", "behavior", "trace", "impact")
-PRIMARY = ("B1f", "B3")            # pre-declared primary comparison: B3 - B1f
+PRIMARY = ("B1f", "B3")            # primary comparison (declared 2026-12-08, after the data; see ERRATA): B3 - B1f
 SEED = 42
 PER_TYPE = 6
 OVERLAP = 0.20                     # share of sampled questions graded by both reviewers

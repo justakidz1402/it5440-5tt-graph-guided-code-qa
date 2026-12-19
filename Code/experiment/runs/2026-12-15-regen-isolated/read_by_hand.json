@@ -1,0 +1,711 @@
+{
+  "label": "nhóm đọc toàn văn 40 dòng cờ và xác nhận ngày 16/12/2026: 40/40 không vấn đề (0 sai gán, 0 rò)",
+  "method": "40 dòng bị cờ question_alignment: nhóm đọc toàn văn câu hỏi và câu trả lời (16/12/2026). 40 dòng không cờ (mẫu ngẫu nhiên): chỉ đọc ~300 ký tự đầu. Kiểm thêm bằng chương trình trên 400 dòng: đường dẫn `src/…`/`web/…` trong câu trả lời không có trong ngữ cảnh của chính dòng (6 dòng, đã xem câu chứa nó).",
+  "flagged_count": 40,
+  "flag_reasons": {
+    "idents_missing": 6,
+    "other_question": 34,
+    "both": 0
+  },
+  "grounding_old_check_flagged": 0,
+  "sample_seed": 20261215,
+  "sample_pool_size": 360,
+  "sample_size": 40,
+  "misassigned_rows": 0,
+  "leak_rows": 0,
+  "caveat": "360 dòng không cờ không được đọc toàn văn; mẫu 40 dòng không cờ chỉ đọc phần đầu",
+  "rows": [
+    {
+      "pair": "H03/B0",
+      "set": "flagged",
+      "flag_reason": "other_question",
+      "misassigned": false,
+      "leak": false,
+      "reason": "câu trả lời nói đúng chủ đề câu hỏi của dòng; cờ là dương tính giả"
+    },
+    {
+      "pair": "H03/B3",
+      "set": "flagged",
+      "flag_reason": "other_question",
+      "misassigned": false,
+      "leak": false,
+      "reason": "câu trả lời nói đúng chủ đề câu hỏi của dòng; cờ là dương tính giả"
+    },
+    {
+      "pair": "H05/B1f",
+      "set": "flagged",
+      "flag_reason": "other_question",
+      "misassigned": false,
+      "leak": false,
+      "reason": "câu trả lời nói đúng chủ đề câu hỏi của dòng; cờ là dương tính giả"
+    },
+    {
+      "pair": "H05/B2",
+      "set": "flagged",
+      "flag_reason": "other_question",
+      "misassigned": false,
+      "leak": false,
+      "reason": "câu trả lời nói đúng chủ đề câu hỏi của dòng; cờ là dương tính giả"
+    },
+    {
+      "pair": "H05/B3",
+      "set": "flagged",
+      "flag_reason": "other_question",
+      "misassigned": false,
+      "leak": false,
+      "reason": "câu trả lời nói đúng chủ đề câu hỏi của dòng; cờ là dương tính giả"
+    },
+    {
+      "pair": "H08/B0",
+      "set": "flagged",
+      "flag_reason": "other_question",
+      "misassigned": false,
+      "leak": false,
+      "reason": "câu trả lời nói đúng chủ đề câu hỏi của dòng; cờ là dương tính giả"
+    },
+    {
+      "pair": "H08/B1f",
+      "set": "flagged",
+      "flag_reason": "other_question",
+      "misassigned": false,
+      "leak": false,
+      "reason": "câu trả lời nói đúng chủ đề câu hỏi của dòng; cờ là dương tính giả"
+    },
+    {
+      "pair": "H10/B0",
+      "set": "flagged",
+      "flag_reason": "other_question",
+      "misassigned": false,
+      "leak": false,
+      "reason": "câu trả lời nói đúng chủ đề câu hỏi của dòng; cờ là dương tính giả"
+    },
+    {
+      "pair": "H10/B1f",
+      "set": "flagged",
+      "flag_reason": "other_question",
+      "misassigned": false,
+      "leak": false,
+      "reason": "câu trả lời nói đúng chủ đề câu hỏi của dòng; cờ là dương tính giả"
+    },
+    {
+      "pair": "H11/B1f",
+      "set": "flagged",
+      "flag_reason": "other_question",
+      "misassigned": false,
+      "leak": false,
+      "reason": "câu trả lời nói đúng chủ đề câu hỏi của dòng; cờ là dương tính giả"
+    },
+    {
+      "pair": "H12/B1f",
+      "set": "flagged",
+      "flag_reason": "other_question",
+      "misassigned": false,
+      "leak": false,
+      "reason": "câu trả lời nói đúng chủ đề câu hỏi của dòng; cờ là dương tính giả"
+    },
+    {
+      "pair": "H12/B3",
+      "set": "flagged",
+      "flag_reason": "other_question",
+      "misassigned": false,
+      "leak": false,
+      "reason": "câu trả lời nói đúng chủ đề câu hỏi của dòng; cờ là dương tính giả"
+    },
+    {
+      "pair": "H16/B3",
+      "set": "flagged",
+      "flag_reason": "other_question",
+      "misassigned": false,
+      "leak": false,
+      "reason": "câu trả lời nói đúng chủ đề câu hỏi của dòng; cờ là dương tính giả"
+    },
+    {
+      "pair": "H19/B1f",
+      "set": "flagged",
+      "flag_reason": "other_question",
+      "misassigned": false,
+      "leak": false,
+      "reason": "câu trả lời nói đúng chủ đề câu hỏi của dòng; cờ là dương tính giả"
+    },
+    {
+      "pair": "I09/B2",
+      "set": "flagged",
+      "flag_reason": "other_question",
+      "misassigned": false,
+      "leak": false,
+      "reason": "câu trả lời nói đúng chủ đề câu hỏi của dòng; cờ là dương tính giả"
+    },
+    {
+      "pair": "L11/B1",
+      "set": "flagged",
+      "flag_reason": "other_question",
+      "misassigned": false,
+      "leak": false,
+      "reason": "câu trả lời nói đúng chủ đề câu hỏi của dòng; cờ là dương tính giả"
+    },
+    {
+      "pair": "L12/B0",
+      "set": "flagged",
+      "flag_reason": "other_question",
+      "misassigned": false,
+      "leak": false,
+      "reason": "câu trả lời nói đúng chủ đề câu hỏi của dòng; cờ là dương tính giả"
+    },
+    {
+      "pair": "L12/B1f",
+      "set": "flagged",
+      "flag_reason": "other_question",
+      "misassigned": false,
+      "leak": false,
+      "reason": "câu trả lời nói đúng chủ đề câu hỏi của dòng; cờ là dương tính giả"
+    },
+    {
+      "pair": "L12/B3",
+      "set": "flagged",
+      "flag_reason": "other_question",
+      "misassigned": false,
+      "leak": false,
+      "reason": "câu trả lời nói đúng chủ đề câu hỏi của dòng; cờ là dương tính giả"
+    },
+    {
+      "pair": "L15/B0",
+      "set": "flagged",
+      "flag_reason": "other_question",
+      "misassigned": false,
+      "leak": false,
+      "reason": "câu trả lời nói đúng chủ đề câu hỏi của dòng; cờ là dương tính giả"
+    },
+    {
+      "pair": "L15/B1",
+      "set": "flagged",
+      "flag_reason": "other_question",
+      "misassigned": false,
+      "leak": false,
+      "reason": "câu trả lời nói đúng chủ đề câu hỏi của dòng; cờ là dương tính giả"
+    },
+    {
+      "pair": "L16/B0",
+      "set": "flagged",
+      "flag_reason": "idents_missing",
+      "misassigned": false,
+      "leak": false,
+      "reason": "câu trả lời nói đúng chủ đề câu hỏi của dòng; cờ là dương tính giả"
+    },
+    {
+      "pair": "L16/B1",
+      "set": "flagged",
+      "flag_reason": "idents_missing",
+      "misassigned": false,
+      "leak": false,
+      "reason": "câu trả lời nói đúng chủ đề câu hỏi của dòng; cờ là dương tính giả"
+    },
+    {
+      "pair": "L16/B1f",
+      "set": "flagged",
+      "flag_reason": "idents_missing",
+      "misassigned": false,
+      "leak": false,
+      "reason": "câu trả lời nói đúng chủ đề câu hỏi của dòng; cờ là dương tính giả"
+    },
+    {
+      "pair": "L16/B2",
+      "set": "flagged",
+      "flag_reason": "idents_missing",
+      "misassigned": false,
+      "leak": false,
+      "reason": "câu trả lời nói đúng chủ đề câu hỏi của dòng; cờ là dương tính giả"
+    },
+    {
+      "pair": "L16/B3",
+      "set": "flagged",
+      "flag_reason": "idents_missing",
+      "misassigned": false,
+      "leak": false,
+      "reason": "câu trả lời nói đúng chủ đề câu hỏi của dòng; cờ là dương tính giả"
+    },
+    {
+      "pair": "L20/B2",
+      "set": "flagged",
+      "flag_reason": "other_question",
+      "misassigned": false,
+      "leak": false,
+      "reason": "câu trả lời nói đúng chủ đề câu hỏi của dòng; cờ là dương tính giả"
+    },
+    {
+      "pair": "T02/B1f",
+      "set": "flagged",
+      "flag_reason": "other_question",
+      "misassigned": false,
+      "leak": false,
+      "reason": "câu trả lời nói đúng chủ đề câu hỏi của dòng; cờ là dương tính giả"
+    },
+    {
+      "pair": "T02/B2",
+      "set": "flagged",
+      "flag_reason": "other_question",
+      "misassigned": false,
+      "leak": false,
+      "reason": "câu trả lời nói đúng chủ đề câu hỏi của dòng; cờ là dương tính giả"
+    },
+    {
+      "pair": "T02/B3",
+      "set": "flagged",
+      "flag_reason": "other_question",
+      "misassigned": false,
+      "leak": false,
+      "reason": "câu trả lời nói đúng chủ đề câu hỏi của dòng; cờ là dương tính giả"
+    },
+    {
+      "pair": "T04/B1",
+      "set": "flagged",
+      "flag_reason": "other_question",
+      "misassigned": false,
+      "leak": false,
+      "reason": "câu trả lời nói đúng chủ đề câu hỏi của dòng; cờ là dương tính giả"
+    },
+    {
+      "pair": "T04/B3",
+      "set": "flagged",
+      "flag_reason": "other_question",
+      "misassigned": false,
+      "leak": false,
+      "reason": "câu trả lời nói đúng chủ đề câu hỏi của dòng; cờ là dương tính giả"
+    },
+    {
+      "pair": "T09/B1f",
+      "set": "flagged",
+      "flag_reason": "other_question",
+      "misassigned": false,
+      "leak": false,
+      "reason": "câu trả lời nói đúng chủ đề câu hỏi của dòng; cờ là dương tính giả"
+    },
+    {
+      "pair": "T11/B3",
+      "set": "flagged",
+      "flag_reason": "idents_missing",
+      "misassigned": false,
+      "leak": false,
+      "reason": "câu trả lời nói đúng chủ đề câu hỏi của dòng; cờ là dương tính giả"
+    },
+    {
+      "pair": "T16/B0",
+      "set": "flagged",
+      "flag_reason": "other_question",
+      "misassigned": false,
+      "leak": false,
+      "reason": "câu trả lời nói đúng chủ đề câu hỏi của dòng; cờ là dương tính giả"
+    },
+    {
+      "pair": "T16/B3",
+      "set": "flagged",
+      "flag_reason": "other_question",
+      "misassigned": false,
+      "leak": false,
+      "reason": "câu trả lời nói đúng chủ đề câu hỏi của dòng; cờ là dương tính giả"
+    },
+    {
+      "pair": "T19/B1",
+      "set": "flagged",
+      "flag_reason": "other_question",
+      "misassigned": false,
+      "leak": false,
+      "reason": "câu trả lời nói đúng chủ đề câu hỏi của dòng; cờ là dương tính giả"
+    },
+    {
+      "pair": "T19/B1f",
+      "set": "flagged",
+      "flag_reason": "other_question",
+      "misassigned": false,
+      "leak": false,
+      "reason": "câu trả lời nói đúng chủ đề câu hỏi của dòng; cờ là dương tính giả"
+    },
+    {
+      "pair": "T19/B2",
+      "set": "flagged",
+      "flag_reason": "other_question",
+      "misassigned": false,
+      "leak": false,
+      "reason": "câu trả lời nói đúng chủ đề câu hỏi của dòng; cờ là dương tính giả"
+    },
+    {
+      "pair": "T19/B3",
+      "set": "flagged",
+      "flag_reason": "other_question",
+      "misassigned": false,
+      "leak": false,
+      "reason": "câu trả lời nói đúng chủ đề câu hỏi của dòng; cờ là dương tính giả"
+    },
+    {
+      "pair": "I20/B1f",
+      "set": "random_unflagged_40",
+      "flag_reason": null,
+      "misassigned": false,
+      "leak": false,
+      "reason": "phần đầu câu trả lời nói đúng chủ đề câu hỏi"
+    },
+    {
+      "pair": "H15/B2",
+      "set": "random_unflagged_40",
+      "flag_reason": null,
+      "misassigned": false,
+      "leak": false,
+      "reason": "phần đầu câu trả lời nói đúng chủ đề câu hỏi"
+    },
+    {
+      "pair": "L14/B1f",
+      "set": "random_unflagged_40",
+      "flag_reason": null,
+      "misassigned": false,
+      "leak": false,
+      "reason": "phần đầu câu trả lời nói đúng chủ đề câu hỏi"
+    },
+    {
+      "pair": "I11/B1f",
+      "set": "random_unflagged_40",
+      "flag_reason": null,
+      "misassigned": false,
+      "leak": false,
+      "reason": "phần đầu câu trả lời nói đúng chủ đề câu hỏi"
+    },
+    {
+      "pair": "L18/B2",
+      "set": "random_unflagged_40",
+      "flag_reason": null,
+      "misassigned": false,
+      "leak": false,
+      "reason": "phần đầu câu trả lời nói đúng chủ đề câu hỏi"
+    },
+    {
+      "pair": "L19/B3",
+      "set": "random_unflagged_40",
+      "flag_reason": null,
+      "misassigned": false,
+      "leak": false,
+      "reason": "phần đầu câu trả lời nói đúng chủ đề câu hỏi"
+    },
+    {
+      "pair": "T12/B3",
+      "set": "random_unflagged_40",
+      "flag_reason": null,
+      "misassigned": false,
+      "leak": false,
+      "reason": "phần đầu câu trả lời nói đúng chủ đề câu hỏi"
+    },
+    {
+      "pair": "I17/B2",
+      "set": "random_unflagged_40",
+      "flag_reason": null,
+      "misassigned": false,
+      "leak": false,
+      "reason": "phần đầu câu trả lời nói đúng chủ đề câu hỏi"
+    },
+    {
+      "pair": "L20/B3",
+      "set": "random_unflagged_40",
+      "flag_reason": null,
+      "misassigned": false,
+      "leak": false,
+      "reason": "phần đầu câu trả lời nói đúng chủ đề câu hỏi"
+    },
+    {
+      "pair": "H17/B1",
+      "set": "random_unflagged_40",
+      "flag_reason": null,
+      "misassigned": false,
+      "leak": false,
+      "reason": "phần đầu câu trả lời nói đúng chủ đề câu hỏi"
+    },
+    {
+      "pair": "I07/B1f",
+      "set": "random_unflagged_40",
+      "flag_reason": null,
+      "misassigned": false,
+      "leak": false,
+      "reason": "phần đầu câu trả lời nói đúng chủ đề câu hỏi"
+    },
+    {
+      "pair": "H09/B0",
+      "set": "random_unflagged_40",
+      "flag_reason": null,
+      "misassigned": false,
+      "leak": false,
+      "reason": "phần đầu câu trả lời nói đúng chủ đề câu hỏi"
+    },
+    {
+      "pair": "T03/B1",
+      "set": "random_unflagged_40",
+      "flag_reason": null,
+      "misassigned": false,
+      "leak": false,
+      "reason": "phần đầu câu trả lời nói đúng chủ đề câu hỏi"
+    },
+    {
+      "pair": "I10/B1f",
+      "set": "random_unflagged_40",
+      "flag_reason": null,
+      "misassigned": false,
+      "leak": false,
+      "reason": "phần đầu câu trả lời nói đúng chủ đề câu hỏi"
+    },
+    {
+      "pair": "H12/B2",
+      "set": "random_unflagged_40",
+      "flag_reason": null,
+      "misassigned": false,
+      "leak": false,
+      "reason": "phần đầu câu trả lời nói đúng chủ đề câu hỏi; tên tệp được nêu như phỏng đoán (\"probably … app.py\") trong phần \"thiếu gì\"; không phải kiến thức từ ngữ cảnh khác"
+    },
+    {
+      "pair": "T01/B1",
+      "set": "random_unflagged_40",
+      "flag_reason": null,
+      "misassigned": false,
+      "leak": false,
+      "reason": "phần đầu câu trả lời nói đúng chủ đề câu hỏi"
+    },
+    {
+      "pair": "I12/B3",
+      "set": "random_unflagged_40",
+      "flag_reason": null,
+      "misassigned": false,
+      "leak": false,
+      "reason": "phần đầu câu trả lời nói đúng chủ đề câu hỏi"
+    },
+    {
+      "pair": "H06/B2",
+      "set": "random_unflagged_40",
+      "flag_reason": null,
+      "misassigned": false,
+      "leak": false,
+      "reason": "phần đầu câu trả lời nói đúng chủ đề câu hỏi"
+    },
+    {
+      "pair": "I09/B1",
+      "set": "random_unflagged_40",
+      "flag_reason": null,
+      "misassigned": false,
+      "leak": false,
+      "reason": "phần đầu câu trả lời nói đúng chủ đề câu hỏi"
+    },
+    {
+      "pair": "T03/B1f",
+      "set": "random_unflagged_40",
+      "flag_reason": null,
+      "misassigned": false,
+      "leak": false,
+      "reason": "phần đầu câu trả lời nói đúng chủ đề câu hỏi"
+    },
+    {
+      "pair": "H14/B1f",
+      "set": "random_unflagged_40",
+      "flag_reason": null,
+      "misassigned": false,
+      "leak": false,
+      "reason": "phần đầu câu trả lời nói đúng chủ đề câu hỏi"
+    },
+    {
+      "pair": "T14/B3",
+      "set": "random_unflagged_40",
+      "flag_reason": null,
+      "misassigned": false,
+      "leak": false,
+      "reason": "phần đầu câu trả lời nói đúng chủ đề câu hỏi"
+    },
+    {
+      "pair": "L20/B1",
+      "set": "random_unflagged_40",
+      "flag_reason": null,
+      "misassigned": false,
+      "leak": false,
+      "reason": "phần đầu câu trả lời nói đúng chủ đề câu hỏi"
+    },
+    {
+      "pair": "T07/B0",
+      "set": "random_unflagged_40",
+      "flag_reason": null,
+      "misassigned": false,
+      "leak": false,
+      "reason": "phần đầu câu trả lời nói đúng chủ đề câu hỏi"
+    },
+    {
+      "pair": "L06/B0",
+      "set": "random_unflagged_40",
+      "flag_reason": null,
+      "misassigned": false,
+      "leak": false,
+      "reason": "phần đầu câu trả lời nói đúng chủ đề câu hỏi"
+    },
+    {
+      "pair": "L14/B0",
+      "set": "random_unflagged_40",
+      "flag_reason": null,
+      "misassigned": false,
+      "leak": false,
+      "reason": "phần đầu câu trả lời nói đúng chủ đề câu hỏi"
+    },
+    {
+      "pair": "T05/B1",
+      "set": "random_unflagged_40",
+      "flag_reason": null,
+      "misassigned": false,
+      "leak": false,
+      "reason": "phần đầu câu trả lời nói đúng chủ đề câu hỏi"
+    },
+    {
+      "pair": "H18/B3",
+      "set": "random_unflagged_40",
+      "flag_reason": null,
+      "misassigned": false,
+      "leak": false,
+      "reason": "phần đầu câu trả lời nói đúng chủ đề câu hỏi"
+    },
+    {
+      "pair": "L09/B3",
+      "set": "random_unflagged_40",
+      "flag_reason": null,
+      "misassigned": false,
+      "leak": false,
+      "reason": "phần đầu câu trả lời nói đúng chủ đề câu hỏi"
+    },
+    {
+      "pair": "I13/B0",
+      "set": "random_unflagged_40",
+      "flag_reason": null,
+      "misassigned": false,
+      "leak": false,
+      "reason": "phần đầu câu trả lời nói đúng chủ đề câu hỏi"
+    },
+    {
+      "pair": "H08/B3",
+      "set": "random_unflagged_40",
+      "flag_reason": null,
+      "misassigned": false,
+      "leak": false,
+      "reason": "phần đầu câu trả lời nói đúng chủ đề câu hỏi"
+    },
+    {
+      "pair": "L20/B0",
+      "set": "random_unflagged_40",
+      "flag_reason": null,
+      "misassigned": false,
+      "leak": false,
+      "reason": "phần đầu câu trả lời nói đúng chủ đề câu hỏi"
+    },
+    {
+      "pair": "H08/B1",
+      "set": "random_unflagged_40",
+      "flag_reason": null,
+      "misassigned": false,
+      "leak": false,
+      "reason": "phần đầu câu trả lời nói đúng chủ đề câu hỏi"
+    },
+    {
+      "pair": "T20/B1",
+      "set": "random_unflagged_40",
+      "flag_reason": null,
+      "misassigned": false,
+      "leak": false,
+      "reason": "phần đầu câu trả lời nói đúng chủ đề câu hỏi"
+    },
+    {
+      "pair": "T06/B0",
+      "set": "random_unflagged_40",
+      "flag_reason": null,
+      "misassigned": false,
+      "leak": false,
+      "reason": "phần đầu câu trả lời nói đúng chủ đề câu hỏi"
+    },
+    {
+      "pair": "I03/B1f",
+      "set": "random_unflagged_40",
+      "flag_reason": null,
+      "misassigned": false,
+      "leak": false,
+      "reason": "phần đầu câu trả lời nói đúng chủ đề câu hỏi"
+    },
+    {
+      "pair": "I10/B0",
+      "set": "random_unflagged_40",
+      "flag_reason": null,
+      "misassigned": false,
+      "leak": false,
+      "reason": "phần đầu câu trả lời nói đúng chủ đề câu hỏi"
+    },
+    {
+      "pair": "L11/B1f",
+      "set": "random_unflagged_40",
+      "flag_reason": null,
+      "misassigned": false,
+      "leak": false,
+      "reason": "phần đầu câu trả lời nói đúng chủ đề câu hỏi"
+    },
+    {
+      "pair": "L03/B3",
+      "set": "random_unflagged_40",
+      "flag_reason": null,
+      "misassigned": false,
+      "leak": false,
+      "reason": "phần đầu câu trả lời nói đúng chủ đề câu hỏi"
+    },
+    {
+      "pair": "T17/B3",
+      "set": "random_unflagged_40",
+      "flag_reason": null,
+      "misassigned": false,
+      "leak": false,
+      "reason": "phần đầu câu trả lời nói đúng chủ đề câu hỏi"
+    },
+    {
+      "pair": "I14/B2",
+      "set": "path_check_only",
+      "flag_reason": null,
+      "misassigned": false,
+      "leak": false,
+      "reason": "tên tệp service.py nêu như phỏng đoán (\"probably\"); không dùng làm bằng chứng"
+    },
+    {
+      "pair": "H19/B1",
+      "set": "path_check_only",
+      "flag_reason": null,
+      "misassigned": false,
+      "leak": false,
+      "reason": "tên tệp worker.py nêu trong phần \"thiếu gì\"; tên BackfillWorker có trong ngữ cảnh"
+    },
+    {
+      "pair": "T03/B0",
+      "set": "path_check_only",
+      "flag_reason": null,
+      "misassigned": false,
+      "leak": false,
+      "reason": "đường dẫn errors.py nêu trong phần \"thiếu gì\"; error_body có trong ngữ cảnh"
+    },
+    {
+      "pair": "T10/B0",
+      "set": "path_check_only",
+      "flag_reason": null,
+      "misassigned": false,
+      "leak": false,
+      "reason": "admin-api có trong ngữ cảnh (import); tên tệp nêu trong phần \"thiếu gì\""
+    },
+    {
+      "pair": "T17/B0",
+      "set": "path_check_only",
+      "flag_reason": null,
+      "misassigned": false,
+      "leak": false,
+      "reason": "admin-api và use-roles có trong ngữ cảnh; tên tệp nêu trong phần \"thiếu gì\""
+    }
+  ],
+  "idents_missing_pairs": [
+    "L16/B0",
+    "L16/B1",
+    "L16/B1f",
+    "L16/B2",
+    "L16/B3",
+    "T11/B3"
+  ],
+  "read_confirmed_by_group": true,
+  "scope_note": "40 dòng cờ: nhóm đọc toàn văn, xác nhận 16/12/2026; 40 dòng không cờ: chỉ đọc phần đầu; 360 dòng không cờ còn lại chưa ai đọc (ngoài kiểm đường dẫn bằng chương trình)",
+  "read_confirmed_date": "2026-12-16",
+  "confirmation_note": "Nhóm xác nhận kết quả đối chiếu 40 dòng cờ question_alignment (doc-40-dong.md); 0 sai gán, 0 rò. Phạm vi: các dòng bị cờ; 360 dòng không cờ không được đọc toàn văn."
+}

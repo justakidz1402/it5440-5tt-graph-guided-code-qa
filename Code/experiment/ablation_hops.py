@@ -8,7 +8,7 @@ symbol matrix in cache/, query vectors from Ollama). Recomputes B3 at hops=1
 and hops=2 on the run's questions, checks that hops=2 reproduces the stored
 B3 sym_recall per question, then reports paired contrasts (mean diff, 95%
 paired bootstrap CI, Wilcoxon, wins/ties/losses) against hops=2 and B1f.
-Not part of the pre-declared analysis: exploratory only.
+Not part of the primary analysis (declared 2026-12-08, after the data; see ERRATA): exploratory only.
 """
 from __future__ import annotations
 

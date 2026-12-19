@@ -2,7 +2,7 @@
 -> answer -> judge -> blind grading sheets, joined by content hashes.
 
     python linkcheck.py                       # check results/
-    python linkcheck.py runs/<run_id>         # check a frozen run directory
+    python linkcheck.py runs/<run_id> --write # refused without --write: it overwrites the reports
 
 Writes <dir>/linkage.jsonl (one row per question/config pair, every hash) and
 <dir>/linkage_report.json, and exits non-zero if any link is broken:
@@ -22,6 +22,11 @@ generation time, and judge rows carry answer_hash; when present they must equal
 the rebuilt hashes (older rows without them are still accepted). Without them
 the check proves the stored files are mutually consistent, not when each was
 produced.
+
+Hashes cannot show that an answer was written from its own context, so the
+report also carries a "grounding" section (grounding.py): answers whose code
+identifiers are clearly better covered by another config's or another
+question's context are listed as warnings. They do not make the check fail.
 """
 from __future__ import annotations
 
@@ -32,6 +37,7 @@ import sys
 from pathlib import Path
 
 import config as C
+import grounding as G
 import retrievers as R
 import units as U
 from run import ANSWER_PROMPT, _units_by_uid, expected_pairs, read_jsonl, text_hash
@@ -130,6 +136,7 @@ def check(d: Path) -> dict:
     lookup = _units_by_uid()
     graph_hash = file_hash(C.GRAPH_PATH)
     linkage = []
+    contexts: dict[tuple[str, str], str] = {}   # for the grounding check
     gen_checked = {"context_hash": 0, "prompt_hash": 0, "answer_hash": 0}
 
     def verify_stored(where: str, field: str, stored, rebuilt: str) -> None:
@@ -152,6 +159,7 @@ def check(d: Path) -> dict:
                 errors.append(f"retrieval {qid}/{cfg}: {len(missing)} packed ids not in corpus")
             else:
                 context = U.render_context([lookup[u] for u in r["packed"]])
+                contexts[(qid, cfg)] = context
                 prompt = ANSWER_PROMPT.format(context=context, question=q["question"])
                 row.update(packed_ids=r["packed"], context_hash=h(context),
                            context_tokens_est=U.estimate_tokens(context), prompt_hash=h(prompt))
@@ -172,6 +180,11 @@ def check(d: Path) -> dict:
                 row[f"grader_{n}_score"] = int(g["score"]) if g and g["score"].strip() else None
         linkage.append(row)
 
+    # Warning only (never an error, never changes a score): does each answer name the
+    # code of its own context, or that of another config / question? See grounding.py.
+    grounding = G.check({p: a["answer"] for p, a in answers.items()}, contexts,
+                        questions={qid: q["question"] for qid, q in qs.items()})
+
     out = d / "linkage.jsonl"
     out.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in linkage), encoding="utf-8")
     report = {
@@ -184,17 +197,57 @@ def check(d: Path) -> dict:
         "sheets_checked": {n: s["file"] for n, s in sheets.items()},
         "sheet_rows_crlf_only": crlf,
         "generation_hashes_checked": gen_checked,
+        "grounding": grounding,
         "configs": list(R.CONFIGS),
     }
     (d / "linkage_report.json").write_text(json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8")
     return report
 
 
-if __name__ == "__main__":
-    target = Path(sys.argv[1]) if len(sys.argv) > 1 else C.RESULTS_DIR
+EXPERIMENT_DIR = Path(__file__).resolve().parent
+
+
+def is_under_runs(d: Path) -> bool:
+    """True when d lies inside a frozen-run tree: a component named 'runs' below
+    `experiment/`. Parent folders of the checkout (e.g. C:\\ci\\runs\\repo\\experiment) do
+    not count. A path outside this checkout is judged below its last `experiment`
+    folder if it has one, else on all its components (conservative)."""
+    p = Path(d).resolve()
+    try:
+        parts = p.relative_to(EXPERIMENT_DIR).parts
+    except ValueError:
+        names = list(p.parts)
+        idx = max((i for i, n in enumerate(names) if n.lower() == "experiment"), default=-1)
+        parts = tuple(names[idx + 1:]) if idx >= 0 else tuple(names)
+    return any(part.lower() == "runs" for part in parts)   # Windows paths ignore case: `Runs` counts
+
+
+def main(argv: list[str] | None = None) -> int:
+    args = list(sys.argv[1:] if argv is None else argv)
+    write = "--write" in args
+    args = [a for a in args if a != "--write"]
+    target = Path(args[0]) if args else C.RESULTS_DIR
+    if is_under_runs(target) and not write:
+        print(f"[linkcheck] refused: {target} is under runs/ and this command overwrites "
+              "linkage.jsonl and linkage_report.json there. Frozen runs must not change; use "
+              "`python reproduce.py` (it checks a copy). Pass --write only for a run you are building.",
+              file=sys.stderr)
+        return 2
     rep = check(target)
     print(f"[linkcheck] {rep['run_id']}: {rep['pairs']} pairs, "
           f"{'OK' if rep['ok'] else str(rep['n_errors']) + ' broken link(s)'}; sheets {rep['sheets_checked']}")
     for e in rep["errors"][:15]:
         print("  -", e)
-    sys.exit(0 if rep["ok"] else 1)
+    g = rep["grounding"]
+    print(f"[linkcheck] grounding: {g['n_flagged']} of {g['answers_checked']} answers show possible "
+          f"mismatches, read manually (warning only): {', '.join(g['flagged_pairs'][:20])}")
+    qa = g.get("question_alignment", {})
+    if "flagged_pairs" in qa:
+        print(f"[linkcheck] question alignment (answer vs question text, warning only): "
+              f"{qa['n_flagged']} of {qa['answers_checked']} flagged: {', '.join(qa['flagged_pairs'][:20])}")
+    print(f"[linkcheck] grounding limits: {g['known_limits']}")
+    return 0 if rep["ok"] else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

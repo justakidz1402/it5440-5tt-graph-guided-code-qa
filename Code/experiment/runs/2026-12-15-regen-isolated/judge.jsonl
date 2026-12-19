@@ -1,0 +1,400 @@
+{"id": "H01", "config": "B0", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 1, "raw": "1", "answer_hash": "354d8ed5a2a675db"}
+{"id": "H01", "config": "B1", "judge_model": "claude-opus-5-5", "model_reported": ["claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "86ee72c4f5363874"}
+{"id": "H01", "config": "B1f", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "ec6b99a5d44ca55c"}
+{"id": "H01", "config": "B2", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 1, "raw": "1", "answer_hash": "ce02f38e7e72440b"}
+{"id": "H01", "config": "B3", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "9f73cfe0f7bb8cdb"}
+{"id": "H02", "config": "B0", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 0, "raw": "0", "answer_hash": "eaa952632edf6bc7"}
+{"id": "H02", "config": "B1", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "2f76c22df80987b0"}
+{"id": "H02", "config": "B1f", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "6135df8f8308f37a"}
+{"id": "H02", "config": "B2", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "fc12edbef05a8817"}
+{"id": "H02", "config": "B3", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "09339432750f3285"}
+{"id": "H03", "config": "B0", "judge_model": "claude-opus-5-5", "model_reported": ["claude-opus-5-5"], "score": 1, "raw": "1", "answer_hash": "bc75d074325fc406"}
+{"id": "H03", "config": "B1", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 1, "raw": "1", "answer_hash": "0b56481842cee811"}
+{"id": "H03", "config": "B1f", "judge_model": "claude-opus-5-5", "model_reported": ["claude-opus-5-5"], "score": 1, "raw": "1", "answer_hash": "ed78a4f799703ec2"}
+{"id": "H03", "config": "B2", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 0, "raw": "0", "answer_hash": "925e001a7a91ab78"}
+{"id": "H03", "config": "B3", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "4338cda007d3c6ec"}
+{"id": "H04", "config": "B0", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 1, "raw": "1", "answer_hash": "db49abbbc7f6b33b"}
+{"id": "H04", "config": "B1", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "4ca498831b58973a"}
+{"id": "H04", "config": "B1f", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "7eb9cf31a81a941e"}
+{"id": "H04", "config": "B2", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 0, "raw": "0", "answer_hash": "f154f19a195152df"}
+{"id": "H04", "config": "B3", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "347a4af15f5c48af"}
+{"id": "H05", "config": "B0", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 1, "raw": "1", "answer_hash": "a61190efe56fdbcc"}
+{"id": "H05", "config": "B1", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 1, "raw": "1", "answer_hash": "c6ada790483b6b50"}
+{"id": "H05", "config": "B1f", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "0829de32b4268633"}
+{"id": "H05", "config": "B2", "judge_model": "claude-opus-5-5", "model_reported": ["claude-opus-5-5"], "score": 1, "raw": "1", "answer_hash": "dc39a8f27e2f3e7d"}
+{"id": "H05", "config": "B3", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "140e9249502bcffa"}
+{"id": "H06", "config": "B0", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 1, "raw": "1", "answer_hash": "f9135bcae7562cb5"}
+{"id": "H06", "config": "B1", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 1, "raw": "1", "answer_hash": "3b24c412add65ed9"}
+{"id": "H06", "config": "B1f", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "7f17e613ca16ed3a"}
+{"id": "H06", "config": "B2", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 1, "raw": "1", "answer_hash": "cd5bfdab9b2a1fce"}
+{"id": "H06", "config": "B3", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "c9d9e782149513a2"}
+{"id": "H07", "config": "B0", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 1, "raw": "Candidate misses stationary classification criteria (<10 m, long_stationary_stop), contiguity logic, flush on movement, and the 30-minute value. It also says information is missing. Partially correct.\n\n1", "answer_hash": "1cbb0531ae89f9b4"}
+{"id": "H07", "config": "B1", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 1, "raw": "1", "answer_hash": "d5c9780f4b3ade29"}
+{"id": "H07", "config": "B1f", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 1, "raw": "1", "answer_hash": "353bbdfb9376f899"}
+{"id": "H07", "config": "B2", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 0, "raw": "0", "answer_hash": "6f22cacdee4d95ce"}
+{"id": "H07", "config": "B3", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 1, "raw": "1", "answer_hash": "5f593163a4f8aaf2"}
+{"id": "H08", "config": "B0", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 0, "raw": "0", "answer_hash": "f36784f0c3864e0e"}
+{"id": "H08", "config": "B1", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "241600329bcd0d2f"}
+{"id": "H08", "config": "B1f", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "b5c1d259643cb5bf"}
+{"id": "H08", "config": "B2", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 0, "raw": "0", "answer_hash": "61967147e8433183"}
+{"id": "H08", "config": "B3", "judge_model": "claude-opus-5-5", "model_reported": ["claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "f921da4eacee0c2b"}
+{"id": "H09", "config": "B0", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 0, "raw": "The candidate says the key outcome is missing from the context. Under the rubric, an answer that says the information is missing scores 0, even though the setup steps it gives are correct.\n\n0", "answer_hash": "8232b21ce6fd6310"}
+{"id": "H09", "config": "B1", "judge_model": "claude-opus-5-5", "model_reported": ["claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "c64fc9f9c8bbb09b"}
+{"id": "H09", "config": "B1f", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "a592994e177dafdb"}
+{"id": "H09", "config": "B2", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "5572a7ba4133c619"}
+{"id": "H09", "config": "B3", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "0ea2862922177a1c"}
+{"id": "H10", "config": "B0", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 1, "raw": "1", "answer_hash": "04c1757d65816f8b"}
+{"id": "H10", "config": "B1", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "cab3192f910f67b9"}
+{"id": "H10", "config": "B1f", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "fd256f5e7b8d7754"}
+{"id": "H10", "config": "B2", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "02dc6735b4354383"}
+{"id": "H10", "config": "B3", "judge_model": "claude-opus-5-5", "model_reported": ["claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "475b9c83eb3f38d4"}
+{"id": "H11", "config": "B0", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 1, "raw": "1", "answer_hash": "77f1ef711d84c567"}
+{"id": "H11", "config": "B1", "judge_model": "claude-opus-5-5", "model_reported": ["claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "c0f36111e6dae2dd"}
+{"id": "H11", "config": "B1f", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "1316ae7f654055b4"}
+{"id": "H11", "config": "B2", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 0, "raw": "0", "answer_hash": "2a499b4977fa9c4c"}
+{"id": "H11", "config": "B3", "judge_model": "claude-opus-5-5", "model_reported": ["claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "7fde6d759c4d9b05"}
+{"id": "H12", "config": "B0", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "4d3f76f8393d7bfd"}
+{"id": "H12", "config": "B1", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "e438f653555421a7"}
+{"id": "H12", "config": "B1f", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "80800d2f5ebd1063"}
+{"id": "H12", "config": "B2", "judge_model": "claude-opus-5-5", "model_reported": ["claude-opus-5-5"], "score": 0, "raw": "The candidate says the information is missing and doesn't name `_valid_request_id` or `RequestContextMiddleware.dispatch`.\n\n0", "answer_hash": "e7d1fd5a06b71785"}
+{"id": "H12", "config": "B3", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "24eb599d4f8c387d"}
+{"id": "H13", "config": "B0", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "7a985dfa158e00ed"}
+{"id": "H13", "config": "B1", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 0, "raw": "0", "answer_hash": "d22669c53ddacf02"}
+{"id": "H13", "config": "B1f", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "d5476f0ccf351220"}
+{"id": "H13", "config": "B2", "judge_model": "claude-opus-5-5", "model_reported": ["claude-opus-5-5"], "score": 0, "raw": "0", "answer_hash": "7adae1ecf62dcfc2"}
+{"id": "H13", "config": "B3", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 0, "raw": "The candidate answer says the information is missing and doesn't describe the run loop.\n\n0", "answer_hash": "4b191abfde2f4e79"}
+{"id": "H14", "config": "B0", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 0, "raw": "The candidate says the information is missing.\n\n**0**", "answer_hash": "d3de0f8e148aca87"}
+{"id": "H14", "config": "B1", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "d61d08633a63d048"}
+{"id": "H14", "config": "B1f", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "7bc2220e76442b0f"}
+{"id": "H14", "config": "B2", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "ed4fec715e9f3b90"}
+{"id": "H14", "config": "B3", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 1, "raw": "1", "answer_hash": "e5042171486afebc"}
+{"id": "H15", "config": "B0", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 1, "raw": "Candidate is partial: it names `run_once`, `get_cars`, `RetryableEupfinError` and `_apply_rate_limit_cooldown`. It misses the cooldown details, `record_fleet_sync_failure` with the 5-minute retry, the non-fatal circuit behavior, and `mark_due_vehicles`.\n\n1", "answer_hash": "0d6223e1a45ecdf2"}
+{"id": "H15", "config": "B1", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 0, "raw": "Candidate says info missing, can't confirm key facts; hedged. Mentions some functions but doesn't assert behavior. Likely 0 per rubric (\"says the information is missing\"). Partially names pieces though. Rubric: 0 if says info missing. I'd give 0... It does name apply_provider_cooldown, record_fleet_sync_failure, RetryableEupfinError, _apply_rate_limit_cooldown, but explicitly can't confirm. Also suggests circuit possibly opens (wrong). Give 0.\n\n0", "answer_hash": "50644497cb2936e3"}
+{"id": "H15", "config": "B1f", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 1, "raw": "1", "answer_hash": "2cd8e05bab324452"}
+{"id": "H15", "config": "B2", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 0, "raw": "0", "answer_hash": "b0066ce87a86447a"}
+{"id": "H15", "config": "B3", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 1, "raw": "1", "answer_hash": "fe8f0e13a821e196"}
+{"id": "H16", "config": "B0", "judge_model": "claude-opus-5-5", "model_reported": ["claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "4d7b221792ad3da2"}
+{"id": "H16", "config": "B1", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 0, "raw": "0", "answer_hash": "67b769c9ae316d02"}
+{"id": "H16", "config": "B1f", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "d43714bdea410ed2"}
+{"id": "H16", "config": "B2", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "f52214fe9df42b7a"}
+{"id": "H16", "config": "B3", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "32bc0b460322809b"}
+{"id": "H17", "config": "B0", "judge_model": "claude-opus-5-5", "model_reported": ["claude-opus-5-5"], "score": 1, "raw": "The candidate gets the hidden-tab behavior right but says the visibilitychange part is missing, so it misses half the key facts.\n\n1", "answer_hash": "b40d333e10ed9811"}
+{"id": "H17", "config": "B1", "judge_model": "claude-opus-5-5", "model_reported": ["claude-opus-5-5"], "score": 1, "raw": "Candidate gets hidden-tab part right but says visibility-change behavior is missing. Partially correct → 1.\n\n1", "answer_hash": "01bd071e9663d160"}
+{"id": "H17", "config": "B1f", "judge_model": "claude-opus-5-5", "model_reported": ["claude-opus-5-5"], "score": 1, "raw": "1", "answer_hash": "9eb48838f821c954"}
+{"id": "H17", "config": "B2", "judge_model": "claude-opus-5-5", "model_reported": ["claude-opus-5-5"], "score": 1, "raw": "1", "answer_hash": "e0c65b3276cda0a3"}
+{"id": "H17", "config": "B3", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 1, "raw": "1", "answer_hash": "2d78d2960efb4ec3"}
+{"id": "H18", "config": "B0", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "The candidate covers all the key facts: the immediate run on the transition to fallback, scheduling after each request when visible and in fallback, re-checking in the timer callback, and relying on operationsRevision outside fallback. It doesn't mention the 10,000 ms default, a minor omission. Its note about missing lines is a small caveat, not a claim that the answer is missing.\n\n2", "answer_hash": "e304adea810095de"}
+{"id": "H18", "config": "B1", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 1, "raw": "1", "answer_hash": "7f83a6374a6d7400"}
+{"id": "H18", "config": "B1f", "judge_model": "claude-opus-5-5", "model_reported": ["claude-opus-5-5"], "score": 0, "raw": "0", "answer_hash": "f532d333043dfe32"}
+{"id": "H18", "config": "B2", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 0, "raw": "0", "answer_hash": "131c7dc18343780d"}
+{"id": "H18", "config": "B3", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 0, "raw": "0", "answer_hash": "6a1c98c811e2a0ea"}
+{"id": "H19", "config": "B0", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 1, "raw": "The candidate gets some points right: the RetryableEupfinError catch, attempt_index, the RETRY_DELAYS_SECONDS check, and the sleep until earliest_retry_at. It also says the information is missing. It does not give the 5s/30s delays, the schedule_retry method, or that fail_job is called after the third failure. That makes it partially correct.\n\n1", "answer_hash": "332e5829e991c976"}
+{"id": "H19", "config": "B1", "judge_model": "claude-opus-5-5", "model_reported": ["claude-opus-5-5"], "score": 0, "raw": "Candidate says info missing → 0.\n\n0", "answer_hash": "b84dd4eaca6c0d87"}
+{"id": "H19", "config": "B1f", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 1, "raw": "1", "answer_hash": "3c8d114116e24ff5"}
+{"id": "H19", "config": "B2", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 0, "raw": "0", "answer_hash": "a1f62f343fd13716"}
+{"id": "H19", "config": "B3", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 1, "raw": "1", "answer_hash": "5a25587d83226cf4"}
+{"id": "H20", "config": "B0", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "ae87a6ea48646c89"}
+{"id": "H20", "config": "B1", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "1d0e26c8080d6a03"}
+{"id": "H20", "config": "B1f", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "bc8fffd7b6f0fff2"}
+{"id": "H20", "config": "B2", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "0d3a9e2f7ac387b4"}
+{"id": "H20", "config": "B3", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "f32075b1aa2921ba"}
+{"id": "I01", "config": "B0", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "a3cf02e099d75f26"}
+{"id": "I01", "config": "B1", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 1, "raw": "Candidate names only AuthService._token_hash plus the definition and misses AccountService and LoginRateLimiter callers; partially correct.\n\n1", "answer_hash": "133cdf826db8fc65"}
+{"id": "I01", "config": "B1f", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 1, "raw": "1", "answer_hash": "d077a72c9469f6b0"}
+{"id": "I01", "config": "B2", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 1, "raw": "1", "answer_hash": "d477f62a6c0d5ae3"}
+{"id": "I01", "config": "B3", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 1, "raw": "1", "answer_hash": "eda5faebb812a21f"}
+{"id": "I02", "config": "B0", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 1, "raw": "1", "answer_hash": "85964ce18a89e289"}
+{"id": "I02", "config": "B1", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 1, "raw": "Candidate names only replace_vehicle_day, the command repository logic, and queries partially; misses EupfinRepository, BackfillService, load_source_points, OperationsRepository, etc. Partial.\n\n1", "answer_hash": "7c386d44d9e7d58f"}
+{"id": "I02", "config": "B1f", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 1, "raw": "1", "answer_hash": "cc05b7516049677a"}
+{"id": "I02", "config": "B2", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 0, "raw": "0", "answer_hash": "cd8e61c5c71662f7"}
+{"id": "I02", "config": "B3", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 1, "raw": "1", "answer_hash": "3896eab41b637027"}
+{"id": "I03", "config": "B0", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 1, "raw": "The candidate names FleetSyncRequestProcessor and the reconciliation worker, but misses LiveWorker and only hedges on SchedulerTick. That is partially correct.\n\n1", "answer_hash": "2378dd9236704d7a"}
+{"id": "I03", "config": "B1", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 1, "raw": "Candidate identifies FleetSyncRequestProcessor and scheduler (partially), misses ReconciliationWorker and LiveWorker, and says call sites aren't shown. Partial.\n\n1", "answer_hash": "b7d630eab852a222"}
+{"id": "I03", "config": "B1f", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 1, "raw": "Candidate names no specific worker functions, only modules, and says the call sites are missing. It partially overlaps (fleet sync, scheduler) but misses ReconciliationWorker and LiveWorker.\n\n**1**", "answer_hash": "ebf2baf1c645c4ee"}
+{"id": "I03", "config": "B2", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 1, "raw": "1", "answer_hash": "8605cc9540363d14"}
+{"id": "I03", "config": "B3", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 1, "raw": "1", "answer_hash": "067e7d6192b82c71"}
+{"id": "I04", "config": "B0", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "d46eb0c37b403043"}
+{"id": "I04", "config": "B1", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 0, "raw": "0", "answer_hash": "85560ed83928853e"}
+{"id": "I04", "config": "B1f", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 0, "raw": "0", "answer_hash": "4adb91c986bdaf92"}
+{"id": "I04", "config": "B2", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 0, "raw": "0", "answer_hash": "12ae505fe5c259f9"}
+{"id": "I04", "config": "B3", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 0, "raw": "0", "answer_hash": "9a457df020a863cb"}
+{"id": "I05", "config": "B0", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 1, "raw": "1", "answer_hash": "f64305801471ab22"}
+{"id": "I05", "config": "B1", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 1, "raw": "1", "answer_hash": "1b085fb1cb033e87"}
+{"id": "I05", "config": "B1f", "judge_model": "claude-opus-5-5", "model_reported": ["claude-opus-5-5"], "score": 1, "raw": "1", "answer_hash": "a80106a67f346755"}
+{"id": "I05", "config": "B2", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 1, "raw": "1", "answer_hash": "4c566bad262efbcd"}
+{"id": "I05", "config": "B3", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 0, "raw": "The candidate names none of the reference's policy functions or their callers, and says the backend that computes these rules isn't shown.\n\n**0**", "answer_hash": "8ca0655e0aa20236"}
+{"id": "I06", "config": "B0", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "e71bb332f4c42bcf"}
+{"id": "I06", "config": "B1", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 0, "raw": "The candidate says it cannot find the caller and does not name create_auth_router.activate_account or the 429 AUTH_RATE_LIMITED response. That counts as saying the information is missing.\n\n0", "answer_hash": "c65ba9b2e8daaa41"}
+{"id": "I06", "config": "B1f", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 0, "raw": "The candidate says no caller exists and misses activate_account.\n\n0", "answer_hash": "26e7011632c4f4e5"}
+{"id": "I06", "config": "B2", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 0, "raw": "0", "answer_hash": "eb2dd44289a5a97a"}
+{"id": "I06", "config": "B3", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 0, "raw": "0", "answer_hash": "29eeb9f855ce43ee"}
+{"id": "I07", "config": "B0", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "d723f120e5e2c70c"}
+{"id": "I07", "config": "B1", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 1, "raw": "1", "answer_hash": "9664f6253cb8d6b9"}
+{"id": "I07", "config": "B1f", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 1, "raw": "1", "answer_hash": "de0d116041b65a56"}
+{"id": "I07", "config": "B2", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "The candidate names `_pair_dict` and `derive_vehicle_day` and covers both driver stats and driver-boundary breaks. Its note on missing context is extra caveats, not a claim that the answer can't be given.\n\n2", "answer_hash": "3963bfeb5c7b2a90"}
+{"id": "I07", "config": "B3", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "a1d906b88890de6a"}
+{"id": "I08", "config": "B0", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "9b9be4580aa8b5be"}
+{"id": "I08", "config": "B1", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "e7721bda477722df"}
+{"id": "I08", "config": "B1f", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "0fc8f3ebf39b1d5e"}
+{"id": "I08", "config": "B2", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "b36b8d9bdc754a4d"}
+{"id": "I08", "config": "B3", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "6b0465bf186b796f"}
+{"id": "I09", "config": "B0", "judge_model": "claude-opus-5-5", "model_reported": ["claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "fe7926c6c4d69f0c"}
+{"id": "I09", "config": "B1", "judge_model": "claude-opus-5-5", "model_reported": ["claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "83ae116dc3f3fe71"}
+{"id": "I09", "config": "B1f", "judge_model": "claude-opus-5-5", "model_reported": ["claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "23d1ec6f9d4779aa"}
+{"id": "I09", "config": "B2", "judge_model": "claude-opus-5-5", "model_reported": ["claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "837530d7f6883eb6"}
+{"id": "I09", "config": "B3", "judge_model": "claude-opus-5-5", "model_reported": ["claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "f0c5c2cfd4b4fe14"}
+{"id": "I10", "config": "B0", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 1, "raw": "1", "answer_hash": "1016ebbd962b343f"}
+{"id": "I10", "config": "B1", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 1, "raw": "1", "answer_hash": "ee2d9acff812954b"}
+{"id": "I10", "config": "B1f", "judge_model": "claude-opus-5-5", "model_reported": ["claude-opus-5-5"], "score": 1, "raw": "1", "answer_hash": "a2c7843ec0b2c07f"}
+{"id": "I10", "config": "B2", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 1, "raw": "Candidate names sanitize_audit_value and the two _add_audit functions. It misses create_pending_account, rotate_refresh, create_system_admin and CommandRepository._write_audit, and it wrongly says the command repository doesn't rely on it. So it is partially correct.\n\n1", "answer_hash": "fae4c5464664e872"}
+{"id": "I10", "config": "B3", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 1, "raw": "The candidate misses AccountRepository.create_pending_account and IamRepository.create_system_admin, so it is partially correct.\n\n1", "answer_hash": "bfc4c23584aa96ff"}
+{"id": "I11", "config": "B0", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "2066ee4d5929fa7b"}
+{"id": "I11", "config": "B1", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 0, "raw": "The candidate says the callers aren't in the context. It only guesses get, create and update as examples and doesn't confirm them. It names downstream router code instead of the repository methods.\n\n0", "answer_hash": "ba18445b3b1bb101"}
+{"id": "I11", "config": "B1f", "judge_model": "claude-opus-5-5", "model_reported": ["claude-opus-5-5"], "score": 1, "raw": "1", "answer_hash": "150ff93e5e46e34e"}
+{"id": "I11", "config": "B2", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 1, "raw": "Candidate names get_role but misses create_role and update_role; partial.\n\n**1**", "answer_hash": "69f4bb4c4e204304"}
+{"id": "I11", "config": "B3", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 1, "raw": "Candidate names get_role and update_role but misses create_role (explicitly says can't confirm). Partially correct.\n\n1", "answer_hash": "fb0d384fa772e952"}
+{"id": "I12", "config": "B0", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "5aff1f25bafd4dd5"}
+{"id": "I12", "config": "B1", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "7803f304259cbff7"}
+{"id": "I12", "config": "B1f", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "0429298abc729600"}
+{"id": "I12", "config": "B2", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "2d42c59612a1c569"}
+{"id": "I12", "config": "B3", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "d5620eb95b1df80a"}
+{"id": "I13", "config": "B0", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "2f6168f5871c6e08"}
+{"id": "I13", "config": "B1", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "4b9e8760b32d6389"}
+{"id": "I13", "config": "B1f", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "95f54c17c7200727"}
+{"id": "I13", "config": "B2", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 0, "raw": "0", "answer_hash": "5c8fe49322e36c81"}
+{"id": "I13", "config": "B3", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "8b075eea5f68f923"}
+{"id": "I14", "config": "B0", "judge_model": "claude-opus-5-5", "model_reported": ["claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "94df90187280266c"}
+{"id": "I14", "config": "B1", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "64f9c55a40676266"}
+{"id": "I14", "config": "B1f", "judge_model": "claude-opus-5-5", "model_reported": ["claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "c9060b08bc5e9d2f"}
+{"id": "I14", "config": "B2", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 1, "raw": "1", "answer_hash": "51ce5962c4af6b17"}
+{"id": "I14", "config": "B3", "judge_model": "claude-opus-5-5", "model_reported": ["claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "bc499dd1aade7f75"}
+{"id": "I15", "config": "B0", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "83d2b6a80d4545f2"}
+{"id": "I15", "config": "B1", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "5d05840db9fa3e23"}
+{"id": "I15", "config": "B1f", "judge_model": "claude-opus-5-5", "model_reported": ["claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "c2b0b10f1d962fa2"}
+{"id": "I15", "config": "B2", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "c5a43fda543438c8"}
+{"id": "I15", "config": "B3", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "033c9f0a90da2a70"}
+{"id": "I16", "config": "B0", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "f0d158c464b2b865"}
+{"id": "I16", "config": "B1", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "e72a46f37aa3a66a"}
+{"id": "I16", "config": "B1f", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "34e86270ab507a2d"}
+{"id": "I16", "config": "B2", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "59c8e1cffe82afcb"}
+{"id": "I16", "config": "B3", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "f0c1ad6fee627be5"}
+{"id": "I17", "config": "B0", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "56439e2627420471"}
+{"id": "I17", "config": "B1", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 0, "raw": "The candidate says the information is missing and names no service method, so it scores 0.\n\n0", "answer_hash": "3f02118524a358cf"}
+{"id": "I17", "config": "B1f", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 0, "raw": "Candidate says info missing, doesn't name SystemAdminBootstrapService.create.\n\n0", "answer_hash": "394fc10267fef1ff"}
+{"id": "I17", "config": "B2", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 0, "raw": "0", "answer_hash": "dc4e9ff1d47d5341"}
+{"id": "I17", "config": "B3", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 0, "raw": "0", "answer_hash": "8c4082ab51b1ea62"}
+{"id": "I18", "config": "B0", "judge_model": "claude-opus-5-5", "model_reported": ["claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "f4b36e64ee3cb3fa"}
+{"id": "I18", "config": "B1", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "5ef2ab497fa80dac"}
+{"id": "I18", "config": "B1f", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "Candidate names the correct methods with reasoning, though hedged as inferred. It states key facts (writing RolePermission rows). Hedging doesn't say info is missing; it gives answer.\n\n2", "answer_hash": "f105611161f89e81"}
+{"id": "I18", "config": "B2", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "25e934314eaf97bb"}
+{"id": "I18", "config": "B3", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "3e288373b969afc7"}
+{"id": "I19", "config": "B0", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "516285d902c1319b"}
+{"id": "I19", "config": "B1", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 1, "raw": "The candidate names the two `install_error_handlers` handlers correctly. It misses `CsrfOriginMiddleware._security_error` and `create_app`'s `database_error` handler, and says no middleware is shown, so it is partially correct.\n\n1", "answer_hash": "0995aa09956f9798"}
+{"id": "I19", "config": "B1f", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "0da7e515caa7df96"}
+{"id": "I19", "config": "B2", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 1, "raw": "The candidate names two of the four affected functions and misses CsrfOriginMiddleware._security_error and the database_error handler, so it is partially correct.\n\n1", "answer_hash": "173187d9471e03a4"}
+{"id": "I19", "config": "B3", "judge_model": "claude-opus-5-5", "model_reported": ["claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "ec239d6d6a0ebe2e"}
+{"id": "I20", "config": "B0", "judge_model": "claude-opus-5-5", "model_reported": ["claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "41c7783857dd6bf3"}
+{"id": "I20", "config": "B1", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 0, "raw": "0", "answer_hash": "cd23dea2cccbb642"}
+{"id": "I20", "config": "B1f", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 0, "raw": "0", "answer_hash": "ee129b6c1fbd75cd"}
+{"id": "I20", "config": "B2", "judge_model": "claude-opus-5-5", "model_reported": ["claude-opus-5-5"], "score": 0, "raw": "0", "answer_hash": "fd8bbde3713b1b8c"}
+{"id": "I20", "config": "B3", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 0, "raw": "0", "answer_hash": "8ce6fe78d01fdb3b"}
+{"id": "L01", "config": "B0", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "94cad07a5418d576"}
+{"id": "L01", "config": "B1", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "35cfcbed19830d8f"}
+{"id": "L01", "config": "B1f", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "3e17baa110d56b95"}
+{"id": "L01", "config": "B2", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "56f5a867807def1b"}
+{"id": "L01", "config": "B3", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "17881d5150fddf98"}
+{"id": "L02", "config": "B0", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "acaa25f22db42bc8"}
+{"id": "L02", "config": "B1", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "f0329aad7e957584"}
+{"id": "L02", "config": "B1f", "judge_model": "claude-opus-5-5", "model_reported": ["claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "10f8240d2acf84fc"}
+{"id": "L02", "config": "B2", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "04ff7270b873a64b"}
+{"id": "L02", "config": "B3", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "12f45c7e4713dcf8"}
+{"id": "L03", "config": "B0", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "d77f1c29d902ae25"}
+{"id": "L03", "config": "B1", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "334b240d1a407fd2"}
+{"id": "L03", "config": "B1f", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "84a9330195de5155"}
+{"id": "L03", "config": "B2", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "2e1665ae0600e2a9"}
+{"id": "L03", "config": "B3", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "774a23554d61aed2"}
+{"id": "L04", "config": "B0", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 0, "raw": "0", "answer_hash": "b18336b43ce506b0"}
+{"id": "L04", "config": "B1", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "97905aedff0d5270"}
+{"id": "L04", "config": "B1f", "judge_model": "claude-opus-5-5", "model_reported": ["claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "2463f070641c1c10"}
+{"id": "L04", "config": "B2", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "5992e84f87eed821"}
+{"id": "L04", "config": "B3", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "5b106bdcc4ceab2e"}
+{"id": "L05", "config": "B0", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "95a0ce727fad6021"}
+{"id": "L05", "config": "B1", "judge_model": "claude-opus-5-5", "model_reported": ["claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "d5eab4a63ece380b"}
+{"id": "L05", "config": "B1f", "judge_model": "claude-opus-5-5", "model_reported": ["claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "cb728d6c1ee9f0a7"}
+{"id": "L05", "config": "B2", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "153155dc2fba62f8"}
+{"id": "L05", "config": "B3", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "d6e22de64d59b761"}
+{"id": "L06", "config": "B0", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 1, "raw": "1", "answer_hash": "9d6e3378ca68ceff"}
+{"id": "L06", "config": "B1", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "592873bdc9bd7642"}
+{"id": "L06", "config": "B1f", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "2e591647c465b6a9"}
+{"id": "L06", "config": "B2", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "a7aa4debc2ca32be"}
+{"id": "L06", "config": "B3", "judge_model": "claude-opus-5-5", "model_reported": ["claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "e3feb57ceea0a3c2"}
+{"id": "L07", "config": "B0", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 0, "raw": "0", "answer_hash": "a3030522728bcc81"}
+{"id": "L07", "config": "B1", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "7cf084134c8a5260"}
+{"id": "L07", "config": "B1f", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "201253bc1d3e0cea"}
+{"id": "L07", "config": "B2", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 0, "raw": "0", "answer_hash": "3c2682b7464b0c17"}
+{"id": "L07", "config": "B3", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "c773df633d6d44fa"}
+{"id": "L08", "config": "B0", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "583aadf674b3b49a"}
+{"id": "L08", "config": "B1", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "51f615ee1b59f0b1"}
+{"id": "L08", "config": "B1f", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "ff6fa98f45f2f93a"}
+{"id": "L08", "config": "B2", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 0, "raw": "0", "answer_hash": "7f551f16b4a7d4dc"}
+{"id": "L08", "config": "B3", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "b91a5a38a3a49611"}
+{"id": "L09", "config": "B0", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "61e498c02000c29b"}
+{"id": "L09", "config": "B1", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "babe1c7a69ce3f8c"}
+{"id": "L09", "config": "B1f", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "288dd9ceb23ec397"}
+{"id": "L09", "config": "B2", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "10520c0dc13a3aa3"}
+{"id": "L09", "config": "B3", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "230dc65bed1a757e"}
+{"id": "L10", "config": "B0", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "391db7b5fd2c4a5c"}
+{"id": "L10", "config": "B1", "judge_model": "claude-opus-5-5", "model_reported": ["claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "b92e864c81803f75"}
+{"id": "L10", "config": "B1f", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "b22f778df43930bc"}
+{"id": "L10", "config": "B2", "judge_model": "claude-opus-5-5", "model_reported": ["claude-opus-5-5"], "score": 1, "raw": "1", "answer_hash": "b5ac9cd38a632a21"}
+{"id": "L10", "config": "B3", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "6b745bbadf0bca9a"}
+{"id": "L11", "config": "B0", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "861b7d79c4e91ce4"}
+{"id": "L11", "config": "B1", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "d603a84ce193e553"}
+{"id": "L11", "config": "B1f", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "fee476f376c5afa0"}
+{"id": "L11", "config": "B2", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 1, "raw": "1", "answer_hash": "9c7706f12114126f"}
+{"id": "L11", "config": "B3", "judge_model": "claude-opus-5-5", "model_reported": ["claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "d476cc2e314759f0"}
+{"id": "L12", "config": "B0", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "4c5738e1fda1ef97"}
+{"id": "L12", "config": "B1", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "df6786ff1b1feb85"}
+{"id": "L12", "config": "B1f", "judge_model": "claude-opus-5-5", "model_reported": ["claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "f66033455c147920"}
+{"id": "L12", "config": "B2", "judge_model": "claude-opus-5-5", "model_reported": ["claude-opus-5-5"], "score": 1, "raw": "1", "answer_hash": "2720d285e4743f68"}
+{"id": "L12", "config": "B3", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "269fef1d5ec0c7cd"}
+{"id": "L13", "config": "B0", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "97244450e38aebbe"}
+{"id": "L13", "config": "B1", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "3d64e139fc5c4036"}
+{"id": "L13", "config": "B1f", "judge_model": "claude-opus-5-5", "model_reported": ["claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "aafa7204349b5726"}
+{"id": "L13", "config": "B2", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 1, "raw": "1", "answer_hash": "a1169665f986f4e0"}
+{"id": "L13", "config": "B3", "judge_model": "claude-opus-5-5", "model_reported": ["claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "36d60807b15556c3"}
+{"id": "L14", "config": "B0", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "25a074a2780bcff5"}
+{"id": "L14", "config": "B1", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "0251e70b2ab5ae94"}
+{"id": "L14", "config": "B1f", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "f7ab26e86f97da47"}
+{"id": "L14", "config": "B2", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 1, "raw": "1", "answer_hash": "3303db5c9809a19e"}
+{"id": "L14", "config": "B3", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "1c72e778f3e555d4"}
+{"id": "L15", "config": "B0", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "f478b6d675341341"}
+{"id": "L15", "config": "B1", "judge_model": "claude-opus-5-5", "model_reported": ["claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "7217b538ea863cfb"}
+{"id": "L15", "config": "B1f", "judge_model": "claude-opus-5-5", "model_reported": ["claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "6826c348db38bc0e"}
+{"id": "L15", "config": "B2", "judge_model": "claude-opus-5-5", "model_reported": ["claude-opus-5-5"], "score": 0, "raw": "0", "answer_hash": "50df9c98363c3c02"}
+{"id": "L15", "config": "B3", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "e3fd8faeb6fab603"}
+{"id": "L16", "config": "B0", "judge_model": "claude-opus-5-5", "model_reported": ["claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "4e3fa989478f61c1"}
+{"id": "L16", "config": "B1", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "3d7d67722124e67e"}
+{"id": "L16", "config": "B1f", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "b1b06b70f28250be"}
+{"id": "L16", "config": "B2", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "873fc632429bc06d"}
+{"id": "L16", "config": "B3", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "185957a3939666a1"}
+{"id": "L17", "config": "B0", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "214a61be29ec9b0a"}
+{"id": "L17", "config": "B1", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "313b436c6c9eadb8"}
+{"id": "L17", "config": "B1f", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "2cebdad26b7fa575"}
+{"id": "L17", "config": "B2", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "1f9d1584468a388a"}
+{"id": "L17", "config": "B3", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "8a4417753aa2aaa6"}
+{"id": "L18", "config": "B0", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "4c815b169ea4c0d1"}
+{"id": "L18", "config": "B1", "judge_model": "claude-opus-5-5", "model_reported": ["claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "3c8b38854d5931be"}
+{"id": "L18", "config": "B1f", "judge_model": "claude-opus-5-5", "model_reported": ["claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "45a5f5affebb5e01"}
+{"id": "L18", "config": "B2", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "4d1a3c2eef3de57c"}
+{"id": "L18", "config": "B3", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "5d083f27192d8569"}
+{"id": "L19", "config": "B0", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "ea52769f062a5ee9"}
+{"id": "L19", "config": "B1", "judge_model": "claude-opus-5-5", "model_reported": ["claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "f80a5856922b5382"}
+{"id": "L19", "config": "B1f", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "0a6df6110599b203"}
+{"id": "L19", "config": "B2", "judge_model": "claude-opus-5-5", "model_reported": ["claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "d11c5e2a85d710c9"}
+{"id": "L19", "config": "B3", "judge_model": "claude-opus-5-5", "model_reported": ["claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "145a31047ecb970a"}
+{"id": "L20", "config": "B0", "judge_model": "claude-opus-5-5", "model_reported": ["claude-opus-5-5"], "score": 1, "raw": "The candidate describes the behavior correctly but cannot name the function (_role_detail). The rubric requires naming the right functions, so this is partially correct.\n\n1", "answer_hash": "01ce25eac10e0e55"}
+{"id": "L20", "config": "B1", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "7093d7bc9f99b49f"}
+{"id": "L20", "config": "B1f", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "d150eddfed9478db"}
+{"id": "L20", "config": "B2", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "2ceea7f39e5b189a"}
+{"id": "L20", "config": "B3", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "2ac15cc69afef777"}
+{"id": "T01", "config": "B0", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 0, "raw": "0", "answer_hash": "3fdcb7ba284934ef"}
+{"id": "T01", "config": "B1", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 1, "raw": "1", "answer_hash": "b1bc431a9596c9af"}
+{"id": "T01", "config": "B1f", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "2716455636862f50"}
+{"id": "T01", "config": "B2", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 1, "raw": "1", "answer_hash": "b7066d4ccd7e5154"}
+{"id": "T01", "config": "B3", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 1, "raw": "1", "answer_hash": "804a98dab93cf94a"}
+{"id": "T02", "config": "B0", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "4794f4037223a931"}
+{"id": "T02", "config": "B1", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 1, "raw": "1", "answer_hash": "2b66a8b3a481c01f"}
+{"id": "T02", "config": "B1f", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "5c85a9840c45213e"}
+{"id": "T02", "config": "B2", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 1, "raw": "1", "answer_hash": "00d0e9794f504354"}
+{"id": "T02", "config": "B3", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "102e2ccf72242f6b"}
+{"id": "T03", "config": "B0", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 0, "raw": "0", "answer_hash": "4102beaa117a4e3f"}
+{"id": "T03", "config": "B1", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 1, "raw": "1", "answer_hash": "9919eba40f4572dc"}
+{"id": "T03", "config": "B1f", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "32f96130217bc0b1"}
+{"id": "T03", "config": "B2", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 1, "raw": "1", "answer_hash": "05955d2353b6617e"}
+{"id": "T03", "config": "B3", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "7c06c43396fea8bf"}
+{"id": "T04", "config": "B0", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 0, "raw": "0", "answer_hash": "2789513bbca26800"}
+{"id": "T04", "config": "B1", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 1, "raw": "1", "answer_hash": "4e0a47b11a982813"}
+{"id": "T04", "config": "B1f", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "3fd73ea5e95ed3ea"}
+{"id": "T04", "config": "B2", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 1, "raw": "1", "answer_hash": "1dbb51c4561574cf"}
+{"id": "T04", "config": "B3", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "d4e5822f33572a6e"}
+{"id": "T05", "config": "B0", "judge_model": "claude-opus-5-5", "model_reported": ["claude-opus-5-5"], "score": 1, "raw": "1", "answer_hash": "6b2bc9dd04a62b73"}
+{"id": "T05", "config": "B1", "judge_model": "claude-opus-5-5", "model_reported": ["claude-opus-5-5"], "score": 1, "raw": "1", "answer_hash": "370c30b1521d4f7e"}
+{"id": "T05", "config": "B1f", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 1, "raw": "1", "answer_hash": "985b02b7a4b160e1"}
+{"id": "T05", "config": "B2", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 1, "raw": "1", "answer_hash": "1fc88bd77b23cd7e"}
+{"id": "T05", "config": "B3", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 1, "raw": "1", "answer_hash": "4480c9f20d288ddd"}
+{"id": "T06", "config": "B0", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 1, "raw": "1", "answer_hash": "b2f25c333ce56192"}
+{"id": "T06", "config": "B1", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 1, "raw": "1", "answer_hash": "fe979b715dd3404d"}
+{"id": "T06", "config": "B1f", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 1, "raw": "1", "answer_hash": "63456ad2650dff1b"}
+{"id": "T06", "config": "B2", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "8d722c780c931701"}
+{"id": "T06", "config": "B3", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 1, "raw": "1", "answer_hash": "b82a73ca7491b2b6"}
+{"id": "T07", "config": "B0", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "0f7a9b91cd64a44b"}
+{"id": "T07", "config": "B1", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 1, "raw": "The candidate misses the router and the rate limiter, and says the rate-limit info is missing. It gets the service and repository right, so it is partially correct.\n\n**1**", "answer_hash": "2a42a3ae1914b244"}
+{"id": "T07", "config": "B1f", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "f0530fab82176ded"}
+{"id": "T07", "config": "B2", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 1, "raw": "1", "answer_hash": "35dd0a0f33412ab9"}
+{"id": "T07", "config": "B3", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "693ef61d0e808040"}
+{"id": "T08", "config": "B0", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 1, "raw": "1", "answer_hash": "bf28acffe8bfe7bd"}
+{"id": "T08", "config": "B1", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 1, "raw": "1", "answer_hash": "1b787dbd65c71d23"}
+{"id": "T08", "config": "B1f", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 1, "raw": "1", "answer_hash": "6774175eff12d98a"}
+{"id": "T08", "config": "B2", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "0a6da11c4ed0008e"}
+{"id": "T08", "config": "B3", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 1, "raw": "1", "answer_hash": "ee368126eeea61a9"}
+{"id": "T09", "config": "B0", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 0, "raw": "0", "answer_hash": "3a397669702896e2"}
+{"id": "T09", "config": "B1", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 1, "raw": "1", "answer_hash": "62e56acbb8814691"}
+{"id": "T09", "config": "B1f", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 1, "raw": "1", "answer_hash": "1cd87f07f4632952"}
+{"id": "T09", "config": "B2", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 1, "raw": "Candidate misses router, _run_role_operation, service layer; says missing. Repository part correct. Partial → 1.\n\n1", "answer_hash": "0b8be1b4e8cd2435"}
+{"id": "T09", "config": "B3", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 1, "raw": "1", "answer_hash": "737d4a7ecfd574b5"}
+{"id": "T10", "config": "B0", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 0, "raw": "0", "answer_hash": "b7cb85f5a85c69c9"}
+{"id": "T10", "config": "B1", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 1, "raw": "1", "answer_hash": "140d8cd304de6d58"}
+{"id": "T10", "config": "B1f", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "e53a700aad84ae29"}
+{"id": "T10", "config": "B2", "judge_model": "claude-opus-5-5", "model_reported": ["claude-opus-5-5"], "score": 0, "raw": "0", "answer_hash": "34f62db747d6739a"}
+{"id": "T10", "config": "B3", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "2f49534ae9670000"}
+{"id": "T11", "config": "B0", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 1, "raw": "1", "answer_hash": "4316bc6dc24e0922"}
+{"id": "T11", "config": "B1", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "b8fd2568a6c88bfd"}
+{"id": "T11", "config": "B1f", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "978e4752c92f0c0f"}
+{"id": "T11", "config": "B2", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "7b0b15ec175c136c"}
+{"id": "T11", "config": "B3", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "8700db76478e54cc"}
+{"id": "T12", "config": "B0", "judge_model": "claude-opus-5-5", "model_reported": ["claude-opus-5-5"], "score": 1, "raw": "1", "answer_hash": "9c416a271c789374"}
+{"id": "T12", "config": "B1", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 1, "raw": "1", "answer_hash": "e78d3b5aea667ace"}
+{"id": "T12", "config": "B1f", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "84a5efca60a67121"}
+{"id": "T12", "config": "B2", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "3c4161b00b279a5b"}
+{"id": "T12", "config": "B3", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "The candidate names all the right functions and covers every key fact. The note about missing context only applies to a detail inside `effective_permissions`, and the core trace is complete.\n\n2", "answer_hash": "31ecc1383882c2d1"}
+{"id": "T13", "config": "B0", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 1, "raw": "1", "answer_hash": "e36c59adbf4245c5"}
+{"id": "T13", "config": "B1", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 1, "raw": "1", "answer_hash": "926ac393eb5970f6"}
+{"id": "T13", "config": "B1f", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 1, "raw": "1", "answer_hash": "4374bd0bf2f6f779"}
+{"id": "T13", "config": "B2", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 0, "raw": "0", "answer_hash": "ac7678303d4706c2"}
+{"id": "T13", "config": "B3", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 1, "raw": "1", "answer_hash": "9d4f4057a4a508ac"}
+{"id": "T14", "config": "B0", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 1, "raw": "1", "answer_hash": "86a25de81da46ab0"}
+{"id": "T14", "config": "B1", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "1c457b9d4f9c4054"}
+{"id": "T14", "config": "B1f", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "ffd60339a0173475"}
+{"id": "T14", "config": "B2", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 0, "raw": "0", "answer_hash": "642781759050b4ca"}
+{"id": "T14", "config": "B3", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "ce928c14181320ef"}
+{"id": "T15", "config": "B0", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "40a0c934529e0443"}
+{"id": "T15", "config": "B1", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "Candidate names dispatch, _security_error, error_body correctly; notes error_body body missing but still names it. Score 2.\n\n2", "answer_hash": "9ce2cccc700d9fb2"}
+{"id": "T15", "config": "B1f", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "The candidate names dispatch, _security_error, and error_body in api/errors.py. That covers the key chain. It notes that the definition of error_body is not shown, but it still names the function correctly, so the answer does not say the information is missing.\n\n2", "answer_hash": "e25764a689da9036"}
+{"id": "T15", "config": "B2", "judge_model": "claude-opus-5-5", "model_reported": ["claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "59d348680ec4d26c"}
+{"id": "T15", "config": "B3", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "61a184fc62b3ecb7"}
+{"id": "T16", "config": "B0", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "8c0314e8d5a67070"}
+{"id": "T16", "config": "B1", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 0, "raw": "The candidate says the information is missing and doesn't identify the create_app.database_error handler.\n\n**0**", "answer_hash": "da6b36a55966cfb3"}
+{"id": "T16", "config": "B1f", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "a03f69f71ee938ac"}
+{"id": "T16", "config": "B2", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 0, "raw": "0", "answer_hash": "7a5c62764be850c6"}
+{"id": "T16", "config": "B3", "judge_model": "claude-opus-5-5", "model_reported": ["claude-opus-5-5"], "score": 1, "raw": "1", "answer_hash": "10ba7b70890b40a2"}
+{"id": "T17", "config": "B0", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 0, "raw": "0", "answer_hash": "4fb8c96d2d5bc842"}
+{"id": "T17", "config": "B1", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "ab04c3d145916596"}
+{"id": "T17", "config": "B1f", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "f5ba4d36c915de1d"}
+{"id": "T17", "config": "B2", "judge_model": "claude-opus-5-5", "model_reported": ["claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "85d600c1ad26007c"}
+{"id": "T17", "config": "B3", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "6f4c3bba727b9fae"}
+{"id": "T18", "config": "B0", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 1, "raw": "1", "answer_hash": "e35517a58dbaa52f"}
+{"id": "T18", "config": "B1", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 0, "raw": "0", "answer_hash": "bc6d5a11f361f82c"}
+{"id": "T18", "config": "B1f", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 1, "raw": "1", "answer_hash": "5a46ffe033c7954b"}
+{"id": "T18", "config": "B2", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 1, "raw": "1", "answer_hash": "64bb329583a42e60"}
+{"id": "T18", "config": "B3", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 1, "raw": "1", "answer_hash": "e65cee5afbeaca68"}
+{"id": "T19", "config": "B0", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 1, "raw": "1", "answer_hash": "d85f1ca99508866b"}
+{"id": "T19", "config": "B1", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 1, "raw": "1", "answer_hash": "4c055dffb1ae526e"}
+{"id": "T19", "config": "B1f", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 1, "raw": "1", "answer_hash": "2ff2079cb6f4bb38"}
+{"id": "T19", "config": "B2", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "c73e3bb5d4ee7e7c"}
+{"id": "T19", "config": "B3", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 2, "raw": "2", "answer_hash": "b057ec7dadd472fd"}
+{"id": "T20", "config": "B0", "judge_model": "claude-opus-5-5", "model_reported": ["claude-opus-5-5"], "score": 0, "raw": "0", "answer_hash": "80fd192a30feedf0"}
+{"id": "T20", "config": "B1", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 0, "raw": "0", "answer_hash": "f71014682ca02657"}
+{"id": "T20", "config": "B1f", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 1, "raw": "1", "answer_hash": "dc459e70b3f2b8bd"}
+{"id": "T20", "config": "B2", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 0, "raw": "0", "answer_hash": "0cc5b3fd413c1d7c"}
+{"id": "T20", "config": "B3", "judge_model": "claude-opus-5-5", "model_reported": ["claude-haiku-5-5", "claude-opus-5-5"], "score": 1, "raw": "1", "answer_hash": "33b11fb9f8b5369a"}

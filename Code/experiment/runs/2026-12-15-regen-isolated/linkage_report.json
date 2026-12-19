@@ -1,0 +1,345 @@
+{
+  "run_id": "2026-12-15-regen-isolated",
+  "pairs": 400,
+  "ok": true,
+  "n_errors": 0,
+  "errors": [],
+  "files": {
+    "retrieval.jsonl": "3a3de8b35da19de7",
+    "answers.jsonl": "a1e1284ac07e443f",
+    "judge.jsonl": "0f5c977463b50ea6",
+    "grading_key.json": null,
+    "grader_1.csv": null,
+    "grader_2.csv": null,
+    "grader_1_result.csv": null,
+    "grader_2_result.csv": null,
+    "manifest.json": "cca8a32d77d43d6b",
+    "questions.json": "56b9d4b974eb5c33",
+    "graph.json": "fadf82debc9673d4"
+  },
+  "sheets_checked": {},
+  "sheet_rows_crlf_only": {},
+  "generation_hashes_checked": {
+    "context_hash": 400,
+    "prompt_hash": 400,
+    "answer_hash": 400
+  },
+  "grounding": {
+    "method": "identifier coverage of the answer in its own context vs. other contexts",
+    "thresholds": {
+      "margin": 0.25,
+      "own_max": 0.6,
+      "min_idents": 3
+    },
+    "answers_checked": 400,
+    "n_flagged": 0,
+    "flagged_pairs": [],
+    "cross_config": [],
+    "cross_question": [],
+    "note": "warning only; flagged rows need manual reading and do not change any score",
+    "known_limits": "Thresholds (margin 0.25, own_max 0.6) were set after the suspicious rows were known, so sensitivity on the 2026-12-05 run is optimistic. Known false negatives: I14/B3 and I15/B3 (overlapping contexts in `roles`, own coverage 0.82 and 0.94). Known false positives: I17/B1, T09/B0, L07/B0. The reported 'best_other' is a hint, not the true source. Do not quote a detection count (e.g. 8/10) without these limits. The second check `question_alignment` (answer vs. question texts) was designed after the 11 mis-assigned rows were known; its detection on the 2026-12-05 run is optimistic and it has many false positives (41/400 rows flagged on 2026-12-05, 42/400 on 2026-11-28/30, 56/400 on 2026-11-25, false positives are expected for short answers and 'the context does not contain ...' answers); it must not be used as a blocking gate; it also cannot see a swap between two questions that use the same words. Keep reading every flagged row by hand plus a random sample of unflagged rows.",
+    "question_alignment": {
+      "method": "answer compared with question texts (identifier mention; tf-idf cosine)",
+      "thresholds": {
+        "ratio": 1.5,
+        "gap": 0.05
+      },
+      "answers_checked": 400,
+      "n_flagged": 40,
+      "flagged_pairs": [
+        "H03/B0",
+        "H03/B3",
+        "H05/B1f",
+        "H05/B2",
+        "H05/B3",
+        "H08/B0",
+        "H08/B1f",
+        "H10/B0",
+        "H10/B1f",
+        "H11/B1f",
+        "H12/B1f",
+        "H12/B3",
+        "H16/B3",
+        "H19/B1f",
+        "I09/B2",
+        "L11/B1",
+        "L12/B0",
+        "L12/B1f",
+        "L12/B3",
+        "L15/B0",
+        "L15/B1",
+        "L16/B0",
+        "L16/B1",
+        "L16/B1f",
+        "L16/B2",
+        "L16/B3",
+        "L20/B2",
+        "T02/B1f",
+        "T02/B2",
+        "T02/B3",
+        "T04/B1",
+        "T04/B3",
+        "T09/B1f",
+        "T11/B3",
+        "T16/B0",
+        "T16/B3",
+        "T19/B1",
+        "T19/B1f",
+        "T19/B2",
+        "T19/B3"
+      ],
+      "idents_missing": [
+        {
+          "pair": "L16/B0",
+          "question_idents": [
+            "PostgreSQL"
+          ]
+        },
+        {
+          "pair": "L16/B1",
+          "question_idents": [
+            "PostgreSQL"
+          ]
+        },
+        {
+          "pair": "L16/B1f",
+          "question_idents": [
+            "PostgreSQL"
+          ]
+        },
+        {
+          "pair": "L16/B2",
+          "question_idents": [
+            "PostgreSQL"
+          ]
+        },
+        {
+          "pair": "L16/B3",
+          "question_idents": [
+            "PostgreSQL"
+          ]
+        },
+        {
+          "pair": "T11/B3",
+          "question_idents": [
+            "FastAPI"
+          ]
+        }
+      ],
+      "other_question": [
+        {
+          "pair": "H03/B0",
+          "own": 0.11,
+          "closest_other_question": "L06",
+          "other": 0.22
+        },
+        {
+          "pair": "H03/B3",
+          "own": 0.11,
+          "closest_other_question": "L06",
+          "other": 0.19
+        },
+        {
+          "pair": "H05/B1f",
+          "own": 0.1,
+          "closest_other_question": "I03",
+          "other": 0.23
+        },
+        {
+          "pair": "H05/B2",
+          "own": 0.13,
+          "closest_other_question": "I03",
+          "other": 0.25
+        },
+        {
+          "pair": "H05/B3",
+          "own": 0.14,
+          "closest_other_question": "I03",
+          "other": 0.24
+        },
+        {
+          "pair": "H08/B0",
+          "own": 0.11,
+          "closest_other_question": "L03",
+          "other": 0.24
+        },
+        {
+          "pair": "H08/B1f",
+          "own": 0.12,
+          "closest_other_question": "L03",
+          "other": 0.18
+        },
+        {
+          "pair": "H10/B0",
+          "own": 0.17,
+          "closest_other_question": "L14",
+          "other": 0.31
+        },
+        {
+          "pair": "H10/B1f",
+          "own": 0.21,
+          "closest_other_question": "L14",
+          "other": 0.32
+        },
+        {
+          "pair": "H11/B1f",
+          "own": 0.11,
+          "closest_other_question": "T20",
+          "other": 0.23
+        },
+        {
+          "pair": "H12/B1f",
+          "own": 0.16,
+          "closest_other_question": "I16",
+          "other": 0.26
+        },
+        {
+          "pair": "H12/B3",
+          "own": 0.11,
+          "closest_other_question": "I16",
+          "other": 0.25
+        },
+        {
+          "pair": "H16/B3",
+          "own": 0.12,
+          "closest_other_question": "L07",
+          "other": 0.18
+        },
+        {
+          "pair": "H19/B1f",
+          "own": 0.13,
+          "closest_other_question": "L08",
+          "other": 0.21
+        },
+        {
+          "pair": "I09/B2",
+          "own": 0.24,
+          "closest_other_question": "L13",
+          "other": 0.39
+        },
+        {
+          "pair": "L11/B1",
+          "own": 0.21,
+          "closest_other_question": "I16",
+          "other": 0.35
+        },
+        {
+          "pair": "L12/B0",
+          "own": 0.11,
+          "closest_other_question": "I13",
+          "other": 0.31
+        },
+        {
+          "pair": "L12/B1f",
+          "own": 0.12,
+          "closest_other_question": "I13",
+          "other": 0.32
+        },
+        {
+          "pair": "L12/B3",
+          "own": 0.17,
+          "closest_other_question": "I13",
+          "other": 0.27
+        },
+        {
+          "pair": "L15/B0",
+          "own": 0.12,
+          "closest_other_question": "I10",
+          "other": 0.22
+        },
+        {
+          "pair": "L15/B1",
+          "own": 0.13,
+          "closest_other_question": "I10",
+          "other": 0.23
+        },
+        {
+          "pair": "L20/B2",
+          "own": 0.14,
+          "closest_other_question": "I11",
+          "other": 0.21
+        },
+        {
+          "pair": "T02/B1f",
+          "own": 0.12,
+          "closest_other_question": "L08",
+          "other": 0.22
+        },
+        {
+          "pair": "T02/B2",
+          "own": 0.14,
+          "closest_other_question": "L08",
+          "other": 0.23
+        },
+        {
+          "pair": "T02/B3",
+          "own": 0.13,
+          "closest_other_question": "L08",
+          "other": 0.2
+        },
+        {
+          "pair": "T04/B1",
+          "own": 0.14,
+          "closest_other_question": "I12",
+          "other": 0.24
+        },
+        {
+          "pair": "T04/B3",
+          "own": 0.13,
+          "closest_other_question": "I12",
+          "other": 0.22
+        },
+        {
+          "pair": "T09/B1f",
+          "own": 0.12,
+          "closest_other_question": "I15",
+          "other": 0.21
+        },
+        {
+          "pair": "T16/B0",
+          "own": 0.15,
+          "closest_other_question": "I19",
+          "other": 0.26
+        },
+        {
+          "pair": "T16/B3",
+          "own": 0.06,
+          "closest_other_question": "I19",
+          "other": 0.2
+        },
+        {
+          "pair": "T19/B1",
+          "own": 0.08,
+          "closest_other_question": "I12",
+          "other": 0.24
+        },
+        {
+          "pair": "T19/B1f",
+          "own": 0.09,
+          "closest_other_question": "I12",
+          "other": 0.22
+        },
+        {
+          "pair": "T19/B2",
+          "own": 0.08,
+          "closest_other_question": "I12",
+          "other": 0.23
+        },
+        {
+          "pair": "T19/B3",
+          "own": 0.12,
+          "closest_other_question": "I12",
+          "other": 0.24
+        }
+      ],
+      "note": "warning only; designed after the known mis-assigned rows; read flagged rows by hand"
+    }
+  },
+  "configs": [
+    "B0",
+    "B1",
+    "B1f",
+    "B2",
+    "B3"
+  ]
+}

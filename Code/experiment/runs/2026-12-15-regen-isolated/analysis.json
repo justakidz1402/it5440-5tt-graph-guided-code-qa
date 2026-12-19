@@ -1,0 +1,496 @@
+{
+  "run": "2026-12-15-regen-isolated",
+  "embed_model": "qwen3-embedding:0.6b",
+  "n_questions": 80,
+  "confirmatory_retrieval": {
+    "RQ1": {
+      "a": "B1f",
+      "b": "B1",
+      "n": 80,
+      "mean_a": 0.8052,
+      "mean_b": 0.6656,
+      "diff": 0.1396,
+      "ci95": [
+        0.0857,
+        0.1998
+      ],
+      "wins": 24,
+      "ties": 55,
+      "losses": 1,
+      "p": 0.0,
+      "p_holm": 0.0,
+      "significant_holm": true
+    },
+    "RQ2": {
+      "a": "B3",
+      "b": "B1f",
+      "n": 80,
+      "mean_a": 0.8555,
+      "mean_b": 0.8052,
+      "diff": 0.0503,
+      "ci95": [
+        0.0106,
+        0.0912
+      ],
+      "wins": 19,
+      "ties": 56,
+      "losses": 5,
+      "p": 0.0255,
+      "p_holm": 0.0255,
+      "significant_holm": true
+    }
+  },
+  "exploratory_retrieval_all_pairs": {
+    "B0-B1": {
+      "a": "B0",
+      "b": "B1",
+      "n": 80,
+      "mean_a": 0.555,
+      "mean_b": 0.6656,
+      "diff": -0.1106,
+      "ci95": [
+        -0.2081,
+        -0.0146
+      ],
+      "wins": 14,
+      "ties": 39,
+      "losses": 27,
+      "p": 0.0541,
+      "p_holm": 0.1377,
+      "significant_holm": false
+    },
+    "B0-B1f": {
+      "a": "B0",
+      "b": "B1f",
+      "n": 80,
+      "mean_a": 0.555,
+      "mean_b": 0.8052,
+      "diff": -0.2502,
+      "ci95": [
+        -0.3448,
+        -0.1572
+      ],
+      "wins": 9,
+      "ties": 36,
+      "losses": 35,
+      "p": 0.0,
+      "p_holm": 0.0,
+      "significant_holm": true
+    },
+    "B0-B2": {
+      "a": "B0",
+      "b": "B2",
+      "n": 80,
+      "mean_a": 0.555,
+      "mean_b": 0.565,
+      "diff": -0.01,
+      "ci95": [
+        -0.1178,
+        0.0963
+      ],
+      "wins": 25,
+      "ties": 32,
+      "losses": 23,
+      "p": 0.8447,
+      "p_holm": 0.8447,
+      "significant_holm": false
+    },
+    "B0-B3": {
+      "a": "B0",
+      "b": "B3",
+      "n": 80,
+      "mean_a": 0.555,
+      "mean_b": 0.8555,
+      "diff": -0.3005,
+      "ci95": [
+        -0.3945,
+        -0.2082
+      ],
+      "wins": 6,
+      "ties": 31,
+      "losses": 43,
+      "p": 0.0,
+      "p_holm": 0.0,
+      "significant_holm": true
+    },
+    "B1-B1f": {
+      "a": "B1",
+      "b": "B1f",
+      "n": 80,
+      "mean_a": 0.6656,
+      "mean_b": 0.8052,
+      "diff": -0.1396,
+      "ci95": [
+        -0.1998,
+        -0.0857
+      ],
+      "wins": 1,
+      "ties": 55,
+      "losses": 24,
+      "p": 0.0,
+      "p_holm": 0.0,
+      "significant_holm": true
+    },
+    "B1-B2": {
+      "a": "B1",
+      "b": "B2",
+      "n": 80,
+      "mean_a": 0.6656,
+      "mean_b": 0.565,
+      "diff": 0.1006,
+      "ci95": [
+        0.0053,
+        0.1992
+      ],
+      "wins": 24,
+      "ties": 39,
+      "losses": 17,
+      "p": 0.0459,
+      "p_holm": 0.1377,
+      "significant_holm": false
+    },
+    "B1-B3": {
+      "a": "B1",
+      "b": "B3",
+      "n": 80,
+      "mean_a": 0.6656,
+      "mean_b": 0.8555,
+      "diff": -0.1899,
+      "ci95": [
+        -0.2584,
+        -0.1245
+      ],
+      "wins": 2,
+      "ties": 43,
+      "losses": 35,
+      "p": 0.0,
+      "p_holm": 0.0,
+      "significant_holm": true
+    },
+    "B1f-B2": {
+      "a": "B1f",
+      "b": "B2",
+      "n": 80,
+      "mean_a": 0.8052,
+      "mean_b": 0.565,
+      "diff": 0.2402,
+      "ci95": [
+        0.1512,
+        0.3325
+      ],
+      "wins": 37,
+      "ties": 35,
+      "losses": 8,
+      "p": 0.0,
+      "p_holm": 0.0,
+      "significant_holm": true
+    },
+    "B1f-B3": {
+      "a": "B1f",
+      "b": "B3",
+      "n": 80,
+      "mean_a": 0.8052,
+      "mean_b": 0.8555,
+      "diff": -0.0503,
+      "ci95": [
+        -0.0912,
+        -0.0106
+      ],
+      "wins": 5,
+      "ties": 56,
+      "losses": 19,
+      "p": 0.0255,
+      "p_holm": 0.102,
+      "significant_holm": false
+    },
+    "B2-B3": {
+      "a": "B2",
+      "b": "B3",
+      "n": 80,
+      "mean_a": 0.565,
+      "mean_b": 0.8555,
+      "diff": -0.2905,
+      "ci95": [
+        -0.3802,
+        -0.2049
+      ],
+      "wins": 3,
+      "ties": 40,
+      "losses": 37,
+      "p": 0.0,
+      "p_holm": 0.0,
+      "significant_holm": true
+    }
+  },
+  "cluster_bootstrap": {
+    "definition": "connected components of questions sharing any gold symbol; 10 000 cluster resamples, seed 42",
+    "n_clusters": 23,
+    "n_questions": 80,
+    "largest_cluster": 31,
+    "singletons": 12,
+    "RQ1": {
+      "a": "B1f",
+      "b": "B1",
+      "diff": 0.1396,
+      "ci95_question": [
+        0.0857,
+        0.1998
+      ],
+      "ci95_cluster": [
+        0.0648,
+        0.205
+      ]
+    },
+    "RQ2": {
+      "a": "B3",
+      "b": "B1f",
+      "diff": 0.0503,
+      "ci95_question": [
+        0.0106,
+        0.0912
+      ],
+      "ci95_cluster": [
+        -0.0236,
+        0.0848
+      ]
+    }
+  },
+  "exploratory_answer_judge": {
+    "RQ1": {
+      "a": "B1f",
+      "b": "B1",
+      "n": 80,
+      "mean_a": 1.625,
+      "mean_b": 1.375,
+      "diff": 0.25,
+      "ci95": [
+        0.1375,
+        0.375
+      ],
+      "wins": 18,
+      "ties": 61,
+      "losses": 1,
+      "p": 0.0002,
+      "p_holm": 0.0004,
+      "significant_holm": true
+    },
+    "RQ2": {
+      "a": "B3",
+      "b": "B1f",
+      "n": 80,
+      "mean_a": 1.5875,
+      "mean_b": 1.625,
+      "diff": -0.0375,
+      "ci95": [
+        -0.125,
+        0.0375
+      ],
+      "wins": 3,
+      "ties": 72,
+      "losses": 5,
+      "p": 0.3657,
+      "p_holm": 0.3657,
+      "significant_holm": false
+    }
+  },
+  "exploratory_retrieval_by_type": {
+    "locate": {
+      "RQ1": {
+        "a": "B1f",
+        "b": "B1",
+        "n": 20,
+        "mean_a": 1.0,
+        "mean_b": 1.0,
+        "diff": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "wins": 0,
+        "ties": 20,
+        "losses": 0,
+        "p": 1.0,
+        "p_holm": 1.0,
+        "significant_holm": false
+      },
+      "RQ2": {
+        "a": "B3",
+        "b": "B1f",
+        "n": 20,
+        "mean_a": 1.0,
+        "mean_b": 1.0,
+        "diff": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "wins": 0,
+        "ties": 20,
+        "losses": 0,
+        "p": 1.0,
+        "p_holm": 1.0,
+        "significant_holm": false
+      }
+    },
+    "behavior": {
+      "RQ1": {
+        "a": "B1f",
+        "b": "B1",
+        "n": 20,
+        "mean_a": 0.8667,
+        "mean_b": 0.7042,
+        "diff": 0.1625,
+        "ci95": [
+          0.0125,
+          0.325
+        ],
+        "wins": 4,
+        "ties": 16,
+        "losses": 0,
+        "p": 0.0588,
+        "p_holm": 0.3528,
+        "significant_holm": false
+      },
+      "RQ2": {
+        "a": "B3",
+        "b": "B1f",
+        "n": 20,
+        "mean_a": 0.9167,
+        "mean_b": 0.8667,
+        "diff": 0.05,
+        "ci95": [
+          -0.0333,
+          0.1333
+        ],
+        "wins": 4,
+        "ties": 15,
+        "losses": 1,
+        "p": 0.4142,
+        "p_holm": 1.0,
+        "significant_holm": false
+      }
+    },
+    "trace": {
+      "RQ1": {
+        "a": "B1f",
+        "b": "B1",
+        "n": 20,
+        "mean_a": 0.6774,
+        "mean_b": 0.3849,
+        "diff": 0.2925,
+        "ci95": [
+          0.1833,
+          0.415
+        ],
+        "wins": 14,
+        "ties": 6,
+        "losses": 0,
+        "p": 0.001,
+        "p_holm": 0.008,
+        "significant_holm": true
+      },
+      "RQ2": {
+        "a": "B3",
+        "b": "B1f",
+        "n": 20,
+        "mean_a": 0.7583,
+        "mean_b": 0.6774,
+        "diff": 0.081,
+        "ci95": [
+          -0.0278,
+          0.1875
+        ],
+        "wins": 8,
+        "ties": 9,
+        "losses": 3,
+        "p": 0.2121,
+        "p_holm": 0.8484,
+        "significant_holm": false
+      }
+    },
+    "impact": {
+      "RQ1": {
+        "a": "B1f",
+        "b": "B1",
+        "n": 20,
+        "mean_a": 0.6768,
+        "mean_b": 0.5735,
+        "diff": 0.1033,
+        "ci95": [
+          0.025,
+          0.189
+        ],
+        "wins": 6,
+        "ties": 13,
+        "losses": 1,
+        "p": 0.0277,
+        "p_holm": 0.1939,
+        "significant_holm": false
+      },
+      "RQ2": {
+        "a": "B3",
+        "b": "B1f",
+        "n": 20,
+        "mean_a": 0.7471,
+        "mean_b": 0.6768,
+        "diff": 0.0703,
+        "ci95": [
+          -0.0042,
+          0.1569
+        ],
+        "wins": 7,
+        "ties": 12,
+        "losses": 1,
+        "p": 0.0925,
+        "p_holm": 0.4625,
+        "significant_holm": false
+      }
+    }
+  },
+  "secondary_answer_human": {
+    "RQ1": {
+      "a": "B1f",
+      "b": "B1",
+      "n": 80,
+      "mean_a": 1.6125,
+      "mean_b": 1.4312,
+      "diff": 0.1812,
+      "ci95": [
+        0.0875,
+        0.2875
+      ],
+      "wins": 19,
+      "ties": 57,
+      "losses": 4,
+      "p": 0.0008,
+      "p_holm": 0.0016,
+      "significant_holm": true
+    },
+    "RQ2": {
+      "a": "B3",
+      "b": "B1f",
+      "n": 80,
+      "mean_a": 1.65,
+      "mean_b": 1.6125,
+      "diff": 0.0375,
+      "ci95": [
+        -0.05,
+        0.1125
+      ],
+      "wins": 14,
+      "ties": 60,
+      "losses": 6,
+      "p": 0.1893,
+      "p_holm": 0.1893,
+      "significant_holm": false
+    }
+  },
+  "human_mean_per_config": {
+    "B0": 1.3687,
+    "B1": 1.4312,
+    "B1f": 1.6125,
+    "B2": 1.1125,
+    "B3": 1.65
+  },
+  "human_scores_note": "Thêm 16/12/2026 từ điểm người của lượt chấm lại 15/12 (hai người chấm mù, trung bình hai điểm; 400 dòng mới, không gồm 24 dòng mồi). Tính bằng analysis.family/CONFIRMATORY trong bộ nhớ; không sao chép khóa chấm mù vào thư mục lượt."
+}
