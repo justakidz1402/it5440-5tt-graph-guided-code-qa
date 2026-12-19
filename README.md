@@ -18,12 +18,21 @@ khai, xem mục "Dữ liệu doanh nghiệp") và mục 1.1/6.1 của
 ## Cấu trúc repo
 
 ```
-Reference/     Tài liệu tham khảo (TLTK) nhóm đã nghiên cứu, sử dụng
+Reference/              Tài liệu tham khảo (TLTK) nhóm đã nghiên cứu, sử dụng (references.bib)
+Research/               Đề xuất nghiên cứu tiếp theo (Research_Blueprint.md)
 Code/
-  experiment/   Khung thực nghiệm: 5 cấu hình truy hồi B0–B3, chấm điểm, phân tích thống kê
-  graphify/     Công cụ build call graph / dẫn hướng truy hồi dùng trong B2, B3
-Paper/          Báo cáo tiểu luận (tiếng Việt) và bản thảo paper tiếng Anh
-Presentation/   Slide báo cáo (BaoCaoBaoVeCuoiKy.pdf là bản cuối, khớp Paper/)
+  experiment/           Khung thực nghiệm: 5 cấu hình truy hồi B0–B3, chấm điểm, phân tích thống kê
+  graphify/             Công cụ build call graph / dẫn hướng truy hồi dùng trong B2, B3
+Paper/                  Báo cáo tiểu luận (tiếng Việt), bản thảo paper tiếng Anh (paper-en.docx)
+  LaTeX/                Bản LaTeX arXiv-ready của paper tiếng Anh (main.tex, references.bib)
+Presentation/           Slide báo cáo (BaoCaoBaoVeCuoiKy.pdf là bản cuối, khớp Paper/)
+Industrial_Evaluation/  Khảo sát, AS-IS/TO-BE, pilot, đánh giá hiệu quả, xác nhận doanh nghiệp
+INSTALL.md              Cài đặt môi trường (venv, Graphify, Ollama/Claude)
+USAGE.md                Chạy thử nhanh (3 kịch bản, kèm kết quả mong đợi)
+REPRODUCE.md            Tái lập số liệu/bảng kết quả chính từ các lượt chạy đã lưu
+REVIEW_RESPONSE.md      Bảng đối chiếu góp ý của giảng viên (lần 1, lần 2) với hành động đã làm
+CONTRIBUTIONS.md        Đóng góp từng thành viên nhóm
+AI_USAGE.md             Vai trò và giới hạn của AI (Claude) trong nghiên cứu và trong việc viết repo
 ```
 
 ## Thiết kế thực nghiệm
@@ -47,6 +56,16 @@ Chi tiết đầy đủ: [Code/experiment/README.md](Code/experiment/README.md).
 Corpus thực nghiệm là mã nguồn một ứng dụng thật của công ty đối tác (HAFT-Trucking) - **không**
 nằm trong repo này. Quy trình liên quan tới con người (khảo sát, chấm mù, user study) theo
 `Code/experiment/docs/human-protocols.md` (giữ private).
+
+## Bắt đầu nhanh
+
+- Cài đặt: [`INSTALL.md`](INSTALL.md)
+- Chạy thử: [`USAGE.md`](USAGE.md)
+- Tái lập kết quả: [`REPRODUCE.md`](REPRODUCE.md)
+- Bài báo tiếng Anh (LaTeX): [`Paper/LaTeX/main.tex`](Paper/LaTeX/main.tex) ([hướng dẫn biên dịch](Paper/LaTeX/README.md))
+- Triển khai thực tế tại doanh nghiệp: [`Industrial_Evaluation/`](Industrial_Evaluation/README.md)
+- Đề xuất nghiên cứu tiếp theo: [`Research/Research_Blueprint.md`](Research/Research_Blueprint.md)
+- Phản hồi góp ý giảng viên: [`REVIEW_RESPONSE.md`](REVIEW_RESPONSE.md)
 
 ## Giấy phép
 
