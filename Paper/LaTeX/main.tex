@@ -1,0 +1,1067 @@
+\documentclass[11pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{xcolor}
+
+\hypersetup{colorlinks=true, linkcolor=blue, citecolor=blue, urlcolor=blue}
+
+\newcommand{\todofig}[1]{\par\noindent\fbox{\parbox{0.95\linewidth}{\small\textit{[Figure placeholder --- #1. Insert from \texttt{Presentation/figures/} or regenerate from \texttt{Code/experiment/}; not auto-filled by this conversion.]}}}\par}
+
+\title{\textbf{Evidence Granularity and Graph Proximity in Repository-Level Code QA: An Industrial Case Study}\\[4pt]
+\large A graph-guided retrieval study on an enterprise fleet-tracking codebase (HAFT-Trucking)}
+
+\author{Group 5TT \\ IT5440 course project, Hanoi University of Science and Technology \\ December 2026}
+
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{center}
+\small\textit{Note: figures for the run regenerated on 2026-12-15 were filled in by a script
+(\texttt{fill\_placeholders.py}) from the human re-grading of that run; none were entered by hand.}
+\end{center}
+
+\begin{abstract}
+Developers new to a part of an enterprise codebase spend significant time locating the right
+functions before they can answer a question or assess the impact of a change. We build a
+training-free code-QA retriever (configuration B3) that picks seed functions by vector
+similarity, expands two hops over a call-and-reference graph, and re-ranks candidates by a
+combined similarity/proximity score. We evaluate it on HAFT-Trucking, a real fleet-GPS tracking
+system (151 Python/TypeScript files, $\sim$27{,}000 lines) owned by HAFC, using 80 questions,
+five retrieval configurations, and a fixed 3{,}000-token context budget.
+
+\textbf{RQ1 (evidence unit).} Switching from 40-line chunks to function/class units raises
+symbol recall by 0.140 (95\% CI [0.086, 0.200]), significant after Holm correction and
+reproduced with a second embedding model; at the answer level the difference is $+0.163$ but
+Holm $p = 0.070$, not significant after correction in the main run; in the run regenerated on
+2026-12-15 it is $+0.181$ (95\% CI [0.088, 0.288], Holm $p = 0.002$), significant, but that run
+changed protocol, model versions and 11 rows at once, so the cause cannot be isolated.
+
+\textbf{RQ2 (added value of the graph).} Holding the unit and embedding model fixed, adding the
+call graph raises symbol recall by 0.050 (95\% CI [0.011, 0.091], Holm $p = 0.026$) with
+qwen3-embedding, but only 0.010 and not significant with mxbai-embed-large. Under cluster
+bootstrap over questions sharing gold symbols, the main run's CI $[-0.024, 0.085]$ contains 0.
+The sentence-paired interval does exclude 0, but the rule does not say which interval applies,
+so we take the conservative reading that RQ2 is not accepted. At the answer level, the two-rater
+mean-score difference B3 $-$ B1f is $-0.069$ (95\% CI $[-0.219, 0.075]$, Holm $p = 0.267$), so
+the two are not distinguishable; this run contains 11 misassigned answer rows (Section~8), and
+the answers were regenerated on 2026-12-15 and blindly re-graded by two human graders
+(regenerated run: weighted $\kappa = 0.727$, B3 $-$ B1f $= +0.038$, 95\% CI $[-0.050, 0.113]$).
+A separate human-graded sufficiency check on 48 contexts (24 questions) gives a
+sufficient-context rate of 66.7\% for B3 vs.\ 50.0\% for B1f (exact McNemar $p = 0.22$) and a
+mean point-score difference of $+0.118$ (95\% CI [0.008, 0.241], Wilcoxon $p = 0.058$). These
+tests lie near the significance boundary, $n = 24$, and no multiplicity correction was applied,
+so we draw no conclusion about B3 versus B1f.
+
+\textbf{RQ3 (work support).} An exploratory single-session study with six developers measured a
+mean task time 77 seconds lower with the tool ($p = 0.0625$, $n = 6$); when every pair of
+participants who could be the two blind graders is excluded, the difference ranges from
+$-59.9$ to $-98.9$ seconds ($p = 0.125$--$0.25$), with answer correctness 1.42 vs 1.25
+($p = 0.78$; with $n = 6$ no conclusion can be drawn). The tool evaluated is B3 with Claude on
+mxbai retrieval, conditions were tied to tasks by group, two of the six participants were also
+the blind graders (confirmed by HAFC's 17 December 2026 corrective letter, item C3d), and the
+tasks were drawn from the 80-question set; this is an exploratory signal, not evidence of
+effectiveness.
+
+The main contribution is a controlled, industrial-setting evaluation that isolates
+evidence-unit granularity from graph proximity and reports the resulting mixed evidence in
+full, instead of only the positive comparisons.
+
+\vspace{6pt}
+\noindent\textbf{Keywords:} repository-level code QA, retrieval-augmented generation, call
+graph, evidence sufficiency, industrial case study.
+\end{abstract}
+
+% ============================================================
+\section{Introduction}
+
+\subsection{Background and problem}
+
+HAFC (Hai An Freight Transport JSC) operates HAFT-Trucking, a system that ingests fleet GPS
+data, builds movement-density maps, and serves operations dashboards. The snapshot used in this
+study has 151 Python and TypeScript files ($\sim$27{,}000 lines) split across authentication,
+authorization, GPS-provider integration, background workers, map building, and a web UI. New
+contributors, or anyone touching a rarely-modified part of the codebase, repeatedly ask three
+kinds of questions: where is a given behavior implemented, what does the code do in a specific
+situation, and what would be affected if a given function changed.
+
+LLM coding assistants typically answer such questions with retrieval-augmented generation (RAG)
+\citep{lewis2020rag}: chunk the repository, embed each chunk, retrieve the chunks nearest the
+question, and feed them to the model. This relies purely on semantic similarity and ignores
+structure the program already encodes: which function calls which, which class extends which,
+which file imports which. For an impact question (``what breaks if I change this function''),
+the answer is the set of callers, and callers rarely share vocabulary with the question.
+
+Company source code is a confidential asset. The original design therefore ran entirely
+locally, from embedding to answer generation with a small local model. The final runs used
+Claude to generate and grade answers, so packed context left the local machine in those runs;
+retrieval itself (embedding, graph, ranking) still runs locally. Section~8 (Threats to
+Validity) discusses the consequences of this change.
+
+\subsection{Research gap}
+
+Code Comprehensor (Roychowdhury et al.\ \citep{roychowdhury2026codecomprehensor}, Ericsson)
+combines a call graph, LLM-generated hierarchical documentation, and a CLIP-style dual encoder,
+evaluated on OpenCV and a 5M-line internal C repository. Its retrieval and ranking stage is
+purely semantic; graph-distance ranking is only listed as future work. That gap motivates this
+study, but implementing an open item is not by itself a new contribution.
+
+Every individual component already exists in prior work. RepoHyper
+\citep{phan2024repohyper} seeds by vector similarity and expands over a function/class graph,
+including a training-free variant; GraphCoder \citep{liu2024graphcoder} applies hop-decayed
+weights; cAST \citep{zhang2025cast} shows syntax-aware chunking beats line-based chunking. For
+the QA task specifically, the closest work is Chinthareddy
+\citep{chinthareddy2026graphrag} (three open-source Java repositories) and LARGER
+\citep{hu2026larger} (LLM-graded). Within the literature we reviewed (Appendix C of the
+Vietnamese report), we found no evaluation that satisfies both: (i) a controlled comparison that
+holds the embedding model and the function/class unit fixed and only removes the graph, and (ii)
+runs on a real, internal enterprise Python/TypeScript repository with two-rater blind grading of
+answers. Our contribution is this specific combination. We also note a recent survey
+\citep{lin2026llmsse} cautioning against treating LLM self-grading as independent evidence,
+which is why we add human blind grading and LLM-independent metrics.
+
+\subsection{Objectives and research questions}
+
+We build a training-free, graph-guided code retriever and measure whether it answers questions
+on a real enterprise repository better than common retrieval baselines.
+
+\begin{itemize}[leftmargin=2.2em]
+  \item \textbf{RQ1.} Under a fixed context budget, how much does a function/class evidence unit
+    improve evidence quality over a line-based chunk? (B1 vs B1f)
+  \item \textbf{RQ2.} Holding the unit and embedding model fixed, what additional benefit does
+    the call graph provide, and under what conditions? (B1f vs B3; the primary comparison)
+  \item \textbf{RQ3.} How much does the tool help developers understand code and assess impact
+    faster, more correctly, and more completely? (tool vs.\ no tool)
+\end{itemize}
+
+B0 (BM25) and B2 (unmodified Graphify) serve as reference baselines. RQ3 is based on six
+developers, four tasks each, and is sized only to detect a trend.
+
+\subsection{Scientific philosophy and methodology}
+
+This is pragmatic design research: build a tool for a real code-comprehension problem, then
+evaluate it with controlled experiments. Five principles guide the study: (1) isolate one
+variable per RQ (RQ1 changes the unit, RQ2 adds the graph); (2) separate three tiers of
+evidence --- retrieves enough code, answers correctly, and is useful in practice --- measured
+independently; (3) falsifiability --- the RQ2 hypothesis is not accepted if the Holm-corrected
+$p$-value is $\geq 0.05$ or the difference's CI contains 0; this rule and the choice of
+B3 $-$ B1f as the primary comparison were declared on 2026-12-08, after the runs and with the
+data available (the team's analysis protocol; the date is the team's own entry and cannot be
+verified from the repository history, which begins on 2026-12-11). B3's parameters are unchanged
+since the pilot run records of 15 November; that they preceded the main run's data cannot be
+shown from the repository (Section~8). The rule does not say which interval applies (per
+question or per cluster); Section~6.5 states how we read it; (4) qualitative interviews explain,
+they do not replace, the quantitative results; (5) traceability --- every headline number can be
+traced through run id, question, context, answer, and grading sheet.
+
+\subsection{Contributions}
+
+\begin{longtable}{@{}p{1.3cm}p{6.1cm}p{1.3cm}p{6cm}@{}}
+\toprule
+\textbf{Code} & \textbf{Contribution} & \textbf{RQ} & \textbf{Evidence / status} \\
+\midrule
+\endhead
+C1 & Training-free retrieval combining vector seeding and graph proximity & RQ2 &
+  Done --- specified in Section~5, run frozen \\
+C2 & Isolating evidence-unit granularity from graph value & RQ1, RQ2 &
+  Done, mixed results: RQ1 robust, RQ2 inconclusive \\
+C3 & 80-question dataset, grading rubric, and reproducible evaluation tooling & RQ1--RQ3 &
+  Done, including a human-graded context-sufficiency check (48 contexts; agreement on a 10-row
+  overlap, kappa 0.615--0.632, too few rows to conclude on reliability) \\
+C4 & Adoption workflow and exploratory enterprise study & RQ3 &
+  Partial: workflow proposed and exploratory data collected; as-is survey done
+  (self-administered, $n=3$, confirmed by HAFC 17 Dec 2026); on-site pilot done (17--18 Dec 2026,
+  signed effectiveness record) \\
+\bottomrule
+\end{longtable}
+
+B3, the proposed method: seed five candidate units by vector similarity, expand two hops over
+the call-and-reference graph built by Graphify, and re-rank by a score combining each node's own
+similarity with its graph proximity to the seeds. It needs no training and runs on a laptop. The
+controlled experiment compares five configurations under the same 3{,}000-token budget and
+answer model, re-run on two different embedding models to check whether conclusions depend on
+the embedding choice. The 80-question dataset (20 each of locate / behavior / trace / impact,
+gold answers at function/class granularity) was reviewed by an HAFC engineer (Section~6.2). A
+small user study (six developers, 24 task runs) measures time, completion, and correctness with
+and without the tool.
+
+% ============================================================
+\section{Related Work}
+
+\subsection{LLMs for software engineering and lexical vs.\ semantic recall}
+
+Zhang et al.\ \citep{zhang2023survey} survey 62 code models and 947 studies across 112 tasks;
+repository-level QA belongs to the subset where the needed context exceeds the model's window
+and context selection drives answer quality. {\v S}torek et al.\ \citep{storek2025sense} separate
+lexical recall (finding and copying a snippet verbatim) from semantic recall (knowing what it
+does); even the strongest models they test show semantic recall degrading sharply mid-context.
+We therefore mix identifier-naming questions (lexical-friendly) with behavior-only questions in
+our 80-question set (25 vs.\ 55) and report the two groups separately.
+
+\subsection{Evidence-based evaluation}
+
+Lin et al.\ \citep{lin2026llmsse} propose a five-axis evaluation frame (functional correctness,
+security, operational reliability, evidence provenance, and AI-agent authority). We adopt two of
+its ideas: answers must cite code as evidence, so our primary metric (symbol recall) checks
+whether the context contains the right gold function; and LLM self-grading is not treated as
+sufficient evidence on its own, so we build a two-rater blind-grading process and keep the LLM
+score only as a reference signal.
+
+\subsection{Code Comprehensor}
+
+Roychowdhury et al.\ \citep{roychowdhury2026codecomprehensor} propose a four-part framework:
+CodeGraph (a static call graph as a NetworkX object), CodeScribe (LLM-generated hierarchical
+documentation via graph traversal), CodeContrast (a CLIP-style dual encoder trained on that
+documentation to align text and code vectors), and an MCP-based orchestration layer. Evaluated
+on Repo-A (an internal 5M-line C telecom repository) and OpenCV ($\sim$1.2M lines), it reports
+RAGAS faithfulness of 94.6\% and 93.4\%, but correctness F1 of only 60.0\% and 76.4\% --- a gap
+suggesting answers stay close to the given context even when that context is insufficient. The
+authors note two limitations themselves: validated only on C/C++, and purely semantic retrieval.
+The system requires an LLM to generate documentation and a trained dual encoder; we could not
+reproduce this with our resources, which is why we instead implement the simpler
+graph-proximity idea the authors list as future work.
+
+\subsection{Lexical and dense retrieval, RAG}
+
+BM25 \citep{robertson2009bm25} is the standard lexical ranking function based on term frequency
+and inverse document frequency. Dense retrieval \citep{karpukhin2020dpr} embeds questions and
+passages into a shared space and ranks by distance. RAG \citep{lewis2020rag} couples retrieval
+with a generator. Popular code-RAG systems chunk files by a fixed number of lines, which can
+split a function mid-body or merge unrelated functions into one chunk --- motivating our B1f
+configuration (function/class-unit embedding), which isolates granularity from the graph's
+effect.
+
+\subsection{Structure-aware code retrieval}
+
+Six prior works are closest to B1f and B3; most target code completion or repair rather than QA.
+RepoHyper \citep{phan2024repohyper} selects the three nearest nodes by vector and expands over a
+function/class graph with a GNN re-ranker; its ablation includes a training-free variant close
+to B3, for code completion. GraphCoder \citep{liu2024graphcoder} builds a statement-level graph
+(control/data flow) with hop-decayed weights; B3 shares the decay idea at function/class
+granularity. cAST \citep{zhang2025cast} chunks by AST, without a graph, and reports Recall@5
+gains of 1.8--4.3 points --- external evidence for RQ1. RepoGraph \citep{ouyang2025repograph}
+builds a line-level graph for a repair agent; feeding it directly, two-hop expansion performs
+worse than one hop (26.00 vs.\ 29.67), contrary to B3's two-hop default, so we additionally test
+one-hop B3 (Section~7.3, error analysis). Chinthareddy \citep{chinthareddy2026graphrag} asks
+architecture questions over three Java repositories using a class graph without call edges ---
+the closest task, but a fixed retrieval unit that cannot isolate the unit's own effect. LARGER
+\citep{hu2026larger} anchors on string search results and expands over a multi-relation graph at
+file granularity, LLM-graded.
+
+\begin{longtable}{@{}p{2.1cm}p{1.6cm}p{2.6cm}p{1.1cm}p{2.2cm}p{2.4cm}@{}}
+\toprule
+\textbf{Work} & \textbf{Task} & \textbf{Graph} & \textbf{Trained} & \textbf{Retrieval unit} &
+  \textbf{Data} \\
+\midrule
+\endhead
+RepoHyper \citep{phan2024repohyper} & Code completion & Function/class, 5 relations & Yes &
+  Function/class & Open source \\
+GraphCoder \citep{liu2024graphcoder} & Code completion & Statement & No & Statement slice &
+  Open source \\
+cAST \citep{zhang2025cast} & Code generation & None & No & AST-chunked & RepoEval, SWE-bench \\
+RepoGraph \citep{ouyang2025repograph} & Repair & Line (def/ref) & No & Line & SWE-bench Lite \\
+Chinthareddy \citep{chinthareddy2026graphrag} & QA & Java class & No & Character chunk &
+  3 Java repos, 45 Q \\
+LARGER \citep{hu2026larger} & Localization, QA & File/class/function & No & File &
+  LocBench, SWE-Atlas QA \\
+B1f / B3 (ours) & QA & None / function-class, 6 relations & No & Function/class &
+  1 enterprise repo, 80 Q \\
+\bottomrule
+\end{longtable}
+
+\subsection{Positioning}
+
+We do not compare training budgets with \citep{roychowdhury2026codecomprehensor}: we implement,
+at far lower cost and on a different language pair, an idea that paper only lists as future
+work. Unlike Chinthareddy \citep{chinthareddy2026graphrag} and LARGER \citep{hu2026larger}, we
+hold the retrieval unit fixed between a graph and a no-graph condition so the graph's own
+contribution can be isolated. Unlike \citep{roychowdhury2026codecomprehensor}, we use no trained
+components and grade answers with two blind human raters rather than an LLM-only metric (RAGAS).
+
+% ============================================================
+\section{Background}
+
+\subsection{Program structure, call graph, and lexical/dense retrieval}
+
+Graphify \citep{graphify} uses tree-sitter \citep{treesitter} to parse Python and TypeScript
+into abstract syntax trees without running the code or calling an LLM, giving exact start/end
+lines for each function or class --- the basis of the ``function/class unit'' used throughout.
+The resulting source graph $G = (V, E)$ has files, classes, and functions as nodes and typed
+edges (\texttt{calls}, \texttt{contains}, \texttt{imports}, \texttt{imports\_from},
+\texttt{references}, \texttt{uses}, \texttt{method}, \texttt{inherits}); 90\% of edges come
+directly from the AST and 10\% are inferred (mean confidence 0.93). Containment and import edges
+connect many unrelated nodes to the same file and carry little relevance signal, so B3 keeps
+only \texttt{calls}, indirect calls, \texttt{inherits}, \texttt{method}, \texttt{references}, and
+\texttt{uses}.
+
+BM25 \citep{robertson2009bm25} ranks chunk $d$ for query $q$ by
+\[
+  \mathrm{BM25}(q,d) = \sum_{t \in q} \mathrm{IDF}(t) \cdot
+  \frac{f(t,d)\,(k_1+1)}{f(t,d) + k_1\left(1 - b + b\,\frac{|d|}{\mathrm{avgdl}}\right)},
+\]
+using \texttt{rank-bm25} defaults; identifiers are split on snake\_case/camelCase and kept in
+both split and original form. Dense retrieval maps query and unit to a shared 1{,}024-dimensional
+space and ranks by cosine similarity, with a task-specific query prefix shared across both
+embedding models used (\texttt{mxbai-embed-large} and \texttt{qwen3-embedding:0.6b}). A packer
+walks the ranked list and greedily adds whole units to a 3{,}000-token (character-count/4) budget
+without truncating any unit, so configurations differ only in which units are selected and in
+what order, not in how much context the model receives (verified with real tokenizers in
+Section~4).
+
+\subsection{Evidence metrics and statistics}
+
+A unit $u$ covers gold symbol $g$ when both are in the same file and $u$'s line range contains
+$g$'s first line. Symbol recall for question $q$ with gold set $G$ and packed context $C$ is
+$\mathrm{SymRecall}(q) = |\{g\in G : \text{covered}\}| / |G|$. Secondary metrics:
+\texttt{all\_found} (1 iff every gold symbol is present), \texttt{file\_recall}, context
+precision (fraction of tokens in relevant units), MRR, and hit@k. Paired comparisons use
+two-sided Wilcoxon signed-rank tests \citep{wilcoxon1945} and 2{,}000-resample bootstrap 95\% CIs
+\citep{efron1993bootstrap}; primary comparisons are Holm-corrected \citep{holm1979}. Inter-rater
+agreement on the 0/1/2 scale uses Cohen's linearly weighted kappa \citep{cohen1968kappa}, with an
+alert threshold of $\kappa < 0.6$ triggering a rubric review and re-grading of 20\% of rows.
+Because many questions share gold functions, we add a cluster bootstrap over 23 question
+clusters (largest cluster: 31 questions) as a robustness check.
+
+% ============================================================
+\section{Industrial Setting}
+
+HAFT-Trucking ingests GPS positions from an external provider into PostgreSQL/PostGIS,
+aggregates them into H3-grid density maps, and serves a FastAPI/SQLAlchemy backend and a
+React/TypeScript dashboard. Background workers (reconciliation, live polling, outbound email)
+use PostgreSQL leases and advisory locks to avoid duplicate processing. Developer questions
+routinely cross file boundaries --- understanding a provider HTTP 429 response requires
+following the request handler, the cooldown/backoff logic, the state store, and the rate-limit
+gate across several modules (\texttt{auth/accounts}, \texttt{iam/roles}, \texttt{eupfin},
+\texttt{operations}, \texttt{map\_api/dashboard}, \texttt{live/mail}, and the web frontend).
+
+Graphify built the call graph of the frozen snapshot in $\sim$7 seconds (test and documentation
+files excluded): 1{,}682 nodes, 5{,}343 edges, 70 communities; call edges are the largest
+category (1{,}267), and the five code-level relation types used by B3 total 2{,}921 edges.
+High-degree classes (\texttt{OperationsRepository}: 111 edges; \texttt{EupfinRepository}: 56;
+\texttt{OperationsQueries}: 49) are natural hubs for impact questions with long gold-answer
+lists.
+
+An as-is developer-workflow interview study (3--5 HAFC developers, structured around role,
+recent unfamiliar-code episodes, current tooling, time estimates, and external-AI-service
+policy) was designed; it was ultimately run as a self-administered written survey (3 of the
+planned 3--5 participants, S1--S3) rather than structured interviews, because by mid-December
+the team no longer had enough time to schedule in-person interviews with all three participants
+given HAFC's busy schedule and the 19 December 2026 submission deadline; receipt confirmed by
+HAFC's technical representative on 17 December 2026. Section~8 reports the smaller,
+self-report-only sample as a known limitation rather than filling the gap with assumptions. A
+six-step adoption workflow (task selection $\to$ code/index freeze $\to$ question + evidence
+$\to$ in-code verification $\to$ logging $\to$ wrap-up) is proposed, with step 4 mandatory: the
+tool only suggests evidence, developers and an HAFC reviewer confirm it in the code before
+acting on it. Only the Claude branch (used for answer generation and grading in the final runs)
+sends packed context outside HAFC's infrastructure, and HAFC's signed consent permits sending
+code to named AI services through 2026-12-31. The scan of that letter was made on 2026-12-14,
+the letter states no start date, and the team states that it used Claude on HAFC code from
+mid-November 2026 (the earliest dated Claude run in the repository is from 28 November); the
+actual signing date is now known from HAFC's 17 December 2026 corrective letter (the
+80-question letter was signed 2026-11-28; the source-code letter was signed 2026-11-23,
+Section~8). On 2026-12-15 the team sent 801 \texttt{claude -p} calls containing HAFT-Trucking
+code excerpts to Claude (400 answer generation, 400 reference grading, one regrading of row
+H01/B2 after the score-parsing fix), after the scan of the source-code permission was made
+(2026-12-14) and within the 2026-12-31 limit stated on it; HAFC's 17 December 2026 corrective
+letter confirms each transmission (verbal agreement given in advance, item by item). The
+retrieval stage itself always runs locally.
+
+A dataset-provenance table (Section~4.5 of the Vietnamese source report) classifies every
+dataset by origin: the 80 questions and gold answers are AI-assisted and human-reviewed (the 48
+added questions were drafted by two team members with the help of Claude Sonnet, as declared by
+the team; the set was revised with Claude Code on 2026-11-28, and the team records it as
+approved by an HAFC engineer on 2026-11-30); retrieval results and metrics are machine-generated
+and reproducible; the 400 answers and reference scores are AI-generated (Claude); blind-grading
+scores and the user-study data are human-generated (HAFC staff). An older 98/160 and 45/160
+score set that appeared in an earlier progress report graded answers given by two HAFC
+developers (one the long-time frontend owner, one newly onboarded) to the 80 questions of the
+draft before the 2026-11-28 revision (not version 1.0) --- not the system's own answers --- and
+is explicitly not used for the B0--B3 evaluation or the kappa computed in this paper.
+
+% ============================================================
+\section{Method}
+
+\subsection{Evidence units and five configurations}
+
+The pipeline (Fig.~1) has six steps: freeze the repository at one commit; build the call graph
+with Graphify from the AST; split the code into evidence units; embed each unit; retrieve and
+rank units per configuration; pack units into the 3{,}000-token budget and generate an answer.
+\todofig{six-step pipeline diagram (freeze $\to$ graph $\to$ split $\to$ embed $\to$ rank $\to$ pack+generate)}
+
+Two unit types are used: 40-line chunks with 10-line overlap (936 chunks), and function/class
+units taken from Graphify's AST boundaries, using Python's \texttt{ast} module for exact spans
+(1{,}190 units; TypeScript units end just before the next symbol in the file rather than
+following the AST, and bodies longer than 80 lines are capped). Table~\ref{tab:configs}
+summarizes the five retrieval configurations.
+
+\begin{table}[h]
+\centering
+\caption{Five retrieval configurations.}
+\label{tab:configs}
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{Code} & \textbf{Retrieval} & \textbf{Unit} & \textbf{Notes} \\
+\midrule
+B0  & BM25 over chunks & 40-line chunk & Lexical baseline \\
+B1  & Dense, cosine & 40-line chunk & Common RAG baseline \\
+B1f & Dense, cosine & Function/class & Isolates granularity vs.\ B1 \\
+B2  & Keyword seed + 3-hop BFS, file priority & Function/class & Unmodified Graphify \\
+B3  & Vector seed + 2-hop graph proximity re-rank & Function/class & Proposed, training-free \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Proposed configuration B3}
+
+A function relevant to a question often shares little vocabulary with it but sits near a
+lexically-similar function on the call graph (it calls it, is called by it, or shares its
+class). B3 exploits this in two stages: seed with the units most similar to the question, then
+pull in graph neighbors with a score that decays with distance. Let $S$ be the $m$ seed units
+with highest cosine similarity to the question ($m=5$); let $H$ be the undirected graph
+restricted to \texttt{calls}, \texttt{indirect\_call}, \texttt{inherits}, \texttt{method},
+\texttt{references}, and \texttt{uses} edges, with shortest-path distance $h(s,v)$ computed up to
+2 hops from $S$. Graph proximity is
+\[
+  \mathrm{prox}(v) = \max_{s \in S} \cos(q,s) \cdot \gamma^{h(s,v)},
+\]
+and the final score is
+\[
+  \mathrm{score}(v) = \alpha \cdot \cos(q,v) + (1-\alpha)\cdot \mathrm{prox}(v), \qquad
+  \alpha, \gamma \in (0,1).
+\]
+The candidate set is the union of nodes within 2 hops of $S$ and the 50 units with highest
+cosine similarity; seeds have $h=0$ so their score reduces to their own cosine. At $\alpha=1$,
+B3 degenerates to B1f. The parameters ($\alpha=0.5$, $\gamma=0.5$, $m=5$, 2 hops) are unchanged
+since the pilot manifest of 15 November and, according to the team, were not tuned on the
+80-question set (this cannot be checked from the repository history); sensitivity is reported
+only as an exploratory analysis (Section~6).
+
+Computational cost is small: BFS runs on a 1{,}682-node, 5{,}343-edge graph with pre-computed
+unit vectors, so each question mainly costs one query embedding and one $1{,}190\times 1{,}024$
+matrix multiply. A call-priority variant for impact-type questions (recognized by surface
+patterns such as leading ``if''+``which'' or words like ``affected''/``break''/``must be
+updated'', since a deployed system has no ground-truth question-type label) shifts
+caller-chain nodes one hop closer before applying $\gamma$; it is off by default and evaluated
+only as an exploratory ablation, since both the detection rule and the variant were tuned on the
+same 80 questions. A key limitation of $H$: it is an undirected relation graph, not a directed
+influence/impact graph. A node near a seed may be a callee, a shared type, or a shared utility
+rather than something that actually breaks if the seed changes; calls routed through dependency
+injection, callbacks, or hooks may have no edge at all. B3 is therefore a ranking of evidence,
+not an impact analysis (see the error analysis in Section~7.3).
+
+\subsection{Answer generation}
+
+The original design used qwen2.5-coder:3b \citep{hui2024qwen25coder} locally via Ollama, but a
+3B model's answers were too weak to distinguish configurations (in a pilot where llama3.1:8b
+graded qwen2.5-coder:3b's answers, 155/160 answers scored 2/2 even when they named non-existent
+functions), so the final runs switched to Claude. Packed context ($\leq$3{,}000 tokens) was
+handed to Claude Sonnet (a name declared by the team post hoc, `claude-sonnet-5'; Section~6.1)
+via a Claude Code subagent, with one shared answering prompt across all five configurations that
+instructs the model to use only the packed context. Manual reading of the main run found that
+this instruction was not always followed: four rows (and two suspected rows) used code outside
+the packed context, and 11 rows contain an answer written for a different question (Section~8).
+The regenerated run (2026-12-15, run directory \texttt{2026-12-15-regen-isolated}, frozen
+2026-12-16 after human grading; ERRATA E8, E9) made one separate \texttt{claude -p} call per
+prompt with flags that reduce the context loaded from the environment, and the Claude CLI
+reported \texttt{claude-sonnet-5-5} for answers and \texttt{claude-opus-5-5} for the reference
+score, not the names declared for the main run; the degree of isolation is not fully verified: a
+probe run on 2026-12-15 (Claude Code CLI 2.1.334) could not confirm isolation with a sentinel
+test, because the model declined to repeat its context, but the input of about 1{,}013 cached
+plus 4 uncached tokens is far smaller than the project instruction, memory and skill files would
+add, which suggests they were not loaded; this is an inference from token counts, not a
+guarantee. Generation latency was not measured. A reference score is produced by Claude Opus
+with the same grading prompt, shuffled order, and hidden configuration names; this is an LLM
+judge, not a substitute for human grading (Section~6.7), and because Claude plays both roles, its
+score risks favoring answers generated by a model from the same family --- a risk we mitigate by
+treating the two-human-rater score as primary and Claude Opus's score only as a reference.
+
+% ============================================================
+\section{Experiments and Results}
+
+\subsection{Setup}
+
+The main run (id \texttt{2026-12-05-80q-qwen3-claude}) uses \texttt{qwen3-embedding:0.6b} as the
+primary embedding model throughout retrieval, answering, and blind grading: 400 contexts (80
+questions $\times$ 5 configurations), 400 Claude Sonnet answers, Claude Opus reference scores,
+and two-rater blind grading, all re-run on 2026-12-05 after switching the default embedding
+model. A second embedding model, \texttt{mxbai-embed-large} (runs of 2026-11-28 and 2026-11-30;
+the manifest of the 30 November run wrongly records qwen3, a mistake for which the team added a
+correction note dated 2026-12-08 inside that file, leaving the recorded value unchanged;
+ERRATA.md, E5), is used only to check whether retrieval conclusions are sensitive to the
+embedding choice (Section~6.3), and also supplied the retrieval context for the six-developer
+user study, completed on 2026-11-30 before the switch and not re-run (HAFC could not schedule a
+second session). B0 and B2 do not use vectors, so they return byte-identical results on both
+runs (0.555 and 0.565), confirming the two runs otherwise share the same code, graph, and
+question set. The dataset itself is version 1.0 of 80 questions, recorded in the dataset file as
+reviewed and frozen by an HAFC engineer on 2026-11-30 (the team's own entry; see Section~9 on
+the signed letters), with gold answers at function/class granularity.
+
+\textbf{Data integrity.} All headline numbers come from one frozen run directory whose data
+files were not overwritten after freezing; the only change is that its \texttt{manifest.json}
+received the team's post-hoc model-name declaration (repository file \texttt{ERRATA.md}, E1; the
+reproduction script ignores only the answer and judge model-name fields and still compares every
+other field). A link-checking tool hashes every question, graph, context, prompt, answer, and
+grading sheet and refuses to join records whose hashes disagree; the main run passes 400/400
+checks, and a companion script recomputes kappa and every summary table from the stored data
+with 12/12 checks passing. These hashes, computed after the fact, show the stored files are
+mutually consistent; they do not themselves prove the model received exactly that context at
+generation time. They also cannot detect an answer assigned to the wrong question: manual
+reading after the first submission of this paper found 11 misassigned answer rows in the main
+run (8 for B3, 3 for B0) and 2 in the 2026-11-28 and 2026-11-30 runs, and our automatic detector
+missed two of them that the course instructor found by reading, so the other 389 rows are not
+certified clean (Section~8). The Claude model versions were not logged in the run's output
+files; the team declared them post hoc on 2026-12-14, after the runs (answer generation: Claude
+Sonnet, `claude-sonnet-5'; reference/judge score: Claude Opus, `claude-opus-5.5'). These are
+team-declared names, not model IDs reported by the CLI.
+
+\subsection{Question set}
+
+80 English questions, 20 each of locate, behavior, trace, and impact, with function/class-level
+gold answers. A pilot draft was revised on 2026-11-28 by re-deriving gold answers directly from
+the code (not from graph edges) using Claude Code subagents: 35 questions unchanged, 38 revised,
+7 replaced to cover previously-missing modules; version 1.0 is recorded by the team as reviewed
+and frozen by an HAFC engineer on 2026-11-30 (no HAFC file of that date exists; the signed
+letter prints 23 November, which is not the actual signing date --- HAFC's 17 December 2026
+corrective letter states the actual signing date was 2026-11-28 --- and its scan was made on
+2026-12-14). The set has 234 gold-symbol references across 143 distinct symbols.
+Locate/behavior questions typically name 1--2 gold symbols; trace/impact average 4.45 and 4.15
+(one impact question names 14), making a 3{,}000-token budget genuinely tight for the hardest
+questions. 19 of 20 impact questions name an identifier directly, which is known to favor
+lexical configurations (Section~6.4).
+
+\subsection{Overall evidence quality (RQ1/RQ2 at the retrieval level)}
+
+\begin{table}[h]
+\centering
+\caption{Retrieval evidence quality on 80 questions, qwen3-embedding, 3{,}000-token budget.}
+\label{tab:tab2}
+\begin{tabular}{@{}lrlrrrr@{}}
+\toprule
+\textbf{Config} & \textbf{SymRecall} & \textbf{95\% CI} & \textbf{all\_found} &
+  \textbf{file\_recall} & \textbf{ctx\_prec} & \textbf{MRR} \\
+\midrule
+B0  & 0.555 & [0.46, 0.64] & 0.388 & 0.803 & 0.149 & 0.550 \\
+B1  & 0.666 & [0.59, 0.74] & 0.463 & 0.849 & 0.167 & 0.623 \\
+B1f & 0.805 & [0.75, 0.86] & 0.575 & 0.921 & 0.246 & 0.786 \\
+B2  & 0.565 & [0.48, 0.66] & 0.400 & 0.735 & 0.177 & 0.431 \\
+B3  & 0.856 & [0.80, 0.91] & 0.675 & 0.928 & 0.286 & 0.784 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Function/class units (B1f, B3) clearly beat the three others (0.805/0.856 vs.\
+0.555/0.666/0.565); B1f and B3's CIs mostly overlap and neither overlaps B0's or B2's.
+
+\subsection{RQ1: function/class units vs.\ chunks}
+
+B1 $\to$ B1f changes only the unit, holding embedding model, questions, and budget fixed. Symbol
+recall rises from 0.666 to 0.805 (B1f wins 24, ties 55, loses 1 of 80 questions): $+0.140$, 95\%
+CI [0.086, 0.200] by question and [0.065, 0.205] by cluster, Holm $p < 0.001$. The result
+reproduces with the second embedding model (mxbai): $+0.195$, 95\% CI [0.135, 0.261], Holm
+$p < 0.001$. This is the most robust result in the study at the retrieval level and needs no
+graph.
+
+\subsection{RQ2: the added value of the graph}
+
+B3 vs.\ B1f is the primary comparison: both use the same unit and embedding model and differ
+only in whether proximity on the call graph contributes to ranking. On the main run, the gap is
+$+0.050$ (95\% CI [0.011, 0.091], Holm $p = 0.026$; B3 wins 19, ties 56, loses 5 of 80). B3 also
+beats B0, B1, and B2 ($p < 0.001$), but those comparisons change several factors at once and say
+less about the graph specifically.
+
+\begin{table}[h]
+\centering
+\caption{RQ2: symbol-recall difference, B3 $-$ B1f, across retrieval runs.}
+\label{tab:tab3}
+\begin{tabular}{@{}lrllrl@{}}
+\toprule
+\textbf{Run} & \textbf{Diff.} & \textbf{95\% CI (by Q)} & \textbf{95\% CI (by cluster)} &
+  \textbf{W/T/L} & \textbf{$p$} \\
+\midrule
+qwen3 (main) & $+0.050$ & [0.011, 0.091] & $[-0.024, 0.085]$ & 19/56/5 & 0.026 (Holm) \\
+mxbai (contrast) & $+0.010$ & $[-0.029, 0.043]$ & $[-0.048, 0.037]$ & 9/66/5 & 0.27 (Holm) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The comparison is not robust across analyses. The sentence-paired confirmatory comparison with
+qwen3 exceeds the declared threshold ($+0.050$, 95\% CI [0.011, 0.091], Holm $p = 0.026$). Three
+other analyses do not: the cluster-bootstrap interval of the same run, $[-0.024, 0.085]$,
+contains 0; with mxbai the gap is $+0.010$ (Holm $p = 0.27$); and at the answer level B3 $-$ B1f
+is $-0.069$ (95\% CI $[-0.219, 0.075]$, Holm $p = 0.267$). The rule of Section~1.4 was declared
+after the data (the date is the team's own entry) and does not say which interval applies, so we
+take the conservative reading: the RQ2 hypothesis is not accepted, and the data are not enough
+to say whether the call graph helps or not. The fall from $+0.050$ to $+0.010$ with the second
+embedding model was not tested for a difference, so we do not claim that the effect depends on
+the embedding model.
+
+\begin{table}[h]
+\centering
+\caption{Symbol recall of all five configurations under two embedding models.}
+\label{tab:tab4}
+\begin{tabular}{@{}lrrl@{}}
+\toprule
+\textbf{Config} & \textbf{mxbai} & \textbf{qwen3} & \textbf{$\Delta$ / note} \\
+\midrule
+B0  & 0.555 & 0.555 & $+0.000$ \\
+B1  & 0.633 & 0.666 & $+0.033$ \\
+B1f & 0.828 & 0.805 & $-0.023$ \\
+B2  & 0.565 & 0.565 & $+0.000$ \\
+B3  & 0.837 & 0.856 & $+0.019$ \\
+B3 $-$ B1f & $+0.010$ ($p=0.27$) & $+0.050$ ($p=0.026$) & significance differs \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+On the qwen3 run B3 has higher point estimates for \texttt{all\_found} (0.675 vs.\ 0.575),
+context precision (0.286 vs.\ 0.246) and impact-question recall (0.747 vs.\ 0.677), and it beats
+B1f on 19 of 80 questions (losing on 5) with no question-type pattern obvious enough to call a
+clear win condition. These exploratory comparisons are uncorrected and are treated as hypotheses
+for a follow-up study only, not as conclusions.
+
+\subsection{Context-sufficiency grading (a stricter check than symbol recall)}
+
+Symbol recall only checks whether the context contains a gold symbol's first line, not whether
+it actually suffices to verify the gold answer. We therefore ran a separate, human-graded check:
+two team members (acting as sufficiency reviewers, not the two HAFC blind graders) independently
+scored, on a 0/1/2 scale per gold-answer point, whether 48 contexts (24 questions $\times$
+\{B1f, B3\}) actually contained enough code to verify each point, following a written rubric
+(context-only judgment, no model answer, no outside knowledge). A 10-row, 20\% overlap subset
+was double-graded to estimate inter-rater reliability.
+
+\begin{table}[h]
+\centering
+\caption{Context-sufficiency grading results, 24 questions $\times$ \{B1f, B3\}.}
+\label{tab:tab5}
+\begin{tabular}{@{}lrlrr@{}}
+\toprule
+\textbf{Config} & \textbf{$n$} & \textbf{\% sufficient (95\% CI)} &
+  \textbf{suff./partial/insuff.} & \textbf{mean point score} \\
+\midrule
+B1f & 24 & 50.0\% [29.2, 70.8] & 12 / 11 / 1 & 73.5\% \\
+B3  & 24 & 66.7\% [45.8, 83.3] & 16 / 7 / 1  & 85.2\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The sufficient-context rates are 50.0\% (B1f) and 66.7\% (B3), a difference of $+16.7$ percentage
+points (exact McNemar $p = 0.22$, on 5 B3-only-sufficient vs.\ 1 B1f-only-sufficient discordant
+pairs). The mean point-score difference is $+0.118$; its bootstrap 95\% CI [0.008, 0.241] is
+close to 0 but does not contain it, while the Wilcoxon test gives $p = 0.058$. The tests disagree
+near the boundary of significance, $n = 24$ questions, and no multiple-comparison correction was
+applied, so we draw no conclusion about B3 versus B1f. The check judges contexts rather than
+answers, so the misassigned answer rows do not affect it. Cross-checked against symbol recall:
+of 32 cases where symbol recall $= 1$, 8 (25.0\%) were still graded insufficient context (e.g.\
+H04, H14, H18 on B1f/B3; L03, T03 on B3), while 4 cases with symbol recall $< 1$ were still
+graded sufficient thanks to other supporting code; the binary agreement between symbol recall and
+the sufficiency label is 75.0\%. Agreement on the 10-row overlap was $\kappa = 0.615$ (label) and
+$0.632$ (per-point); both values are just above the 0.6 alert threshold, no re-grading round was
+run, and ten rows are too few to conclude on reliability. This confirms, with a human-graded
+sample rather than just a theoretical concern, that symbol recall is not equivalent to ``the
+context is enough to answer''.
+
+\subsection{Answer quality and two-rater blind grading}
+
+400 Claude Sonnet answers were generated from the qwen3-embedding contexts above and graded
+blind by two HAFC staff on a 0/1/2 scale (question and reference answer shown, configuration
+name and order hidden; the mapping back to configuration was held by the coordinator only). This
+was the project's second blind-grading round; a first round on mxbai-embedding contexts
+initially produced too-low agreement (42 rows disagreeing by two full points, as reported in the
+30 November grading report; the first-round scores no longer exist, so this cannot be
+re-checked), which after a rubric review and re-grading reached weighted $\kappa = 0.885$. The
+second round reached weighted $\kappa = 0.9326$ with 95.5\% exact agreement (400 answers;
+disagreements concentrated at the 1/2 boundary, none off by two points), clearing the 0.6 alert
+threshold, so the two-rater mean is used as the primary correctness measure. These 400 rows
+include the 11 misassigned rows and the context-leakage rows described in Section~8; they are
+not removed from the means below.
+
+\begin{table}[h]
+\centering
+\caption{Two-rater blind-grading mean score, 80 questions $\times$ 2 raters per configuration.}
+\label{tab:tab6}
+\begin{tabular}{@{}lrlr@{}}
+\toprule
+\textbf{Config} & \textbf{Mean score (0--2)} & \textbf{95\% CI} & \textbf{\% of max} \\
+\midrule
+B0  & 1.475 & [1.300, 1.631] & 73.8\% \\
+B1  & 1.563 & [1.413, 1.694] & 78.1\% \\
+B1f & 1.725 & [1.594, 1.838] & 86.3\% \\
+B2  & 1.331 & [1.156, 1.506] & 66.6\% \\
+B3  & 1.656 & [1.488, 1.806] & 82.8\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent\textit{Main run of 2026-12-05, containing 11 misassigned rows; regenerated run of 15
+Dec 2026 (\texttt{claude -p}, one call per row; retrieval contexts kept from 5 Dec), human means
+B0 1.369, B1 1.431, B1f 1.613, B2 1.113, B3 1.650 (80 questions per configuration, two graders,
+$\kappa = 0.727$).}
+
+Mean human scores in the main run are B1f 1.725, B3 1.656, B1 1.563, B0 1.475 and B2 1.331
+(Table~\ref{tab:tab6}). After Holm correction neither secondary comparison reaches significance:
+B1f vs.\ B1 (RQ1 at the answer level) is $+0.163$ (95\% CI [0.019, 0.313], Holm $p = 0.070$), and
+B3 vs.\ B1f (RQ2 at the answer level) is $-0.069$ (95\% CI $[-0.219, 0.075]$, Holm $p = 0.267$),
+so B3 and B1f are not distinguishable. This run contains 11 misassigned rows (8 for B3), so we
+claim no order between B1f and B3. As a one-directional sensitivity analysis on the same
+questions, excluding the 7 B3 rows identified in the review gives B3 $-$ B1f $= +0.089$, and
+excluding an eighth, found later, gives $+0.104$; these are not results. The earlier mxbai run
+(30 November, 2 misassigned rows) has human means B3 1.781 and B1f 1.725 (difference 0.056;
+95\% CI $[-0.025, 0.131]$, Holm $p = 0.17$), also not distinguishable. Regenerated run
+(2026-12-15; protocol and model versions differ from the main run), re-graded by two blind human
+graders on 424 rows (400 new plus 24 decoys; weighted $\kappa = 0.727$, lower than the main
+run's 0.933; on the decoys, $\kappa$ between new and old scores is 0.55--0.82): B0 1.369, B1
+1.431, B1f 1.613, B2 1.113, B3 1.650; B1f $-$ B1 $= +0.181$ (95\% CI [0.088, 0.288], Holm
+$p = 0.002$), significant; B3 $-$ B1f $= +0.038$ (95\% CI $[-0.050, 0.113]$, Holm $p = 0.189$),
+not distinguishable. Human and Claude-Opus scores correlate at Spearman $\rho = 0.89$ across all
+400 answers. In short, in the main run we find no evidence that either retrieval advantage
+(B1f over B1, or B3 over B1f) survives into significantly better answers; in the regenerated run
+the B1f advantage over B1 does, while B3 over B1f still does not. Because the regenerated run
+changed three factors at once, we report both runs and do not replace the main run. A possible
+explanation, which we did not test, is that the answering model compensates for the smaller
+retrieval gap between B1f and B3; the sufficiency check above is inconclusive on this point.
+
+\textbf{Judge agreement and published evidence.} The Claude Opus score matched the first rater
+on 91.8\% of the 400 rows (367/400) and the second on 90.0\% (360/400). Published work on
+LLM-as-a-judge reports agreement with humans that is high in some settings and task-dependent in
+others, together with position and length biases. Zheng et al.\ \citep{zheng2023judging} report
+GPT-4 agreement with human experts of 85\% on MT-bench when ties are excluded (81\% between
+humans), and lower figures when ties count (66\% for pairwise comparison and 60\% for
+single-answer grading, against 63\% between humans; Section~4.2 of \citep{zheng2023judging}).
+Wang et al.\ \citep{wang2025llmjudge} find that agreement with human scores on
+software-engineering tasks varies strongly by task: for the best output-based method the
+correlation reaches 81.32 for code translation but only 26.19 for code summarization. Their
+tasks, scales and tie rules differ from ours, so these figures are not comparable with ours; we
+therefore treat the Opus score only as a reference signal and base conclusions on the two human
+raters. We also could not check, row by row, that the judge scored the answer belonging to each
+row.
+
+\subsection{RQ3: exploratory user study}
+
+Six HAFC developers (P1--P6) each performed four tasks (locate/behavior/trace/impact), two with
+the tool (B3, mxbai-embedding retrieval, Claude-generated answers) and two without (IDE + grep
+only), in a within-subject, counterbalanced design (group A: tool on N1/N3; group B: tool on
+N2/N4) --- 24 task runs. The session took place on 2026-11-30. Tasks were drawn from the
+80-question set, and two of the six participants are the two blind graders (confirmed by HAFC's
+17 December 2026 corrective letter, item C3d) (not separable by participant code in the coded
+(pseudonymized) data).
+
+\begin{table}[h]
+\centering
+\caption{User-study outcomes, six developers, 12 runs per condition.}
+\label{tab:tab7}
+\begin{tabular}{@{}lrrl@{}}
+\toprule
+\textbf{Metric} & \textbf{With tool} & \textbf{Without tool} & \textbf{Wilcoxon $p$ ($n=6$)} \\
+\midrule
+Mean time per task (s) & 223.7 & 300.7 & 0.0625 \\
+Mean score (0--2)      & 1.42  & 1.25  & 0.781 \\
+Completion rate        & 12/12 (100\%) & 7/12 (58.3\%) & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Mean time per task was 77.0 s lower with the tool (223.7 s vs.\ 300.7 s); five of six developers
+were faster and one was slightly slower. With $n=6$, the smallest possible two-sided Wilcoxon
+$p$-value is 0.03125, and five-of-six agreement gives $p = 0.0625$, which does not reach 0.05.
+Excluding every pair of participants that could be the two blind graders (15 pairs), the time
+difference ranges from $-59.9$ to $-98.9$ s and $p$ from 0.125 to 0.25. The completion-rate gap
+is not usable as a conclusion: five ``incomplete'' runs had elapsed times of 203--341 seconds,
+under the 10-minute cutoff, and three of them still scored 2/2, indicating the completion
+criterion was not applied consistently. Answer correctness was 1.42 vs 1.25 ($p = 0.78$); with
+$n = 6$ no conclusion can be drawn.
+
+Four limitations qualify these numbers. Each developer saw the tool-on and tool-off conditions
+on different tasks, so the within-subject comparison is confounded with task difficulty,
+balanced only across two 3-person groups; task order and prior familiarity were not logged. The
+sample ($n=6$) is too small for correctness or per-task analysis. The tool measured is B3 with
+Claude on mxbai retrieval rather than qwen3 (the session could not be re-run); with mxbai the
+graph adds only $+0.010$ symbol recall (cluster-bootstrap CI contains 0), so the time difference
+cannot be attributed to the graph or to function/class units, and RQ3 does not support
+recommending B1f or B3. Finally, two of the six participants were also the blind graders
+(confirmed by HAFC's 17 December 2026 corrective letter, item C3d) and the tasks were drawn from
+the 80-question set, so those participants had seen question versions and reference answers
+(blind grading took place the same day; the order of the two activities is not recorded); the
+sensitivity analysis above, which excludes every possible pair, addresses this only for the time
+difference.
+
+% ============================================================
+\section{Discussion}
+
+\subsection{Answers to the research questions}
+
+\textbf{RQ1.} Function/class units robustly improve evidence quality: symbol recall $+0.140$
+(qwen3) and $+0.195$ (mxbai), both significant after correction and under cluster resampling. At
+the answer level the trend is positive but not significant after correction in the main run
+($p$-Holm $= 0.070$); in the regenerated run it is $+0.181$ ($p$-Holm $= 0.002$), with protocol
+and model versions also changed. This is the study's most solid result, and it needs no graph.
+
+\textbf{RQ2.} The graph adds $+0.050$ symbol recall with qwen3 (Holm $p = 0.026$) and $+0.010$
+with mxbai (Holm $p = 0.27$); accounting for question clustering, the main run's CI contains 0.
+At the answer level B3 $-$ B1f is $-0.069$ (95\% CI $[-0.219, 0.075]$, $p = 0.267$) in a run with
+11 misassigned rows, so the two are not distinguishable (regenerated run of 2026-12-15, re-graded
+by two human graders, $\kappa = 0.727$: B3 $-$ B1f $= +0.038$, 95\% CI $[-0.050, 0.113]$). In the
+human-graded sufficiency check the difference is $+16.7$ points in sufficient-context rate
+(McNemar $p = 0.22$) and $+0.118$ in point score (CI [0.008, 0.241], Wilcoxon $p = 0.058$),
+inconclusive at $n = 24$. The sentence-paired confirmatory comparison with qwen3 exceeds the
+threshold declared in Section~1.4 (Holm $p = 0.026$; the CI excludes 0), whereas the
+cluster-bootstrap interval, the mxbai comparison (Holm $p = 0.27$) and the answer-level
+comparison (Holm $p = 0.267$) do not. Because the rule was declared after the data and does not
+say which interval applies, we take the conservative reading: the hypothesis is not accepted,
+and the data neither establish nor rule out a benefit of the call graph; it may help retrieval
+under some conditions, but we cannot say it makes retrieval or answering better than
+function-level embedding alone.
+
+\textbf{RQ3.} In one exploratory session with six developers, mean task time was 77 s lower with
+the tool (300.7 s vs.\ 223.7 s; $p = 0.0625$); excluding every pair that could be the two blind
+graders, the difference is $-59.9$ to $-98.9$ s ($p = 0.125$--$0.25$). Answer correctness was
+1.42 vs 1.25 ($p = 0.78$); with $n = 6$ no conclusion can be drawn. Three conditions apply: the
+tool measured is B3 with Claude on mxbai retrieval, so the difference is not attributable to the
+graph or to function/class units; conditions were tied to tasks by group, so the comparison is
+confounded with task difficulty; and two of the six participants were the blind graders
+(confirmed by HAFC's 17 December 2026 corrective letter, item C3d), with tasks drawn from the
+80-question set. This is an exploratory speed signal, not evidence of effectiveness; sample size
+and an inconsistent completion criterion prevent a stronger conclusion.
+
+\subsection{Practical implications}
+
+For HAFC's own tooling decisions: (1) index by function/class rather than fixed-size chunks ---
+the best-supported improvement at the retrieval level (symbol recall $+0.140$ and $+0.195$, also
+under cluster resampling); at the answer level the difference of $+0.163$ does not reach
+significance after Holm correction in the main run ($p = 0.070$) but $+0.181$ does in the
+regenerated run ($p = 0.002$), and cost was not measured; (2) do not rely on a keyword-seeded
+graph traversal (B2) as the sole retrieval channel, since it does not beat BM25 on evidence and
+has the lowest mean answer score, though not distinguishably lower than BM25 (B2 is the
+unmodified Graphify query, so this says nothing against call graphs as such); (3) if adding a
+call graph to retrieval, treat it as a supplementary layer on top of function-level embedding,
+an unproven option (the higher recall on impact questions, 0.747 vs.\ 0.677, is only a
+hypothesis), and re-measure on the embedding model actually in production use. Regardless of
+configuration, answers still require in-code verification before acting on them (Section~4),
+since better retrieval evidence does not guarantee a correct answer. Claude should be used on
+HAFC code only within the scope and period HAFC permits (through 2026-12-31).
+
+\subsection{Error analysis (selected cases)}
+
+\textbf{Graph-near but irrelevant.} On I05, B3 pulled in four UI units connected through a
+shared formatting helper, consuming $\sim$1{,}570 of the 3{,}000-token budget and pushing out two
+gold backend functions that B1f had kept; symbol recall dropped from 0.33 to 0.
+
+\textbf{Dynamic calls missed.} \texttt{require\_permission} receives \texttt{current\_principal}
+via FastAPI's \texttt{Depends} mechanism, which the static graph represents only as a
+containment edge, not a call edge, so B3 cannot reach the auth function from API endpoints
+through that path.
+
+\textbf{Symbol recall = 1 but insufficient evidence.} On H19 with B1f, every gold function's
+first line is present, but the unit is capped at 80 lines and omits the
+\texttt{JobEupfinError} branch the answer needs --- the exact failure mode the sufficiency
+grading in Section~6.6 was designed to catch.
+
+\textbf{One hop vs.\ two.} Re-running B3 with one hop instead of two gives symbol recall 0.006
+lower (95\% CI $[-0.022, 0.008]$, $p = 0.50$) --- almost all of the gain over B1f is already
+present at one hop; there is no evidence the second hop helps or hurts.
+
+% ============================================================
+\section{Threats to Validity}
+
+\textbf{User study on a different embedding model.} RQ3 used mxbai-embedding retrieval and was
+not re-run on qwen3 (no second session available); since the graph's effect on retrieval differs
+between the two embedding models, RQ3 describes the tool (B3 with Claude) under mxbai only.
+
+\textbf{Same model answers and references.} Claude generates answers and (as Opus) the
+reference score, risking bias toward its own family's answers; we mitigate this by treating the
+two-human-rater score as primary (Spearman $\rho = 0.89$ with the Claude score; the B3-vs-B1f gap
+is also not significant on the Claude score, $-0.113$, Holm $p = 0.199$). Published work also
+reports position and length biases of LLM judges and agreement with humans that depends on the
+task \citep{zheng2023judging,wang2025llmjudge}, and we could not check at row level that the
+judge scored the answer belonging to each row.
+
+\textbf{Rater reliability.} The first blind-grading round needed a rubric review before
+reaching $\kappa=0.885$; the second (main) round reached $\kappa=0.933$ without rework, but
+graders may have partly internalized the rubric by then, and configuration style may leak
+through despite name-hiding. The sufficiency check's agreement rests on 10 overlapping rows
+graded by two team members, and the first-round disagreement count (42 rows) cannot be
+re-checked because the first-round scores no longer exist.
+
+\textbf{Question set revised after seeing pilot results.} 38 questions were revised and 7
+replaced before freezing v1.0, using Claude Code subagents and HAFC review; although graph edges
+were not used as the answer source, the people revising the set had seen pilot results, so the
+set is not fully independent of the configurations. The two blind graders had seen the
+pre-revision question set since about 24 November (35 of the 80 questions are unchanged in
+version 1.0), and blind grading and the RQ3 session took place on the same day, 30 November.
+HAFC's 17 December 2026 corrective letter (item C3f) confirms that the HAFC engineer who
+reviewed version 1.0 is one of the two blind graders / six RQ3 participants, i.e.\ not
+independent of them. The impact-question detector and call-priority variant were also built and
+tuned on this same set.
+
+\textbf{Confidential code left the local machine.} The original no-code-leaves-the-machine
+constraint was relaxed for the final runs, which send packed context to Claude for answering and
+grading; retrieval itself remains local. Conclusions about the method's effectiveness do not
+imply it can be deployed under the original constraint. The team states that it also used Claude
+on HAFC code from mid-November 2026 to help draft questions; the earliest dated Claude run in
+the repository is from 28 November, so the earlier use rests on the team's statement. HAFC's
+signed consent permits use through 2026-12-31 but states no start date; its scan was made on
+2026-12-14 and the date 23 November printed on the letters is not the actual signing date for
+the 80-question letter; HAFC's 17 December 2026 corrective letter states the actual signing
+dates (80-question letter: 2026-11-28; source-code letter: 2026-11-23, which does match its
+printed date). On 2026-12-15 the team sent 801 \texttt{claude -p} calls containing HAFT-Trucking
+code excerpts to Claude (400 answer generation, 400 reference grading, one regrading of row
+H01/B2 after the score-parsing fix), after the scan of the source-code permission was made
+(2026-12-14) and within the 2026-12-31 limit stated on it; HAFC's 17 December 2026 corrective
+letter confirms each transmission (verbal agreement given in advance, item by item).
+
+\textbf{Single repository, model, language.} One repository, one answering model, English-only
+questions; small per-type samples (20 each) with correlated gold symbols across questions ---
+accounted for via cluster bootstrap, which is what removes RQ2's significance; the primary
+comparison and primary run were chosen after seeing the data.
+
+\textbf{Symbol recall as a proxy.} Symbol recall is a position-matching proxy, not a sufficiency
+measure --- directly confirmed by Section~6.6, where 25.0\% of symbol-recall$=1$ cases were
+still graded insufficient.
+
+\textbf{Static, undirected graph.} The call graph is static and undirected; dynamic calls (DI,
+callbacks, hooks) can be missing edges, and graph distance is not the same as change-impact.
+
+\textbf{As-is feedback scope.} As-is developer feedback was collected via a self-administered
+written survey (3 participants, S1--S3, 14--17 December 2026, receipt confirmed by HAFC's
+technical representative on 17 December 2026) rather than the structured interviews originally
+planned, because the team no longer had enough time to schedule in-person interviews with all
+three participants before the submission deadline; with $n=3$ and self-report data, RQ3 still
+has only a preliminary qualitative baseline, not a full interview study. An exploratory on-site
+pilot at HAFC was carried out 17--18 December 2026 (24 question-answering turns, 2 users,
+configuration B1f), with a signed effectiveness record dated 17 December 2026 (87.5\% rated
+correct, 210 minutes of self-reported time saved in total); this is a short exploratory pilot,
+not an extended trial on real work, so sustained effectiveness at HAFC is still not established.
+
+\textbf{Pipeline defects in the main run.} Manual reading found 11 rows where the stored answer
+was written for a different question (misassigned; 8 for B3 and 3 for B0), 4 rows where the
+answer used code outside the packed context (context leakage) and 2 further rows suspected of
+the same, which an agent read by hand on 2026-12-15 (the team's confirmation is pending; this is
+not HAFC's reading) and which lean toward leakage. The 2026-11-28 run has one mild leak
+(H11/B0; read by an agent on 2026-12-15, team confirmation pending, leaning toward leakage), and
+the 2026-11-28 and 2026-11-30 runs have 2 misassigned rows (two answers swapped). The cause of
+the leakage is a hypothesis only and could not be reproduced. Our automatic detector missed two
+misassigned B3 rows that the course instructor found by reading, so the remaining 389 rows are
+not certified clean. A second automatic check, which compares each answer with its question
+(\texttt{question\_alignment}), was designed on 2026-12-15 after these cases were known; it
+flags 41 of the 400 rows, including all 11 misassigned ones, but the other 30 flags have not
+been read by hand, and on runs without new misassignments it still flags many rows (2026-11-28:
+42 of 400; 2026-11-25: 56 of 400, mostly short answers or answers stating that the context lacks
+the code), so it gives many false positives and serves only as a warning, not as a gate.
+Retrieval-level results and the sufficiency check use contexts, not answers, and are unaffected.
+
+\textbf{Regenerated run and protocol.} The answers were regenerated on 2026-12-15 with one
+separate \texttt{claude -p} call per prompt (run \texttt{2026-12-15-regen-isolated}; ERRATA E8).
+On 2026-12-16 the team read all 40 flagged rows in full and found 0 misassigned and 0 leaking
+rows; two blind human graders re-graded the run (sheets exchanged by USB copy; graded sheets
+received 2026-12-16). The new run differs from the main run in three respects at once: the
+protocol, the model versions (the CLI reported \texttt{claude-sonnet-5-5} and
+\texttt{claude-opus-5-5}, whereas the main run's names were declared post hoc as
+\texttt{claude-sonnet-5} and \texttt{claude-opus-5.5}) and the removal of the defects above. A
+before/after comparison cannot separate them, and the degree of isolation of these calls is not
+fully verified (Section~5.3). In human scores, the 11 mis-assigned rows rose from 0 to a mean of
+1.77 after regeneration, and the 6 leaking or suspected rows fell to 0. On the other rows the
+judge score also moved (86 of 389 changed: 79 down, 7 up), so the change of protocol (one call
+per row, longer answers, a different model version) moves scores too. The re-graders may also
+differ in strictness ($\kappa$ 0.727 versus 0.933), so per-configuration before/after
+differences mix in a grader effect; no conclusion about B3 versus B1f follows from them.
+
+\textbf{Claude versions declared post hoc.} The model versions were declared by the team on
+2026-12-14, after the runs; they are team-declared names, not model IDs reported by the CLI.
+
+% ============================================================
+\section{Data Availability}
+
+Code, the frozen run directory (\texttt{2026-12-05-80q-qwen3-claude}), questions,
+retrieval/answer/grading outputs, and the link-checking and reproduction scripts are in the
+project repository; the raw answer and judging files and the grading sheets of the 2026-12-15
+regenerated run are kept out of the public copy. The proprietary HAFT-Trucking source code
+itself is not published, per HAFC's signed consent, which permits academic use and controlled
+sharing with named AI services but not third-party redistribution; a small open-source example
+repository is provided instead so the full pipeline can be run end-to-end without the real
+corpus. Two signed HAFC letters (not embedded in this paper, to avoid publishing a scanned
+signature/company seal; held by the team and available to the course instructor on request; not
+included in the public repository) establish: (1) consent to use HAFT-Trucking source code for
+this study and to send retrieved snippets to Claude/Codex/ChatGPT through 2026-12-31, and the
+participation of HAFC staff in surveys and blind grading (section~4 of the letter permits HAFC
+staff to take part in surveys and scoring organised by the team and names six blind graders,
+2026-11-01 to 2026-12-31; a later corrective letter, signed 17 December 2026 (item C4),
+separately confirms that the RQ3 timing session took place (24 task runs, matching
+\texttt{user\_study.csv}); the reason for each \texttt{completed=0} row is still left blank on
+that letter); (2) section~5 of the code-use letter: HAFC's technical representative reviewed and
+agreed on the 80-question set and its gold answers. The letters bear a printed date of 23
+November 2026 that is not the actual signing date for the 80-question letter; the scans were
+made on 2026-12-14, and HAFC's 17 December 2026 corrective letter states the actual signing
+dates: the 80-question letter was signed 2026-11-28, and the source-code letter was signed
+2026-11-23 (matching its printed date). A written confirmation of the seven team members' task
+assignments is also on file (hand-dated 2026-12-11; the electronic file was created on
+2026-12-14). Known issues in the frozen runs (misassigned and leaked rows, model names declared
+post hoc) are listed in the errata file of the repository (\texttt{Code/experiment/ERRATA.md});
+the frozen run files themselves were not modified, except that \texttt{manifest.json} received
+the team's post-hoc model-name declaration (E1). Two items remain open: a session-by-session log
+for the RQ3 user study (dates, task order, timing notes), still missing, and completing the
+as-is developer survey (currently self-administered, $n=3$) with a larger, structured-interview
+sample; both are reported as open items (Sections~6.8, 8), not filled in with estimates. An
+exploratory on-site pilot at HAFC was carried out 17--18 December 2026, with a signed
+effectiveness record; a longer real-task trial has not yet been carried out.
+
+% ============================================================
+\section{Use of AI Tools}
+
+AI tools (Claude) were used in two distinct roles, which we keep separate for clarity. As a
+research subject: Claude Sonnet generated the system's 400 answers under test, and Claude Opus
+produced a reference score used only as a secondary signal (model names declared by the team
+post hoc on 2026-12-14); this is the method being evaluated, not an undisclosed writing aid. As
+a writing/engineering aid: Claude Code subagents helped draft and revise code, review the
+question set against the source code (including reading HAFC code from mid-November by the
+team's account, Section~8), and draft this report and its figures, with all data points checked
+against the team's own experiment outputs. Primary correctness evidence throughout the paper
+comes from two human raters grading independently, not from the AI tools being evaluated.
+
+% ============================================================
+\section{Conclusion and Future Work}
+
+We built and evaluated B3, a training-free, graph-guided code retriever, against four baselines
+on a real enterprise repository. RQ1 shows that moving from line-chunks to function/class units
+is the main, robust source of improvement (symbol recall $+0.14$ to $+0.20$ across two embedding
+models). RQ2 does not establish a benefit of the call graph: B3 $-$ B1f is $+0.050$ with qwen3
+and $+0.010$ with mxbai in symbol recall, with cluster-bootstrap intervals containing 0; at the
+answer level B3 and B1f are not distinguishable ($-0.069$, CI contains 0, in a run with 11
+misassigned rows; regenerated run of 2026-12-15, re-graded by two human graders:
+B3 $-$ B1f $= +0.038$, CI contains 0), and a separate human-graded sufficiency check on 24
+questions is inconclusive. RQ3 is one exploratory session with six developers: mean task time
+was 77 s lower with the tool ($p = 0.0625$; $-59.9$ to $-98.9$ s, $p = 0.125$--$0.25$, when every
+pair that could be the two blind graders is excluded; two of the six participants were in fact
+the blind graders, confirmed by HAFC's 17 December 2026 corrective letter), for a B3 + Claude
+tool on mxbai retrieval with conditions tied to tasks; answer correctness was 1.42 vs 1.25
+($p = 0.78$; with $n = 6$ no conclusion can be drawn), and effectiveness at HAFC is not
+established. For a team building an internal code-QA tool, the best-supported retrieval-level
+improvement is to index by function/class; call-graph proximity remains an option whose benefit
+is not established and should be re-measured for each embedding model.
+
+\textbf{Future work.} Verify the degree of isolation of the run regenerated on 2026-12-15 (one
+call per prompt), stating that protocol, model versions and defect removal changed together;
+re-run retrieval with a code-specialized embedding model to check whether the graph's effect is
+stable or model-specific; re-run the user study on qwen3-embedding so the full pipeline shares
+one embedding model; build a new, pilot-independent question set (including Vietnamese and
+identifier-free impact questions) to re-test whether B3 and the call-priority variant help,
+without the risk of overfitting to this dataset; scale up and re-balance the user study (same
+task under both conditions per participant, with SUS scores); expand the as-is survey into
+structured interviews with a larger sample, and obtain the still-missing session-by-session RQ3
+log; and replicate the study on a second, unrelated repository to test generalization. A longer,
+real-task trial at HAFC beyond the short exploratory pilot already carried out (17--18 December
+2026) is also still needed.
+
+% ============================================================
+\bibliographystyle{plain}
+\bibliography{references}
+
+\end{document}
