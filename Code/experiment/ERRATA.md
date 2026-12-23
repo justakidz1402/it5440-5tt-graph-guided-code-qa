@@ -353,3 +353,27 @@ Các mục E2, E7, E8 ghi "chờ chấm lại" là trạng thái ngày 15/12 và
   `Industrial_Evaluation/TO-BE/quy-trinh-as-is-to-be.md`,
   `Code/experiment/docs/doanh-nghiep/quy-trinh-ap-dung-as-is-to-be.md`, `Paper/LaTeX/main.tex`
   (Data Availability) — tất cả đều ghi rõ đây là khai báo của nhóm, không phải bằng chứng độc lập.
+
+## E17. Lọt lại 3 tệp đáng lẽ không công khai (`judge_key.json`, `judge_raw.jsonl` và bản `.bak`) ở lượt `2026-12-15-regen-isolated` (23/12/2026)
+
+- **Ngày ghi:** 23/12/2026, theo góp ý `docs/report/GopY_Nhom5TT_GraphGuided_CodeQA.docx` mục 3.1
+  (kiểm tra lại cam kết "các tệp này không công khai" đã nêu ở E11 dòng 208).
+- **Phát hiện:** lượt `Code/experiment/runs/2026-12-15-regen-isolated/` (dựng sau đợt xoá lịch sử
+  Git lần đầu 23/12) tạo lại `work/judge_key.json` và `work/judge_raw.jsonl` — đúng hai tên tệp
+  dòng 208 của ERRATA.md cam kết "không đưa vào bản public" — nhưng mẫu `.gitignore` thêm ở đợt
+  xoá đầu không liệt kê hai tên này (chỉ có `answers_raw.jsonl`, `judge_rows_replaced.jsonl`...),
+  nên `git add -A` của lượt mới đã thêm nhầm cả hai vào kho công khai. `judge_raw.jsonl` có
+  trường `raw` chứa lý giải của LLM chấm điểm, trong đó nêu tên hàm/lớp thật của HAFT-Trucking
+  (`_valid_request_id`, `RequestContextMiddleware.dispatch`, `EupfinRepository`...) — cùng loại
+  rủi ro với lượt bị xoá ở E11, dù `public_scan.py` quét không báo lỗi (công cụ chỉ bắt email/bí
+  mật/đường dẫn cá nhân, không biết cam kết riêng của dự án).
+- **Đã làm:** thêm `Code/experiment/runs/*/work/judge_raw.jsonl`,
+  `Code/experiment/runs/*/work/judge_raw.jsonl.bak-*`,
+  `Code/experiment/runs/*/work/judge_key.json` vào `.gitignore`; gỡ cả ba tệp khỏi tracking hiện
+  tại (`git rm --cached`), commit và đã đẩy lên GitHub.
+- **Còn thiếu:** ba tệp này vẫn còn trong lịch sử Git (chỉ mới gỡ khỏi bản mới nhất, chưa xoá khỏi
+  lịch sử bằng `git filter-repo`) — lệnh xoá lịch sử bị trình phân loại chế độ tự động của công cụ
+  chặn (hành động "destructive/unwanted"), cần người dùng tự chạy hoặc duyệt lại lệnh này. Lệnh cụ
+  thể (đã kiểm tra chạy được, chỉ còn bị chặn quyền):
+  `python -m git_filter_repo --path Code/experiment/runs/2026-12-15-regen-isolated/work/judge_key.json --path Code/experiment/runs/2026-12-15-regen-isolated/work/judge_raw.jsonl --path Code/experiment/runs/2026-12-15-regen-isolated/work/judge_raw.jsonl.bak-20261215-185511 --invert-paths --force`,
+  sau đó `git push --force origin main`.
