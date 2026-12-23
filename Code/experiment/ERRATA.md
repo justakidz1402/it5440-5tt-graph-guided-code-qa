@@ -251,3 +251,26 @@ Các mục E2, E7, E8 ghi "chờ chấm lại" là trạng thái ngày 15/12 và
 - **Phát hiện:** trên một máy clone công khai (không có `corpus/code/` — mã HAFC thật, không công khai), 19 kiểm thử trong `tests/test_pipeline.py` và `tests/test_sufficiency.py` không SKIP sạch mà báo **ERROR** (`FileNotFoundError` khi đọc `corpus/code/graphify-out/graph.json`), vì các fixture `linked_run`, `frozen_run`, `suff_run` dựng dữ liệu thật từ `U.symbol_units()`/`run.cmd_sheet()` trước khi test chạy, không có điểm kiểm tra sớm. Tương tự, 9 kiểm thử khác gọi thẳng `U.symbol_keys()`/`goldtools.check()`/`retrievers.b0_bm25`/`b2_graphify` với tên hàm thật của HAFC, không có corpus thì lỗi thay vì skip.
 - **Việc đã làm:** thêm điều kiện skip sớm (`pytest.skip(...)` đầu fixture, hoặc `@pytest.mark.skipif(not C.CORPUS_DIR.exists() ...)` trên từng test) cho toàn bộ 28 test/fixture phụ thuộc corpus thật. Đã kiểm bằng cách ẩn tạm `corpus/code/` và chạy lại: từ "19 ERROR" xuống "445 passed, 37 skipped, 0 error"; phục hồi corpus thì về đúng như trước (445 passed, 7 skipped).
 - **`claude_bridge.py::probe()`:** dòng cắt bớt đường dẫn cài đặt cục bộ khỏi `argv[0]` dùng `Path(argv[0]).name`, chỉ hiểu dấu `/` trên máy không phải Windows — một đường dẫn kiểu Windows (`C:\Users\...\claude.exe`, dùng trong `tests/test_bridge_grounding.py::test_probe_records_the_argv_that_ran`) sẽ không bị cắt đúng trên Linux CI, khiến assertion `argv[0] == "claude.exe"` và việc không để lộ tên người dùng cục bộ đều có thể sai trên nền khác Windows. Sửa bằng `re.split(r"[\\/]", argv[0])[-1]` để tách theo cả hai kiểu dấu phân cách, không phụ thuộc hệ điều hành đang chạy.
+
+## E13. Số liệu khảo sát hiện trạng: kiểm tra lại "trung vị 30 phút" bị góp ý nêu (23/12/2026)
+
+- **Ngày ghi:** 23/12/2026, theo góp ý `docs/report/GopY_Nhom5TT_GraphGuided_CodeQA.docx` mục 2:
+  "Biên bản ghi trung vị 30 phút tới khi hiểu đủ để làm; ba phiếu ghi 15, 10, 45 phút, trung vị
+  15. Các số 5 giờ mỗi tuần, 4 lần mỗi tuần, 2 lần mỗi tháng không có câu hỏi tương ứng trong
+  phiếu."
+- **Đã kiểm tra lại toàn bộ:** `Industrial_Evaluation/Survey/khao-sat-hien-trang.md` mục D2/D3
+  (bản hiện tại trong kho), `khao-sat-hien-trang-tu-dien.md` (chép nguyên văn từ phiếu ký), bản
+  quét `Paper/17-12-2026/phieu-khao-sat-hien-trang-3-nguoi.pdf` (đọc trực tiếp cả 3 phiếu: S1 ghi
+  15 phút/1 lần hỏi, S2 ghi 10 phút/1 lần, S3 ghi 45 phút/3 lần), và báo cáo Word
+  `Paper/Bao_cao_IT5440_5TT_Truy_hoi_dan_huong_boi_do_thi_goi_ham.docx` — **không còn chỗ nào ghi
+  "trung vị 30 phút" hay các số "5 giờ/tuần, 4 lần/tuần, 2 lần/tháng"** mà góp ý trích dẫn. Mục D2
+  hiện tại đã đúng và đã tự ghi chú giới hạn: "Phiếu tự điền chỉ cho chọn khoảng…, nên không tính
+  được trung vị bằng phút như bảng mẫu gốc"; mục D3 đã dùng đúng số từ phiếu (S3: 45 phút/3 lần;
+  S1, S2: 10–15 phút/1 lần). Kết luận: mục này trong góp ý ứng với một bản nháp trước đó của gói
+  nộp 20/12 đã được sửa đúng trước khi đọc được góp ý này; không cần sửa gì thêm.
+- **Một lỗi khác tìm thấy khi kiểm tra chéo và đã sửa:** `Paper/Bao_cao_IT5440_5TT_Truy_hoi_dan_huong_boi_do_thi_goi_ham.docx` (báo cáo Word nộp 20/12) vẫn còn ghi ngày pilot là
+  "17–18/12/2026" (đúng phải là 16–17/12/2026, theo biên bản chữ ký, đã sửa ở mọi tệp `.md`/`.tex`
+  khác trong các đợt trước) — đã sửa trực tiếp trong XML của tệp `.docx` bằng kỹ thuật giải nén/
+  sửa/đóng gói lại (`python scripts/merge_runs.py` + thay chuỗi + `zipfile` + `validate.py` của
+  skill `docx`), kiểm tra `validate.py --original` báo "All validations PASSED!" trước khi ghi đè
+  tệp gốc.
