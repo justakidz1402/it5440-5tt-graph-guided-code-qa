@@ -68,8 +68,11 @@ EXP_CLAUDE_MODEL=<tên model CLI báo cáo, ví dụ claude-sonnet-5>   # bắt 
 .venv/Scripts/python -m pytest -q
 ```
 
-Kỳ vọng: toàn bộ test PASS, một số SKIP nếu không có Ollama chạy (test liên quan embedding cục
-bộ tự bỏ qua). Xem thêm `USAGE.md` để chạy một kịch bản đầu-cuối thật.
+Kỳ vọng: nếu clone công khai (không có `corpus/code/` — mã nguồn HAFC thật, không công khai),
+khoảng 37 test SKIP sạch (các test cần corpus thật) thay vì FAIL/ERROR, phần còn lại PASS; một số
+SKIP khác nếu không có Ollama chạy (test liên quan embedding cục bộ). Có đủ corpus thật thì chỉ
+còn 7 SKIP (do Ollama). Xem `Code/experiment/ERRATA.md` mục E12. Xem thêm `USAGE.md` để chạy một
+kịch bản đầu-cuối thật.
 
 ## 5. Lỗi thường gặp
 
