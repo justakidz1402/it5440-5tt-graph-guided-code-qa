@@ -47,6 +47,8 @@ công khai; bản tóm tắt dưới đây là công khai). Nguồn chi tiết t
 
 | (Mới phát hiện 23/12, kiểm tra lại mục 3.1 góp ý) Lượt `2026-12-15-regen-isolated` lọt lại `judge_key.json`/`judge_raw.jsonl`/bản `.bak` ra kho công khai — đúng 2 tên tệp ERRATA.md dòng 208 đã cam kết không công khai, vì mẫu `.gitignore` của đợt xoá đầu thiếu hai tên này | Thêm pattern còn thiếu vào `.gitignore`, gỡ cả 3 tệp khỏi tracking, commit và đẩy lên GitHub. Việc xoá khỏi lịch sử Git (như đợt E11) bị trình phân loại tự động chặn — cần bạn tự chạy lệnh `git filter-repo` đã ghi ở ERRATA E17 rồi `git push --force` | `.gitignore`, `Code/experiment/ERRATA.md` mục E17 | **Phần lớn xong — còn 1 bước xoá lịch sử Git cần bạn tự chạy (lệnh đã ghi sẵn)** |
 
+| (Góp ý mục 7, tự kiểm) "Bản giải trình và nhật ký gốc đã gửi thầy qua kênh riêng" | Quyết định của nhóm: không gửi riêng — để kho công khai (repo) cho thầy tự vào xem, vì mọi nội dung giải trình (`REVIEW_RESPONSE.md`, `ERRATA.md`) và nhật ký gốc (`Industrial_Evaluation/Pilot/pilot-nhat-ky-goc.jsonl` + SHA-256) đã có sẵn, công khai trong kho | `REVIEW_RESPONSE.md`, `Code/experiment/ERRATA.md`, `Industrial_Evaluation/Pilot/` | **Xong (quyết định dùng kho công khai thay vì gửi riêng)** |
+
 ## Việc còn chờ người thật (không thể máy hoàn tất)
 
 - 2–3 truy vấn tìm tài liệu do chính nhóm tự chạy (Phụ lục C, tiêu chí 1).

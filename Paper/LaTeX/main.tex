@@ -34,34 +34,28 @@
 
 \begin{abstract}
 Developers new to part of an enterprise codebase spend significant time locating the right
-functions before they can answer a question or assess a change's impact. We build a
-training-free code-QA retriever (configuration B3) that picks seed functions by vector
-similarity, expands two hops over a call-and-reference graph, and re-ranks candidates by a
-combined similarity/proximity score. We evaluate it on HAFT-Trucking, a real fleet-GPS tracking
-system owned by HAFC (151 files, $\sim$27{,}000 lines), using 80 questions, five retrieval
-configurations (B0 BM25, B1 dense chunks, B1f dense function/class units, B2 unmodified
-keyword+graph baseline, B3 proposed), and a fixed 3{,}000-token context budget.
+functions before answering a question or assessing a change's impact. We build a training-free
+code-QA retriever (B3): pick seed functions by vector similarity, expand two hops over a
+call-and-reference graph, and re-rank by a combined score. We evaluate it on HAFT-Trucking, a
+real fleet-GPS system at HAFC (151 files, $\sim$27{,}000 lines), using 80 questions across five
+retrieval configurations under a fixed context budget.
 
-\textbf{RQ1 (evidence unit).} Switching from 40-line chunks to function/class units (B1
-$\to$ B1f) raises symbol recall by 0.140 (95\% CI [0.086, 0.200]), significant and reproduced
-with a second embedding model; the answer-level gain is not significant in the main run but is
-in a later regenerated run that changed several factors at once, so the cause there cannot be
-isolated. This is the study's most robust result.
+\textbf{RQ1.} Moving from 40-line chunks to function/class units raises symbol recall by 0.140
+(95\% CI [0.086, 0.200]), reproduced with a second embedding model; the answer-level gain is
+significant only in a later regenerated run that also changed other factors, so its cause is not
+isolated.
 
-\textbf{RQ2 (added value of the graph).} Holding unit and embedding fixed, adding the call
-graph (B1f $\to$ B3) raises symbol recall with one embedding model but not significantly with a
-second; a cluster-bootstrap check does not exclude zero. At the answer level B3 and B1f are
-statistically indistinguishable across two independently graded runs, and a stricter
-human-graded context-sufficiency check sits near the significance boundary ($n=24$). We draw no
-conclusion that the graph improves answers over function/class units alone.
+\textbf{RQ2.} Adding the call graph on top of function/class units raises symbol recall with one
+embedding model but not significantly with a second; at the answer level the two are
+statistically indistinguishable across two independently graded runs. We draw no conclusion that
+the graph helps answers beyond function/class units alone.
 
-\textbf{RQ3 (work support).} An exploratory six-developer study found tasks faster with the
-tool, but two participants also served as blind graders elsewhere in the study and $n=6$ allows
-no conclusion. This is a signal, not evidence of effectiveness.
+\textbf{RQ3.} An exploratory six-developer study found tasks faster with the tool, but two
+participants also served as blind graders elsewhere in the study and $n=6$ allows no conclusion.
 
-The main contribution is a controlled, industrial-setting evaluation that isolates
-evidence-unit granularity from graph proximity and reports the full, mixed evidence rather than
-only the positive comparisons.
+The contribution is a controlled, industrial-setting evaluation that isolates evidence-unit
+granularity from graph proximity and reports the full, mixed evidence, not only the positive
+comparisons.
 
 \vspace{6pt}
 \noindent\textbf{Keywords:} repository-level code QA, retrieval-augmented generation, call
