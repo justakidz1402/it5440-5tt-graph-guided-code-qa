@@ -323,3 +323,27 @@ Các mục E2, E7, E8 ghi "chờ chấm lại" là trạng thái ngày 15/12 và
 - **Việc còn lại:** hỏi người điều phối pilot xem vì sao log ghi 17–18/12 trong khi biên bản ghi
   16–17/12 — có thể đồng hồ hệ thống lúc ghi log sai, hoặc log được dựng từ khung mô phỏng
   (`_mo-phong`) và chưa cập nhật mốc thời gian theo ngày đo thật.
+
+---
+
+## E16. Định nghĩa `completed=0` ở 5/12 lượt user study (nhánh không công cụ)
+
+- **Ngày ghi:** 23/12/2026.
+- **Định nghĩa theo giao thức** (`Code/experiment/docs/doanh-nghiep/phuong-an-rq3.md` mục 3):
+  `completed = 1` nếu dev nộp đáp án trước 600 giây (10 phút); `completed = 0` nếu (a) hết 600
+  giây chưa nộp, hoặc (b) dev tự tuyên bố bỏ cuộc (`reason = gave_up`). Theo giao thức, không thể
+  có `completed=0` với thời gian < 600s trừ khi `reason = gave_up`.
+- **Dữ liệu thật thiếu cột `reason`:** `user_study.csv` của buổi đo 25–27/11/2026 chỉ có 10 cột
+  (`participant,group,task,condition,seconds,completed,score,n4_precision,n4_recall,notes`),
+  không có `reason` — không tự kiểm chứng được từ dữ liệu tại sao 5 lượt "không công cụ" (203–341
+  giây, dưới xa mốc 600s) bị gắn `completed=0`, trong khi 3/5 lượt vẫn được chấm điểm 2/2.
+- **Nhóm xác nhận (23/12/2026):** cả 5 lượt là dev tự tuyên bố bỏ cuộc trước khi hết giờ — khớp
+  với nhánh (b) của giao thức — dù vẫn kịp ghi một câu trả lời (đôi khi đoán đúng) được chấm điểm.
+  **Đây là lời nhóm khai báo lại sau khi xem định nghĩa giao thức, không phải log độc lập ghi
+  tại thời điểm đo** (không có cột `reason` trong log gốc để đối chiếu).
+- **Đã sửa:** `Code/experiment/docs/doanh-nghiep/phuong-an-rq3.md`,
+  `Code/experiment/docs/user-study-rq3-report-2026-11-30.md`,
+  `Industrial_Evaluation/AS-IS/quy-trinh-as-is-to-be.md`,
+  `Industrial_Evaluation/TO-BE/quy-trinh-as-is-to-be.md`,
+  `Code/experiment/docs/doanh-nghiep/quy-trinh-ap-dung-as-is-to-be.md`, `Paper/LaTeX/main.tex`
+  (Data Availability) — tất cả đều ghi rõ đây là khai báo của nhóm, không phải bằng chứng độc lập.
