@@ -184,65 +184,48 @@ and without the tool.
 % ============================================================
 \section{Related Work}
 
-\subsection{LLMs for software engineering and lexical vs.\ semantic recall}
+\subsection{LLMs for code, evidence-based evaluation, and classic retrieval}
 
-Zhang et al.\ \citep{zhang2023survey} survey 62 code models and 947 studies across 112 tasks;
-repository-level QA belongs to the subset where the needed context exceeds the model's window
-and context selection drives answer quality. {\v S}torek et al.\ \citep{storek2025sense} separate
-lexical recall (finding and copying a snippet verbatim) from semantic recall (knowing what it
-does); even the strongest models they test show semantic recall degrading sharply mid-context.
-We therefore mix identifier-naming questions (lexical-friendly) with behavior-only questions in
-our 80-question set (25 vs.\ 55) and report the two groups separately.
+Repository-level QA sits where the needed context exceeds the model's window and context
+selection drives answer quality \citep{zhang2023survey}. {\v S}torek et al.\
+\citep{storek2025sense} separate lexical recall (finding and copying a snippet) from semantic
+recall (knowing what it does), which degrades sharply mid-context even for strong models; we
+mix identifier-naming questions (lexical-friendly) with behavior-only questions (25 vs.\ 55 of
+80) and report the two groups separately. Lin et al.\ \citep{lin2026llmsse} argue answers must
+cite code as evidence and that LLM self-grading alone is not sufficient; we adopt both: symbol
+recall checks the context contains the right gold function, and we add two-rater blind human
+grading, keeping the LLM score only as a reference signal. BM25 \citep{robertson2009bm25}, dense
+retrieval \citep{karpukhin2020dpr}, and RAG \citep{lewis2020rag} are the classic building
+blocks; popular code-RAG systems chunk files by a fixed number of lines, which can split a
+function mid-body --- motivating our B1f configuration (function/class-unit embedding), which
+isolates granularity from the graph's effect.
 
-\subsection{Evidence-based evaluation}
+\subsection{Code Comprehensor and structure-aware code retrieval}
 
-Lin et al.\ \citep{lin2026llmsse} propose a five-axis evaluation frame (functional correctness,
-security, operational reliability, evidence provenance, and AI-agent authority). We adopt two of
-its ideas: answers must cite code as evidence, so our primary metric (symbol recall) checks
-whether the context contains the right gold function; and LLM self-grading is not treated as
-sufficient evidence on its own, so we build a two-rater blind-grading process and keep the LLM
-score only as a reference signal.
+Roychowdhury et al.\ \citep{roychowdhury2026codecomprehensor} propose a four-part trained
+framework (a static call graph, LLM-generated documentation, a CLIP-style dual encoder trained
+on that documentation, and MCP orchestration) evaluated on a 5M-line C repository and OpenCV;
+it reports high RAGAS faithfulness (94.6\%/93.4\%) but much lower correctness F1 (60.0\%/76.4\%),
+a gap suggesting answers stay close to the given context even when it is insufficient. We could
+not reproduce its trained components with our resources, so we instead implement the simpler
+graph-proximity idea the authors list as future work, with no trained components and two blind
+human raters instead of an LLM-only metric.
 
-\subsection{Code Comprehensor}
-
-Roychowdhury et al.\ \citep{roychowdhury2026codecomprehensor} propose a four-part framework:
-CodeGraph (a static call graph as a NetworkX object), CodeScribe (LLM-generated hierarchical
-documentation via graph traversal), CodeContrast (a CLIP-style dual encoder trained on that
-documentation to align text and code vectors), and an MCP-based orchestration layer. Evaluated
-on Repo-A (an internal 5M-line C telecom repository) and OpenCV ($\sim$1.2M lines), it reports
-RAGAS faithfulness of 94.6\% and 93.4\%, but correctness F1 of only 60.0\% and 76.4\% --- a gap
-suggesting answers stay close to the given context even when that context is insufficient. The
-authors note two limitations themselves: validated only on C/C++, and purely semantic retrieval.
-The system requires an LLM to generate documentation and a trained dual encoder; we could not
-reproduce this with our resources, which is why we instead implement the simpler
-graph-proximity idea the authors list as future work.
-
-\subsection{Lexical and dense retrieval, RAG}
-
-BM25 \citep{robertson2009bm25} is the standard lexical ranking function based on term frequency
-and inverse document frequency. Dense retrieval \citep{karpukhin2020dpr} embeds questions and
-passages into a shared space and ranks by distance. RAG \citep{lewis2020rag} couples retrieval
-with a generator. Popular code-RAG systems chunk files by a fixed number of lines, which can
-split a function mid-body or merge unrelated functions into one chunk --- motivating our B1f
-configuration (function/class-unit embedding), which isolates granularity from the graph's
-effect.
-
-\subsection{Structure-aware code retrieval}
-
-Six prior works are closest to B1f and B3; most target code completion or repair rather than QA.
-RepoHyper \citep{phan2024repohyper} selects the three nearest nodes by vector and expands over a
-function/class graph with a GNN re-ranker; its ablation includes a training-free variant close
-to B3, for code completion. GraphCoder \citep{liu2024graphcoder} builds a statement-level graph
-(control/data flow) with hop-decayed weights; B3 shares the decay idea at function/class
-granularity. cAST \citep{zhang2025cast} chunks by AST, without a graph, and reports Recall@5
-gains of 1.8--4.3 points --- external evidence for RQ1. RepoGraph \citep{ouyang2025repograph}
-builds a line-level graph for a repair agent; feeding it directly, two-hop expansion performs
-worse than one hop (26.00 vs.\ 29.67), contrary to B3's two-hop default, so we additionally test
-one-hop B3 (Section~7.3, error analysis). Chinthareddy \citep{chinthareddy2026graphrag} asks
-architecture questions over three Java repositories using a class graph without call edges ---
-the closest task, but a fixed retrieval unit that cannot isolate the unit's own effect. LARGER
-\citep{hu2026larger} anchors on string search results and expands over a multi-relation graph at
-file granularity, LLM-graded.
+Six further prior works are closest to B1f and B3, mostly for code completion or repair rather
+than QA. RepoHyper \citep{phan2024repohyper} expands a function/class graph with a trained GNN
+re-ranker; its training-free ablation is close to B3. GraphCoder \citep{liu2024graphcoder}
+builds a statement-level control/data-flow graph with hop-decayed weights, the decay idea B3
+reuses at function/class granularity. cAST \citep{zhang2025cast} chunks by AST without a graph
+and reports Recall@5 gains of 1.8--4.3 points, external evidence for RQ1. RepoGraph
+\citep{ouyang2025repograph} builds a line-level graph for a repair agent, where two-hop
+expansion performs worse than one hop (26.00 vs.\ 29.67), contrary to B3's two-hop default, so
+we additionally test one-hop B3 (Section~7.3). Chinthareddy \citep{chinthareddy2026graphrag}
+asks architecture questions over three Java repositories with a class graph without call
+edges --- the closest task, but with a fixed retrieval unit that cannot isolate the unit's own
+effect from the graph's. LARGER \citep{hu2026larger} anchors on string search and expands a
+multi-relation graph at file granularity, LLM-graded. Unlike all of these, we hold the retrieval
+unit fixed between a graph and a no-graph condition (B1f vs.\ B3) so the graph's own
+contribution can be isolated.
 
 \begin{longtable}{@{}p{2.1cm}p{1.6cm}p{2.6cm}p{1.1cm}p{2.2cm}p{2.4cm}@{}}
 \toprule
@@ -264,15 +247,6 @@ B1f / B3 (ours) & QA & None / function-class, 6 relations & No & Function/class 
   1 enterprise repo, 80 Q \\
 \bottomrule
 \end{longtable}
-
-\subsection{Positioning}
-
-We do not compare training budgets with \citep{roychowdhury2026codecomprehensor}: we implement,
-at far lower cost and on a different language pair, an idea that paper only lists as future
-work. Unlike Chinthareddy \citep{chinthareddy2026graphrag} and LARGER \citep{hu2026larger}, we
-hold the retrieval unit fixed between a graph and a no-graph condition so the graph's own
-contribution can be isolated. Unlike \citep{roychowdhury2026codecomprehensor}, we use no trained
-components and grade answers with two blind human raters rather than an LLM-only metric (RAGAS).
 
 % ============================================================
 \section{Background}
@@ -850,19 +824,16 @@ and an inconsistent completion criterion prevent a stronger conclusion.
 \subsection{Practical implications}
 
 For HAFC's own tooling decisions: (1) index by function/class rather than fixed-size chunks ---
-the best-supported improvement at the retrieval level (symbol recall $+0.140$ and $+0.195$, also
-under cluster resampling); at the answer level the difference of $+0.163$ does not reach
-significance after Holm correction in the main run ($p = 0.070$) but $+0.181$ does in the
-regenerated run ($p = 0.002$), and cost was not measured; (2) do not rely on a keyword-seeded
-graph traversal (B2) as the sole retrieval channel, since it does not beat BM25 on evidence and
-has the lowest mean answer score, though not distinguishably lower than BM25 (B2 is the
-unmodified Graphify query, so this says nothing against call graphs as such); (3) if adding a
-call graph to retrieval, treat it as a supplementary layer on top of function-level embedding,
-an unproven option (the higher recall on impact questions, 0.747 vs.\ 0.677, is only a
-hypothesis), and re-measure on the embedding model actually in production use. Regardless of
-configuration, answers still require in-code verification before acting on them (Section~4),
-since better retrieval evidence does not guarantee a correct answer. Claude should be used on
-HAFC code only within the scope and period HAFC permits (through 2026-12-31).
+the best-supported improvement at the retrieval level, though the answer-level gain is
+significant only in the regenerated run (Section~6.7) and cost was not measured; (2) do not rely
+on the unmodified keyword-seeded graph traversal (B2) as the sole retrieval channel, since it
+does not beat BM25 on evidence (this says nothing against call graphs as such, only against
+this particular traversal); (3) if adding a call graph, treat it as a supplementary layer on top
+of function-level embedding, not a replacement, and re-measure on the embedding model actually
+in production. Regardless of configuration, answers still require in-code verification before
+acting on them (Section~4), since better retrieval evidence does not guarantee a correct answer.
+Claude should be used on HAFC code only within the scope and period HAFC permits (through
+2026-12-31).
 
 \subsection{Error analysis (selected cases)}
 
@@ -919,19 +890,15 @@ tuned on this same set.
 
 \textbf{Confidential code left the local machine.} The original no-code-leaves-the-machine
 constraint was relaxed for the final runs, which send packed context to Claude for answering and
-grading; retrieval itself remains local. Conclusions about the method's effectiveness do not
-imply it can be deployed under the original constraint. The team states that it also used Claude
-on HAFC code from mid-November 2026 to help draft questions; the earliest dated Claude run in
-the repository is from 28 November, so the earlier use rests on the team's statement. HAFC's
-signed consent permits use through 2026-12-31 but states no start date; its scan was made on
-2026-12-14 and the date 23 November printed on the letters is not the actual signing date for
-the 80-question letter; HAFC's 17 December 2026 corrective letter states the actual signing
-dates (80-question letter: 2026-11-28; source-code letter: 2026-11-23, which does match its
-printed date). On 2026-12-15 the team sent 801 \texttt{claude -p} calls containing HAFT-Trucking
-code excerpts to Claude (400 answer generation, 400 reference grading, one regrading of row
-H01/B2 after the score-parsing fix), after the scan of the source-code permission was made
-(2026-12-14) and within the 2026-12-31 limit stated on it; HAFC's 17 December 2026 corrective
-letter confirms each transmission (verbal agreement given in advance, item by item).
+grading (retrieval itself stays local); conclusions about effectiveness do not imply the method
+can be deployed under the original constraint. The team states it also used Claude on HAFC code
+from mid-November to help draft questions, though the earliest dated Claude run in the
+repository is 28 November, so the earlier use rests on the team's statement. HAFC's signed
+consent permits use through 2026-12-31; its 17 December 2026 corrective letter gives the actual
+signing dates (80-question letter: 2026-11-28; source-code letter: 2026-11-23) and confirms,
+item by item with verbal agreement given in advance, the 801 \texttt{claude -p} calls containing
+HAFT-Trucking code excerpts sent on 2026-12-15 (400 answer generation, 400 reference grading,
+one regrade), which fall within the stated 2026-12-31 limit.
 
 \textbf{Single repository, model, language.} One repository, one answering model, English-only
 questions; small per-type samples (20 each) with correlated gold symbols across questions ---
@@ -959,37 +926,30 @@ retrieval latency of about 25.1 s/turn); this is a short exploratory pilot, not 
 trial on real work, so sustained effectiveness at HAFC is still not established.
 
 \textbf{Pipeline defects in the main run.} Manual reading found 11 rows where the stored answer
-was written for a different question (misassigned; 8 for B3 and 3 for B0), 4 rows where the
-answer used code outside the packed context (context leakage) and 2 further rows suspected of
-the same, which an agent read by hand on 2026-12-15 (the team's confirmation is pending; this is
-not HAFC's reading) and which lean toward leakage. The 2026-11-28 run has one mild leak
-(H11/B0; read by an agent on 2026-12-15, team confirmation pending, leaning toward leakage), and
-the 2026-11-28 and 2026-11-30 runs have 2 misassigned rows (two answers swapped). The cause of
-the leakage is a hypothesis only and could not be reproduced. Our automatic detector missed two
-misassigned B3 rows that the course instructor found by reading, so the remaining 389 rows are
-not certified clean. A second automatic check, which compares each answer with its question
-(\texttt{question\_alignment}), was designed on 2026-12-15 after these cases were known; it
-flags 41 of the 400 rows, including all 11 misassigned ones, but the other 30 flags have not
-been read by hand, and on runs without new misassignments it still flags many rows (2026-11-28:
-42 of 400; 2026-11-25: 56 of 400, mostly short answers or answers stating that the context lacks
-the code), so it gives many false positives and serves only as a warning, not as a gate.
-Retrieval-level results and the sufficiency check use contexts, not answers, and are unaffected.
+was written for a different question (misassigned; 8 for B3, 3 for B0), 4 rows of context
+leakage (the answer used code outside the packed context) and 2 further rows leaning toward
+leakage (team confirmation pending; not HAFC's reading). The 2026-11-28 and 2026-11-30 runs have
+one mild leak and 2 misassigned rows each. The leakage cause is a hypothesis only and could not
+be reproduced. Our automatic detector missed two misassigned B3 rows the course instructor found
+by reading, so the remaining 389 rows are not certified clean. A second check
+(\texttt{question\_alignment}), designed after these cases were known, flags 41 of 400 rows
+including all 11 misassigned ones, but also flags many rows on runs without new misassignments
+(2026-11-28: 42/400; 2026-11-25: 56/400), so it is a warning only, not a gate. Retrieval-level
+results and the sufficiency check use contexts, not answers, and are unaffected.
 
 \textbf{Regenerated run and protocol.} The answers were regenerated on 2026-12-15 with one
 separate \texttt{claude -p} call per prompt (run \texttt{2026-12-15-regen-isolated}; ERRATA E8).
 On 2026-12-16 the team read all 40 flagged rows in full and found 0 misassigned and 0 leaking
-rows; two blind human graders re-graded the run (sheets exchanged by USB copy; graded sheets
-received 2026-12-16). The new run differs from the main run in three respects at once: the
-protocol, the model versions (the CLI reported \texttt{claude-sonnet-5-5} and
-\texttt{claude-opus-5-5}, whereas the main run's names were declared post hoc as
-\texttt{claude-sonnet-5} and \texttt{claude-opus-5.5}) and the removal of the defects above. A
-before/after comparison cannot separate them, and the degree of isolation of these calls is not
-fully verified (Section~5.3). In human scores, the 11 mis-assigned rows rose from 0 to a mean of
-1.77 after regeneration, and the 6 leaking or suspected rows fell to 0. On the other rows the
-judge score also moved (86 of 389 changed: 79 down, 7 up), so the change of protocol (one call
-per row, longer answers, a different model version) moves scores too. The re-graders may also
-differ in strictness ($\kappa$ 0.727 versus 0.933), so per-configuration before/after
-differences mix in a grader effect; no conclusion about B3 versus B1f follows from them.
+rows; two blind human graders re-graded the run (sheets exchanged by USB copy, received
+2026-12-16). The new run differs from the main run in three respects at once --- protocol, model
+version (CLI-reported \texttt{claude-sonnet-5-5}/\texttt{claude-opus-5-5} vs.\ the main run's
+post-hoc-declared \texttt{claude-sonnet-5}/\texttt{claude-opus-5.5}), and removal of the defects
+above --- so a before/after comparison cannot separate them (isolation of these calls is also
+not fully verified, Section~5.3). The 11 misassigned rows rose from a mean of 0 to 1.77 after
+regeneration and the 6 leaking/suspected rows fell to 0; on the other rows the judge score also
+moved (86/389 changed), so protocol change alone moves scores too. The re-graders may also
+differ in strictness ($\kappa$ 0.727 vs.\ 0.933), mixing a grader effect into any
+before/after difference; no conclusion about B3 vs.\ B1f follows from them.
 
 \textbf{Claude versions declared post hoc.} The model versions were declared by the team on
 2026-12-14, after the runs; they are team-declared names, not model IDs reported by the CLI.
@@ -1004,31 +964,25 @@ regenerated run are kept out of the public copy. The proprietary HAFT-Trucking s
 itself is not published, per HAFC's signed consent, which permits academic use and controlled
 sharing with named AI services but not third-party redistribution; a small open-source example
 repository is provided instead so the full pipeline can be run end-to-end without the real
-corpus. Two signed HAFC letters (not embedded in this paper, to avoid publishing a scanned
-signature/company seal; held by the team and available to the course instructor on request; not
-included in the public repository) establish: (1) consent to use HAFT-Trucking source code for
-this study and to send retrieved snippets to Claude/Codex/ChatGPT through 2026-12-31, and the
-participation of HAFC staff in surveys and blind grading (section~4 of the letter permits HAFC
-staff to take part in surveys and scoring organised by the team and names six blind graders,
-2026-11-01 to 2026-12-31; a later corrective letter, signed 17 December 2026 (item C4),
-separately confirms that the RQ3 timing session took place (24 task runs, matching
-\texttt{user\_study.csv}); the reason for each \texttt{completed=0} row is still left blank on
-that letter); (2) section~5 of the code-use letter: HAFC's technical representative reviewed and
-agreed on the 80-question set and its gold answers. The letters bear a printed date of 23
-November 2026 that is not the actual signing date for the 80-question letter; the scans were
-made on 2026-12-14, and HAFC's 17 December 2026 corrective letter states the actual signing
-dates: the 80-question letter was signed 2026-11-28, and the source-code letter was signed
-2026-11-23 (matching its printed date). A written confirmation of the seven team members' task
-assignments is also on file (hand-dated 2026-12-11; the electronic file was created on
-2026-12-14). Known issues in the frozen runs (misassigned and leaked rows, model names declared
-post hoc) are listed in the errata file of the repository (\texttt{Code/experiment/ERRATA.md});
-the frozen run files themselves were not modified, except that \texttt{manifest.json} received
-the team's post-hoc model-name declaration (E1). Two items remain open: a session-by-session log
-for the RQ3 user study (dates, task order, timing notes), still missing, and completing the
-as-is developer survey (currently self-administered, $n=3$) with a larger, structured-interview
-sample; both are reported as open items (Sections~6.8, 8), not filled in with estimates. An
-exploratory on-site pilot at HAFC was carried out 16--17 December 2026, with a signed
-effectiveness record; a longer real-task trial has not yet been carried out.
+corpus. Two signed HAFC letters (held by the team, available to the course instructor on request; not
+in the public repository, to avoid publishing a scanned signature/company seal) establish:
+(1) consent to use HAFT-Trucking source code for this study and to send retrieved snippets to
+Claude/Codex/ChatGPT through 2026-12-31, and HAFC staff participation in surveys and blind
+grading (names six blind graders, 2026-11-01 to 2026-12-31); a later corrective letter (signed
+17 December 2026) confirms the RQ3 timing session (24 task runs, matching
+\texttt{user\_study.csv}; the reason for each \texttt{completed=0} row is still blank); (2) the
+HAFC technical representative reviewed and agreed on the 80-question set and its gold answers.
+The letters' printed date (23 November 2026) is not the actual signing date for the
+80-question letter; the 17 December corrective letter states the actual dates (80-question
+letter: 2026-11-28; source-code letter: 2026-11-23, matching its printed date). A written
+confirmation of the seven team members' task assignments is also on file (hand-dated
+2026-12-11). Known issues in the frozen runs are listed in the repository's errata file
+(\texttt{Code/experiment/ERRATA.md}); the frozen run files themselves were not modified except
+for \texttt{manifest.json}'s post-hoc model-name declaration (E1). Two items remain open and are
+reported as such rather than estimated: a session-by-session log for the RQ3 user study, and
+completing the as-is developer survey ($n=3$, self-administered) with a larger, structured
+sample. An exploratory on-site pilot at HAFC was carried out 16--17 December 2026, with a
+signed effectiveness record; a longer real-task trial has not yet been carried out.
 
 % ============================================================
 \section{Use of AI Tools}
@@ -1048,21 +1002,14 @@ comes from two human raters grading independently, not from the AI tools being e
 
 We built and evaluated B3, a training-free, graph-guided code retriever, against four baselines
 on a real enterprise repository. RQ1 shows that moving from line-chunks to function/class units
-is the main, robust source of improvement (symbol recall $+0.14$ to $+0.20$ across two embedding
-models). RQ2 does not establish a benefit of the call graph: B3 $-$ B1f is $+0.050$ with qwen3
-and $+0.010$ with mxbai in symbol recall, with cluster-bootstrap intervals containing 0; at the
-answer level B3 and B1f are not distinguishable ($-0.069$, CI contains 0, in a run with 11
-misassigned rows; regenerated run of 2026-12-15, re-graded by two human graders:
-B3 $-$ B1f $= +0.038$, CI contains 0), and a separate human-graded sufficiency check on 24
-questions is inconclusive. RQ3 is one exploratory session with six developers: mean task time
-was 77 s lower with the tool ($p = 0.0625$; $-59.9$ to $-98.9$ s, $p = 0.125$--$0.25$, when every
-pair that could be the two blind graders is excluded; two of the six participants were in fact
-the blind graders, confirmed by HAFC's 17 December 2026 corrective letter), for a B3 + Claude
-tool on mxbai retrieval with conditions tied to tasks; answer correctness was 1.42 vs 1.25
-($p = 0.78$; with $n = 6$ no conclusion can be drawn), and effectiveness at HAFC is not
-established. For a team building an internal code-QA tool, the best-supported retrieval-level
-improvement is to index by function/class; call-graph proximity remains an option whose benefit
-is not established and should be re-measured for each embedding model.
+is the main, robust source of improvement (Section~7.1). RQ2 does not establish a benefit of
+the call graph at either the retrieval or answer level, across both runs and the
+sufficiency check (Section~7.1). RQ3's one exploratory six-developer session shows the tool
+finishing tasks faster, but cannot support a conclusion at $n=6$, with two participants also
+serving as blind graders (Section~6.8, Section~8). For a team building an internal code-QA
+tool, the best-supported retrieval-level improvement is to index by function/class; call-graph
+proximity remains an option whose benefit is not established and should be re-measured for
+each embedding model.
 
 \textbf{Future work.} Verify the degree of isolation of the run regenerated on 2026-12-15 (one
 call per prompt), stating that protocol, model versions and defect removal changed together;
