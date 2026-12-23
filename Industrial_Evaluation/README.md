@@ -24,7 +24,7 @@ ký). Các văn bản gốc, bản quét có chữ ký và con dấu nằm ở `
 
 - **Thử nghiệm trên mã nguồn của doanh nghiệp:** có — corpus HAFT-Trucking thật, 80 câu hỏi,
   5 cấu hình truy hồi (xem `Paper/Bao_cao_IT5440_5TT_...docx` và `Paper/LaTeX/main.tex`).
-- **Thực nghiệm có kịch bản trong môi trường doanh nghiệp:** có — buổi đo RQ3 (30/11/2026, 6
+- **Thực nghiệm có kịch bản trong môi trường doanh nghiệp:** có — buổi đo RQ3 (từng cặp người dùng đo ngày 25–27/11/2026, gộp dữ liệu vào thư mục kết quả ngày 30/11/2026 — xem `Confirmation/README.md`; 6
   lập trình viên) và pilot thật (16–17/12/2026, 2 người dùng, 24 lượt).
 - **Thử nghiệm có sự tham gia của người sử dụng thực tế:** có — xem `Pilot/` và `Evaluation/`.
 - **Triển khai tích hợp vào quy trình đang vận hành:** **chưa** — mới là pilot thăm dò ngắn

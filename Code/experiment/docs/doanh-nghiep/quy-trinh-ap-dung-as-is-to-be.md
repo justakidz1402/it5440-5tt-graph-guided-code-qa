@@ -36,7 +36,7 @@ khảo sát không hỏi tới, không phải phần đã hỏi mà chưa có c�
 
 Số liệu hiện có liên quan:
 - **[KS]** Khảo sát hiện trạng 3 người (14–17/12/2026, xác nhận HAFC 17/12/2026): mức khó khăn tự chấm khi gặp mã chưa quen tỷ lệ nghịch với thời gian làm việc với repo — S3 (<3 tháng) khó khăn 4/5, mất 45 phút, hỏi 3 lần; S1/S2 (>1 năm) khó khăn 2–3/5, mất 10–15 phút, hỏi 1 lần. Đây là **số tự khai** (self-report), không phải số đo, và cỡ mẫu 3 người không đại diện thống kê.
-- **[RP]** user study 30/11 (nhánh "không công cụ" = IDE + grep) — thời gian TB 300,7 s/nhiệm vụ, 5/12 lượt ghi `completed=0` (định nghĩa `completed` đang chờ giải trình). Đây là dữ liệu thăm dò, chưa dùng làm mốc AS-IS chính thức.
+- **[RP]** user study (từng cặp người dùng đo ngày 25–27/11/2026, dữ liệu gộp vào thư mục kết quả ngày 30/11/2026 — xem `Industrial_Evaluation/Confirmation/README.md`; nhánh "không công cụ" = IDE + grep) — thời gian TB 300,7 s/nhiệm vụ, 5/12 lượt ghi `completed=0` (định nghĩa `completed` đang chờ giải trình, chỉ người đã đo buổi đó xác nhận được — xem `REVIEW_RESPONSE.md`). Đây là dữ liệu thăm dò, chưa dùng làm mốc AS-IS chính thức.
 
 **Giới hạn khi gộp hai nguồn:** khảo sát (tự khai, theo khoảng) và user study (đo, theo giây) dùng đơn vị và cách thu khác nhau, không cộng gộp hay quy đổi trực tiếp; chỉ dùng cùng nhau để mô tả bối cảnh định tính.
 

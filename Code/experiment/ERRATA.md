@@ -275,3 +275,51 @@ Các mục E2, E7, E8 ghi "chờ chấm lại" là trạng thái ngày 15/12 và
   sửa/đóng gói lại (`python scripts/merge_runs.py` + thay chuỗi + `zipfile` + `validate.py` của
   skill `docx`), kiểm tra `validate.py --original` báo "All validations PASSED!" trước khi ghi đè
   tệp gốc.
+
+---
+
+## E14. Ngày đo thật của buổi đo RQ3 là 25–27/11/2026 (không phải một ngày 30/11 duy nhất); nhật ký pilot gốc được công khai
+
+- **Ngày ghi:** 23/12/2026, sau khi đọc trực tiếp `Paper/21-12-2026/Xác nhận buổi đo.pdf` (HAFC
+  ký 21/12/2026) — văn bản mới do nhóm bổ sung.
+- **Phát hiện:** toàn bộ kho (trước bản sửa này) ghi "buổi đo RQ3 diễn ra ngày 30/11/2026" như
+  một ngày duy nhất (`main.tex` §7.8, §8; `Industrial_Evaluation/README.md`,
+  `AS-IS`/`TO-BE/quy-trinh-as-is-to-be.md`; tên thư mục
+  `Code/experiment/runs/2026-11-30-80q-mxbai-human-grading-final`). Phiếu xác nhận mới cho biết
+  **ngày đo thật theo từng cặp người**: P1, P2 — 25/11/2026; P3, P4 — 26/11/2026; P5, P6 —
+  27/11/2026 (người giám sát: Nguyễn Xuân Hoàng). 30/11/2026 là ngày nhóm **gộp dữ liệu 6 buổi đo
+  vào một thư mục kết quả** (`runs/2026-11-30-...`), không phải ngày đo.
+- **Đã sửa:** `Paper/LaTeX/main.tex` (§7.1 Setup, §7.8 RQ3, §8 Threats to Validity — giữ nguyên
+  luận điểm quan trọng hơn là 2/6 người tham gia RQ3 trùng với 2 người chấm mù, chỉ sửa ngày);
+  `Industrial_Evaluation/README.md`, `AS-IS/quy-trinh-as-is-to-be.md`,
+  `TO-BE/quy-trinh-as-is-to-be.md`, `Code/experiment/docs/doanh-nghiep/quy-trinh-ap-dung-as-is-to-be.md`,
+  `Industrial_Evaluation/Confirmation/README.md` (thêm dòng cho văn bản mới).
+- **Không đổi tên thư mục `runs/2026-11-30-...`** vì đó là tên thư mục kết quả đã đóng băng/dùng
+  trong `reproduce.py`, không phải tuyên bố về ngày đo; đã ghi chú rõ ý nghĩa tên thư mục ở các
+  chỗ vừa sửa.
+- **Việc còn lại:** định nghĩa `completed=0` ở 5/12 lượt của buổi đo RQ3 này — xem `REVIEW_RESPONSE.md`,
+  vẫn cần người đã đo buổi đó xác nhận.
+
+---
+
+## E15. Công khai nhật ký pilot gốc (JSONL) + SHA-256; phát hiện ngày lệch chưa giải thích được giữa log và biên bản
+
+- **Ngày ghi:** 23/12/2026.
+- **Việc đã làm:** sao chép `docs/hafc/_chay-that/nhat-ky/pilot-chay-that.jsonl` (nội bộ, không
+  công khai — thư mục gốc `docs/` nằm trong `.gitignore`) sang
+  `Industrial_Evaluation/Pilot/pilot-nhat-ky-goc.jsonl` (công khai). Trước khi công khai: quét
+  bằng `public_scan.py` (0 phát hiện) và đọc tay toàn bộ 24 câu hỏi — không có trích đoạn mã
+  nguồn, chỉ có tên hàm/lớp đã công khai sẵn trong `Code/experiment/data/questions.json`
+  (`SystemAdminBootstrapService`, `RoleRepository`, `permission_keys`, `LoginRateLimiter`...).
+  SHA-256: `79f5dcaf1fde11800528142338e6233c0a5ec2ebcdad5658deebd884e82d9255`.
+- **Phát hiện khi đối chiếu:** biên bản hiệu quả đã ký (`bien-ban-hieu-qua.pdf`, mục 3) ghi "Thời
+  gian pilot: 16/12/2026 đến 17/12/2026" (đọc trực tiếp, chữ viết tay rõ), nhưng trường `ts` bên
+  trong chính log này ghi mốc thời gian ngày 17/12 và 18/12/2026 — **lệch 1 ngày so với biên bản,
+  chưa giải thích được**. Nội dung số liệu (24 lượt, 87,5%, 210 phút, median 25,1s, mã lượt lỗi
+  `32764fcb68c6`) khớp 100% với biên bản; chỉ riêng nhãn ngày trong log/tài liệu nội bộ bị lệch.
+  Không tự sửa `ts` trong log vì đó là dữ liệu thô; mọi mô tả ngày pilot trong kho dùng theo biên
+  bản đã ký (16–17/12/2026) — xem `docs/hafc/_chay-that/README.md` (nội bộ) và
+  `Industrial_Evaluation/Pilot/README.md` (công khai).
+- **Việc còn lại:** hỏi người điều phối pilot xem vì sao log ghi 17–18/12 trong khi biên bản ghi
+  16–17/12 — có thể đồng hồ hệ thống lúc ghi log sai, hoặc log được dựng từ khung mô phỏng
+  (`_mo-phong`) và chưa cập nhật mốc thời gian theo ngày đo thật.

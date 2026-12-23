@@ -30,3 +30,19 @@ hộ theo đúng quy định ẩn danh ban đầu.
 
 Kết quả đo được (87,5% đúng, 210 phút tiết kiệm tổng) nằm trong biên bản hiệu quả đã ký — xem
 [`../Evaluation/`](../Evaluation/).
+
+## Nhật ký gốc (công khai)
+
+[`pilot-nhat-ky-goc.jsonl`](pilot-nhat-ky-goc.jsonl) (24 lượt, 48 dòng JSON — mỗi lượt 1 dòng
+`turn` + 1 dòng `rating`) là tệp nhật ký thô, chưa chỉnh sửa, do công cụ pilot tự ghi khi hai
+người dùng U1, U2 dùng `ask.py --config B1f --claude`. Đã quét bằng `public_scan.py` (0 phát
+hiện) và đọc tay toàn bộ 24 câu hỏi trước khi công khai: không có trích đoạn mã nguồn, chỉ có
+tên hàm/lớp đã công khai sẵn trong `Code/experiment/data/questions.json`.
+
+- **SHA-256:** `79f5dcaf1fde11800528142338e6233c0a5ec2ebcdad5658deebd884e82d9255`
+- Số liệu khớp 100% với biên bản đã ký (24 lượt, 87,5% đúng, 210 phút, median 25,1s, mã lượt
+  bị đánh giá sai `32764fcb68c6`).
+- **Lưu ý còn lệch, chưa giải thích được:** trường `ts` trong tệp ghi 17/12 và 18/12/2026, trong
+  khi biên bản đã ký ghi ngày pilot là 16–17/12/2026 (mục 3). Không tự sửa `ts` vì đây là dữ liệu
+  thô; mọi mô tả ngày pilot ở nơi khác trong kho dùng theo biên bản đã ký (16–17/12). Xem
+  `Code/experiment/ERRATA.md`.

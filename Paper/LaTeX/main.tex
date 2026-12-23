@@ -486,7 +486,8 @@ the manifest of the 30 November run wrongly records qwen3, a mistake for which t
 correction note dated 2026-12-08 inside that file, leaving the recorded value unchanged;
 ERRATA.md, E5), is used only to check whether retrieval conclusions are sensitive to the
 embedding choice (Section~6.3), and also supplied the retrieval context for the six-developer
-user study, completed on 2026-11-30 before the switch and not re-run (HAFC could not schedule a
+user study (per-participant sessions on 2026-11-25--27, compiled into this run directory on
+2026-11-30), before the switch and not re-run (HAFC could not schedule a
 second session). B0 and B2 do not use vectors, so they return byte-identical results on both
 runs (0.555 and 0.565), confirming the two runs otherwise share the same code, graph, and
 question set. The dataset itself is version 1.0 of 80 questions, recorded in the dataset file as
@@ -739,7 +740,10 @@ row.
 Six HAFC developers (P1--P6) each performed four tasks (locate/behavior/trace/impact), two with
 the tool (B3, mxbai-embedding retrieval, Claude-generated answers) and two without (IDE + grep
 only), in a within-subject, counterbalanced design (group A: tool on N1/N3; group B: tool on
-N2/N4) --- 24 task runs. The session took place on 2026-11-30. Tasks were drawn from the
+N2/N4) --- 24 task runs. Data were compiled into the frozen run directory on 2026-11-30, which
+the team initially recorded as the session date; a letter signed by HAFC on 2026-12-21 instead
+dates the six per-participant sessions to 2026-11-25 (P1, P2), 2026-11-26 (P3, P4), and
+2026-11-27 (P5, P6). Tasks were drawn from the
 80-question set, and two of the six participants are the two blind graders (confirmed by HAFC's
 17 December 2026 corrective letter, item C3d) (not separable by participant code in the coded
 (pseudonymized) data).
@@ -882,10 +886,12 @@ replaced before freezing v1.0, using Claude Code subagents and HAFC review; alth
 were not used as the answer source, the people revising the set had seen pilot results, so the
 set is not fully independent of the configurations. The two blind graders had seen the
 pre-revision question set since about 24 November (35 of the 80 questions are unchanged in
-version 1.0), and blind grading and the RQ3 session took place on the same day, 30 November.
-HAFC's 17 December 2026 corrective letter (item C3f) confirms that the HAFC engineer who
-reviewed version 1.0 is one of the two blind graders / six RQ3 participants, i.e.\ not
-independent of them. The impact-question detector and call-priority variant were also built and
+version 1.0). Blind grading took place on 30 November; the RQ3 sessions themselves took place
+earlier, on 2026-11-25--27 per a letter HAFC signed on 2026-12-21 (the team had initially
+recorded 30 November, the date the six sessions' results were compiled into one run directory,
+as the session date). HAFC's 17 December 2026 corrective letter (item C3f) confirms that the
+HAFC engineer who reviewed version 1.0 is one of the two blind graders / six RQ3 participants,
+i.e.\ not independent of them --- the overlap in people, not the exact dates, is the threat. The impact-question detector and call-priority variant were also built and
 tuned on this same set.
 
 \textbf{Confidential code left the local machine.} The original no-code-leaves-the-machine
