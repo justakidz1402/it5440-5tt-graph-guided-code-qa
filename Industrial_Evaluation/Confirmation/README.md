@@ -22,3 +22,11 @@ giấy xác nhận 80 câu hỏi ký **28/11/2026**; giấy xác nhận tham gia
 Mục B9 của thư đính chính (dịch vụ AI khác ngoài Claude mà HAFC từng dùng): HAFC xác nhận có
 dùng một dịch vụ khác, nhưng **từ chối nêu tên dịch vụ và ngày vì lý do bảo mật nội bộ của
 HAFC** — đây là câu trả lời cuối cùng, không phải ô bỏ sót; nhóm không truy hỏi thêm.
+
+## Vì sao đại diện kỹ thuật HAFC ký thay cho người dùng thử (U1, U2)
+
+Giấy xác nhận tham gia (mã nguồn) mục 6 quy định mọi số liệu công bố phải ẩn danh. Theo đó, hai
+người dùng thử pilot (U1, U2 — xem [`../Pilot/`](../Pilot/)) không ký tên thật trực tiếp; đại
+diện kỹ thuật HAFC (cùng người ký biên bản hiệu quả) ký xác nhận thay, bảo đảm cả hai mã U1, U2
+ứng với hai người thật khác nhau đã tham gia. Đây là cách làm theo đúng ràng buộc ẩn danh ban
+đầu, không phải dấu hiệu chỉ có một người dùng.

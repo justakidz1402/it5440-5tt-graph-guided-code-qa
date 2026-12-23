@@ -26,6 +26,9 @@ công khai; bản tóm tắt dưới đây là công khai). Nguồn chi tiết t
 | Chưa có bộ câu hỏi độc lập với bộ dùng để phát triển | Chưa làm | — | **Chưa** (liệt kê ở Future Work, `Paper/LaTeX/main.tex` §11) |
 | Đường dẫn báo cáo tiểu luận và slide | | `Paper/Bao_cao_IT5440_5TT_Truy_hoi_dan_huong_boi_do_thi_goi_ham.docx`; `Presentation/BaoCaoBaoVeCuoiKy_v2.pdf` | |
 | Đường dẫn bảng giải trình và đề xuất nghiên cứu | | Tệp này; `Research/Research_Blueprint.md` | |
+| (Góp ý 20/12) Kho công khai lộ trích đoạn mã HAFC qua `answers.jsonl`/phiếu chấm | Xoá 30 tệp khỏi toàn bộ lịch sử Git (`git filter-repo`), thêm `.gitignore`, giữ bản riêng ngoài kho | `Code/experiment/ERRATA.md` mục E11; `.gitignore` | **Xong** (còn 2 việc nhỏ hơn cần nhóm quyết định, xem E11) |
+| (Góp ý 20/12) Hai giấy đồng ý U1/U2 cùng họ tên, chữ ký giống đại diện kỹ thuật ký biên bản | Giải thích: theo mục 6 "Giấy xác nhận tham gia" (ẩn danh bắt buộc), đại diện kỹ thuật HAFC ký thay cho cả hai người dùng thử thật (U1 ≠ U2), không phải chỉ có một người | `Industrial_Evaluation/Pilot/README.md`, `Industrial_Evaluation/Confirmation/README.md` | **Xong** |
+| (Góp ý 20/12) main.tex dùng `\citep` thiếu `natbib`, bài báo dài 20 trang, slide còn placeholder, κ giảm 0,93→0,73 giữa hai lượt, v.v. | Chưa làm | — | **Chưa** — xem `docs/report/GopY_Nhom5TT_GraphGuided_CodeQA.docx` |
 
 ## Việc còn chờ người thật (không thể máy hoàn tất)
 
@@ -34,3 +37,6 @@ công khai; bản tóm tắt dưới đây là công khai). Nguồn chi tiết t
   được qua đại diện kỹ thuật HAFC.
 - Tên dịch vụ AI khác ngoài Claude mà HAFC có dùng (mục B9 của thư đính chính) — HAFC đã trả lời
   nhưng từ chối nêu tên vì lý do bảo mật nội bộ; coi là đã khép, không phải việc còn thiếu.
+- Quyết định có ẩn trường `answer` (đáp án vàng) trong `data/questions.json` và đường dẫn tệp
+  thật trong `retrieval.jsonl`/`linkage.jsonl` hay không (xem `Code/experiment/ERRATA.md` E11) —
+  quyết định phạm vi công khai, chỉ nhóm mới quyết được.
