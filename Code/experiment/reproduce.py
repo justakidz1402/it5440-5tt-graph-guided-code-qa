@@ -118,6 +118,11 @@ def check_kappa(work: Path, frozen: Path) -> tuple[str, str]:
     stored_path = frozen / "grading_report.json"
     if not stored_path.exists() or not (frozen / "grading_key.json").exists():
         return "SKIP", "no grading_report.json / grading_key.json in the run"
+    sheet_names = ("grading_sheet.csv", "grader_1.csv", "grader_1_result.csv",
+                   "grader_2.csv", "grader_2_result.csv")
+    if not any((frozen / n).exists() for n in sheet_names):
+        return "SKIP", ("no grading sheet in the run (removed for HAFC confidentiality, "
+                         "see ERRATA.md E11; a private copy is kept outside this repo)")
     stored = json.loads(stored_path.read_text(encoding="utf-8"))
     with contextlib.redirect_stdout(io.StringIO()):
         new = run.cmd_kappa(require_final=True)
@@ -132,6 +137,9 @@ def check_report(work: Path, frozen: Path) -> list[tuple[str, str, str]]:
     stored_path = frozen / "REPORT.md"
     if not stored_path.exists():
         return [("report", "SKIP", "no REPORT.md in the run")]
+    if not (frozen / "answers.jsonl").exists():
+        return [("report", "SKIP", "no answers.jsonl in the run (removed for HAFC "
+                 "confidentiality, see ERRATA.md E11; a private copy is kept outside this repo)")]
     with contextlib.redirect_stdout(io.StringIO()):
         report.main()
     new = _sections(strip_declared_later((work / "REPORT.md").read_text(encoding="utf-8")))
@@ -168,6 +176,9 @@ def check_linkage(work: Path, frozen: Path) -> tuple[str, str]:
     if not C.GRAPH_PATH.exists() or not C.CORPUS_DIR.exists():
         return "SKIP", (f"corpus/graph not found ({C.GRAPH_PATH}); the HAFC corpus is proprietary "
                         "and not shipped - set EXP_CORPUS_DIR to a copy of the pinned corpus to run it")
+    if not (frozen / "answers.jsonl").exists():
+        return "SKIP", ("no answers.jsonl in the run (removed for HAFC confidentiality, "
+                         "see ERRATA.md E11; a private copy is kept outside this repo)")
     import linkcheck
     rep = linkcheck.check(work)
     if not rep["ok"]:

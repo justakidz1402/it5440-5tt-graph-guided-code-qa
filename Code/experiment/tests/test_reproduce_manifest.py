@@ -28,7 +28,7 @@ def test_other_header_lines_still_compared():
         reproduce._sections(reproduce.strip_declared_later(changed))
 
 
-@pytest.mark.skipif(not (RUN / "manifest.json").exists(), reason="frozen run not present")
+@pytest.mark.skipif(not (RUN / "answers.jsonl").exists(), reason="answers.jsonl removed for HAFC confidentiality, see ERRATA.md E11 - this run can no longer FAIL via the report check")
 def test_real_run_passes_with_declared_models_and_fails_on_tamper(tmp_path):
     base = [r for r in reproduce.verify(RUN) if r[1] == "FAIL"]
     assert base == []
@@ -84,7 +84,7 @@ def test_marker_is_visible_and_line_endings_are_normalised():
     assert "embedding: qwen3-embedding:0.6b" in out
 
 
-@pytest.mark.skipif(not (RUN / "manifest.json").exists(), reason="frozen run not present")
+@pytest.mark.skipif(not (RUN / "answers.jsonl").exists(), reason="answers.jsonl removed for HAFC confidentiality, see ERRATA.md E11 - this run can no longer FAIL via the report check")
 def test_real_run_fails_when_embedding_name_in_manifest_is_changed(tmp_path):
     copy = tmp_path / RUN.name
     shutil.copytree(RUN, copy)

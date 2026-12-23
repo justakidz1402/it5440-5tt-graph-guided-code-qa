@@ -37,6 +37,15 @@ python reproduce.py runs/2026-12-15-regen-isolated
 `reproduce.py` sao chép thư mục lượt chạy sang một thư mục tạm và chạy mọi bước trên bản sao đó
 (không bao giờ ghi đè dữ liệu đã đóng băng), rồi kiểm 4 nhóm:
 
+> **Giới hạn công khai (23/12/2026, xem `Code/experiment/ERRATA.md` mục E11):** `answers.jsonl`
+> và các phiếu chấm (`grader_*.csv`, `grading_sheet.csv`, `sufficiency/reviewer_*.csv`) của mọi
+> lượt chứa trích đoạn mã nguồn HAFC nguyên văn (tên hàm/lớp, logic, thông điệp lỗi trong câu trả
+> lời) nên đã bị gỡ khỏi repo công khai và khỏi lịch sử Git. Ba mục kiểm bên dưới (**kappa**,
+> **report**, **linkcheck**) tự **SKIP** vì thiếu các tệp này trên repo công khai; bản riêng (có
+> `answers.jsonl`/phiếu chấm thật) được nhóm giữ ngoài repo để tự kiểm nội bộ. Các số đã công bố
+> trong `REPORT.md`/bài báo không đổi — đây là giới hạn của bản *công khai*, không phải bằng
+> chứng là số liệu sai.
+
 1. **kappa** — tính lại Cohen's kappa có trọng số từ `grader_*_result.csv` + `grading_key.json`,
    so với `grading_report.json` đã lưu.
 2. **report** — dựng lại `REPORT.md` từ dữ liệu thô, so từng mục với `REPORT.md` đã lưu.

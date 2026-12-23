@@ -34,3 +34,22 @@ Code/graphify/ollama/*.exe
 /GHI_CHU_TONG_HOP.md
 /Presentation/HUONG_DAN_LAM_SLIDE_CUOI.md
 /Presentation/figures/
+
+# Generated answers/grading sheets quote real HAFC code (function bodies, error codes,
+# file paths with business logic) — never commit these, even for a new run id.
+# Purged from history 23/12/2026 (see Code/experiment/ERRATA.md); private copies live
+# outside this repo. See docs/report/GopY_Nhom5TT_GraphGuided_CodeQA.docx mục 3.1.
+Code/experiment/runs/*/answers.jsonl
+Code/experiment/runs/*/work/answers_raw.jsonl
+Code/experiment/runs/*/work/judge_rows_replaced.jsonl
+Code/experiment/runs/*/grader_*.csv
+Code/experiment/runs/*/grader_*_result.csv
+Code/experiment/runs/*/regrade/grader_*.csv
+Code/experiment/runs/*/grading_sheet.csv
+Code/experiment/runs/*/sufficiency/reviewer_*.csv
+Code/experiment/runs/*/sufficiency/reviewer_*_contexts.md
+Code/experiment/runs/*/sufficiency/reviewer_*_result.csv
+/Code/experiment/results/answers.jsonl
+/Code/experiment/results/grader_*.csv
+/Code/experiment/results/grader_*_result.csv
+/Code/experiment/results/grading_sheet.csv
