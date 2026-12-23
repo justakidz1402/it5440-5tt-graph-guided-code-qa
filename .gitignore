@@ -42,6 +42,9 @@ Code/graphify/ollama/*.exe
 Code/experiment/runs/*/answers.jsonl
 Code/experiment/runs/*/work/answers_raw.jsonl
 Code/experiment/runs/*/work/judge_rows_replaced.jsonl
+Code/experiment/runs/*/work/judge_raw.jsonl
+Code/experiment/runs/*/work/judge_raw.jsonl.bak-*
+Code/experiment/runs/*/work/judge_key.json
 Code/experiment/runs/*/grader_*.csv
 Code/experiment/runs/*/grader_*_result.csv
 Code/experiment/runs/*/regrade/grader_*.csv
