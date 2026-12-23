@@ -12,10 +12,10 @@
 \usepackage{enumitem}
 \usepackage{xcolor}
 \usepackage{natbib}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning}
 
 \hypersetup{colorlinks=true, linkcolor=blue, citecolor=blue, urlcolor=blue}
-
-\newcommand{\todofig}[1]{\par\noindent\fbox{\parbox{0.95\linewidth}{\small\textit{[Figure placeholder --- #1. Insert from \texttt{Presentation/figures/} or regenerate from \texttt{Code/experiment/}; not auto-filled by this conversion.]}}}\par}
 
 \title{\textbf{Evidence Granularity and Graph Proximity in Repository-Level Code QA: An Industrial Case Study}\\[4pt]
 \large A graph-guided retrieval study on an enterprise fleet-tracking codebase (HAFT-Trucking)}
@@ -33,50 +33,35 @@
 \end{center}
 
 \begin{abstract}
-Developers new to a part of an enterprise codebase spend significant time locating the right
-functions before they can answer a question or assess the impact of a change. We build a
+Developers new to part of an enterprise codebase spend significant time locating the right
+functions before they can answer a question or assess a change's impact. We build a
 training-free code-QA retriever (configuration B3) that picks seed functions by vector
 similarity, expands two hops over a call-and-reference graph, and re-ranks candidates by a
 combined similarity/proximity score. We evaluate it on HAFT-Trucking, a real fleet-GPS tracking
-system (151 Python/TypeScript files, $\sim$27{,}000 lines) owned by HAFC, using 80 questions,
-five retrieval configurations, and a fixed 3{,}000-token context budget.
+system owned by HAFC (151 files, $\sim$27{,}000 lines), using 80 questions, five retrieval
+configurations (B0 BM25, B1 dense chunks, B1f dense function/class units, B2 unmodified
+keyword+graph baseline, B3 proposed), and a fixed 3{,}000-token context budget.
 
-\textbf{RQ1 (evidence unit).} Switching from 40-line chunks to function/class units raises
-symbol recall by 0.140 (95\% CI [0.086, 0.200]), significant after Holm correction and
-reproduced with a second embedding model; at the answer level the difference is $+0.163$ but
-Holm $p = 0.070$, not significant after correction in the main run; in the run regenerated on
-2026-12-15 it is $+0.181$ (95\% CI [0.088, 0.288], Holm $p = 0.002$), significant, but that run
-changed protocol, model versions and 11 rows at once, so the cause cannot be isolated.
+\textbf{RQ1 (evidence unit).} Switching from 40-line chunks to function/class units (B1
+$\to$ B1f) raises symbol recall by 0.140 (95\% CI [0.086, 0.200]), significant and reproduced
+with a second embedding model; the answer-level gain is not significant in the main run but is
+in a later regenerated run that changed several factors at once, so the cause there cannot be
+isolated. This is the study's most robust result.
 
-\textbf{RQ2 (added value of the graph).} Holding the unit and embedding model fixed, adding the
-call graph raises symbol recall by 0.050 (95\% CI [0.011, 0.091], Holm $p = 0.026$) with
-qwen3-embedding, but only 0.010 and not significant with mxbai-embed-large. Under cluster
-bootstrap over questions sharing gold symbols, the main run's CI $[-0.024, 0.085]$ contains 0.
-The sentence-paired interval does exclude 0, but the rule does not say which interval applies,
-so we take the conservative reading that RQ2 is not accepted. At the answer level, the two-rater
-mean-score difference B3 $-$ B1f is $-0.069$ (95\% CI $[-0.219, 0.075]$, Holm $p = 0.267$), so
-the two are not distinguishable; this run contains 11 misassigned answer rows (Section~8), and
-the answers were regenerated on 2026-12-15 and blindly re-graded by two human graders
-(regenerated run: weighted $\kappa = 0.727$, B3 $-$ B1f $= +0.038$, 95\% CI $[-0.050, 0.113]$).
-A separate human-graded sufficiency check on 48 contexts (24 questions) gives a
-sufficient-context rate of 66.7\% for B3 vs.\ 50.0\% for B1f (exact McNemar $p = 0.22$) and a
-mean point-score difference of $+0.118$ (95\% CI [0.008, 0.241], Wilcoxon $p = 0.058$). These
-tests lie near the significance boundary, $n = 24$, and no multiplicity correction was applied,
-so we draw no conclusion about B3 versus B1f.
+\textbf{RQ2 (added value of the graph).} Holding unit and embedding fixed, adding the call
+graph (B1f $\to$ B3) raises symbol recall with one embedding model but not significantly with a
+second; a cluster-bootstrap check does not exclude zero. At the answer level B3 and B1f are
+statistically indistinguishable across two independently graded runs, and a stricter
+human-graded context-sufficiency check sits near the significance boundary ($n=24$). We draw no
+conclusion that the graph improves answers over function/class units alone.
 
-\textbf{RQ3 (work support).} An exploratory single-session study with six developers measured a
-mean task time 77 seconds lower with the tool ($p = 0.0625$, $n = 6$); when every pair of
-participants who could be the two blind graders is excluded, the difference ranges from
-$-59.9$ to $-98.9$ seconds ($p = 0.125$--$0.25$), with answer correctness 1.42 vs 1.25
-($p = 0.78$; with $n = 6$ no conclusion can be drawn). The tool evaluated is B3 with Claude on
-mxbai retrieval, conditions were tied to tasks by group, two of the six participants were also
-the blind graders (confirmed by HAFC's 17 December 2026 corrective letter, item C3d), and the
-tasks were drawn from the 80-question set; this is an exploratory signal, not evidence of
-effectiveness.
+\textbf{RQ3 (work support).} An exploratory six-developer study found tasks faster with the
+tool, but two participants also served as blind graders elsewhere in the study and $n=6$ allows
+no conclusion. This is a signal, not evidence of effectiveness.
 
 The main contribution is a controlled, industrial-setting evaluation that isolates
-evidence-unit granularity from graph proximity and reports the resulting mixed evidence in
-full, instead of only the positive comparisons.
+evidence-unit granularity from graph proximity and reports the full, mixed evidence rather than
+only the positive comparisons.
 
 \vspace{6pt}
 \noindent\textbf{Keywords:} repository-level code QA, retrieval-augmented generation, call
@@ -397,7 +382,34 @@ is explicitly not used for the B0--B3 evaluation or the kappa computed in this p
 The pipeline (Fig.~1) has six steps: freeze the repository at one commit; build the call graph
 with Graphify from the AST; split the code into evidence units; embed each unit; retrieve and
 rank units per configuration; pack units into the 3{,}000-token budget and generate an answer.
-\todofig{six-step pipeline diagram (freeze $\to$ graph $\to$ split $\to$ embed $\to$ rank $\to$ pack+generate)}
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[
+  node distance=6mm,
+  box/.style={draw, rounded corners, align=center, minimum height=9mm, minimum width=19mm,
+              font=\small, fill=gray!8},
+  arr/.style={-{Latex[length=2mm]}, thick}
+]
+\node[box] (freeze) {Freeze\\repo @ commit};
+\node[box, right=of freeze] (graph) {Build call\\graph (Graphify)};
+\node[box, right=of graph] (split) {Split into\\evidence units};
+\node[box, below=10mm of split] (embed) {Embed\\each unit};
+\node[box, left=of embed] (rank) {Retrieve +\\rank (B0--B3)};
+\node[box, left=of rank] (pack) {Pack into\\token budget};
+\node[box, below=10mm of pack] (gen) {Generate\\answer};
+\draw[arr] (freeze) -- (graph);
+\draw[arr] (graph) -- (split);
+\draw[arr] (split) -- (embed);
+\draw[arr] (embed) -- (rank);
+\draw[arr] (rank) -- (pack);
+\draw[arr] (pack) -- (gen);
+\end{tikzpicture}
+\caption{The six-step evaluation pipeline, left to right then wrapping: freeze the repository,
+build the call graph, split into evidence units, embed, retrieve/rank per configuration, pack
+and generate.}
+\label{fig:pipeline}
+\end{figure}
 
 Two unit types are used: 40-line chunks with 10-line overlap (936 chunks), and function/class
 units taken from Graphify's AST boundaries, using Python's \texttt{ast} module for exact spans
@@ -688,48 +700,50 @@ not removed from the means below.
 
 \begin{table}[h]
 \centering
-\caption{Two-rater blind-grading mean score, 80 questions $\times$ 2 raters per configuration.}
+\caption{Two-rater blind-grading mean score, 80 questions $\times$ 2 raters per configuration
+(regenerated run, 2026-12-15, one \texttt{claude -p} call per row, $\kappa = 0.727$; see
+footnote for the earlier main run).}
 \label{tab:tab6}
-\begin{tabular}{@{}lrlr@{}}
+\begin{tabular}{@{}lr@{}}
 \toprule
-\textbf{Config} & \textbf{Mean score (0--2)} & \textbf{95\% CI} & \textbf{\% of max} \\
+\textbf{Config} & \textbf{Mean score (0--2)} \\
 \midrule
-B0  & 1.475 & [1.300, 1.631] & 73.8\% \\
-B1  & 1.563 & [1.413, 1.694] & 78.1\% \\
-B1f & 1.725 & [1.594, 1.838] & 86.3\% \\
-B2  & 1.331 & [1.156, 1.506] & 66.6\% \\
-B3  & 1.656 & [1.488, 1.806] & 82.8\% \\
+B0  & 1.369 \\
+B1  & 1.431 \\
+B1f & 1.613 \\
+B2  & 1.113 \\
+B3  & 1.650 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\noindent\textit{Main run of 2026-12-05, containing 11 misassigned rows; regenerated run of 15
-Dec 2026 (\texttt{claude -p}, one call per row; retrieval contexts kept from 5 Dec), human means
-B0 1.369, B1 1.431, B1f 1.613, B2 1.113, B3 1.650 (80 questions per configuration, two graders,
-$\kappa = 0.727$).}
+\noindent\textit{Main run of 2026-12-05 (11 misassigned rows; weighted $\kappa = 0.933$), human
+means B0 1.475, B1 1.563, B1f 1.725, B2 1.331, B3 1.656 (Appendix~\ref{app:0512table} has the
+full table with confidence intervals). The two runs differ in protocol (isolated
+\texttt{claude -p} calls vs.\ the original batch), Claude model version, and the misassignment
+fix, changed simultaneously, so the regenerated run cannot isolate which change moved a number.}
 
-Mean human scores in the main run are B1f 1.725, B3 1.656, B1 1.563, B0 1.475 and B2 1.331
-(Table~\ref{tab:tab6}). After Holm correction neither secondary comparison reaches significance:
-B1f vs.\ B1 (RQ1 at the answer level) is $+0.163$ (95\% CI [0.019, 0.313], Holm $p = 0.070$), and
-B3 vs.\ B1f (RQ2 at the answer level) is $-0.069$ (95\% CI $[-0.219, 0.075]$, Holm $p = 0.267$),
-so B3 and B1f are not distinguishable. This run contains 11 misassigned rows (8 for B3), so we
-claim no order between B1f and B3. As a one-directional sensitivity analysis on the same
-questions, excluding the 7 B3 rows identified in the review gives B3 $-$ B1f $= +0.089$, and
-excluding an eighth, found later, gives $+0.104$; these are not results. The earlier mxbai run
-(30 November, 2 misassigned rows) has human means B3 1.781 and B1f 1.725 (difference 0.056;
-95\% CI $[-0.025, 0.131]$, Holm $p = 0.17$), also not distinguishable. Regenerated run
-(2026-12-15; protocol and model versions differ from the main run), re-graded by two blind human
-graders on 424 rows (400 new plus 24 decoys; weighted $\kappa = 0.727$, lower than the main
-run's 0.933; on the decoys, $\kappa$ between new and old scores is 0.55--0.82): B0 1.369, B1
-1.431, B1f 1.613, B2 1.113, B3 1.650; B1f $-$ B1 $= +0.181$ (95\% CI [0.088, 0.288], Holm
-$p = 0.002$), significant; B3 $-$ B1f $= +0.038$ (95\% CI $[-0.050, 0.113]$, Holm $p = 0.189$),
-not distinguishable. Human and Claude-Opus scores correlate at Spearman $\rho = 0.89$ across all
-400 answers. In short, in the main run we find no evidence that either retrieval advantage
-(B1f over B1, or B3 over B1f) survives into significantly better answers; in the regenerated run
-the B1f advantage over B1 does, while B3 over B1f still does not. Because the regenerated run
-changed three factors at once, we report both runs and do not replace the main run. A possible
-explanation, which we did not test, is that the answering model compensates for the smaller
-retrieval gap between B1f and B3; the sufficiency check above is inconclusive on this point.
+The regenerated run (Table~\ref{tab:tab6}) is re-graded by two blind human graders on 424 rows
+(400 new plus 24 decoys; weighted $\kappa = 0.727$ over all 424 rows, or $\kappa = 0.734$ over
+the 400 real questions alone, both lower than the main run's 0.933; on the decoys, $\kappa$
+between new and old scores is 0.55--0.82). At the answer level, B1f $-$ B1
+(RQ1) is $+0.181$ (95\% CI [0.088, 0.288], Holm $p = 0.002$), significant; B3 $-$ B1f (RQ2) is
+$+0.038$ (95\% CI $[-0.050, 0.113]$, Holm $p = 0.189$), not distinguishable. In the main run
+(footnote above, $\kappa = 0.933$ before the misassignment fix) neither comparison reached
+significance after Holm correction: B1f $-$ B1 was $+0.163$ (Holm $p = 0.070$) and B3 $-$ B1f
+was $-0.069$ (Holm $p = 0.267$). As a one-directional sensitivity analysis on the main run,
+excluding the 7--8 B3 rows identified as misassigned moves B3 $-$ B1f to $+0.089$--$+0.104$;
+these are not results. The earlier mxbai run (30 November, 2 misassigned rows) has human means
+B3 1.781 and B1f 1.725 (difference 0.056; Holm $p = 0.17$), also not distinguishable. Human and
+Claude-Opus scores correlate at Spearman $\rho = 0.89$ across the main run's 400 answers.
+
+In short: the B1f advantage over B1 (RQ1) reaches significance in the regenerated run but not
+in the main run, and because protocol, model version, and the misassignment fix all changed at
+once between the two runs, we cannot say which of these moved it; it remains the study's most
+consistent finding in direction. The B3 advantage over B1f (RQ2) is not distinguishable from
+zero in either run. A possible explanation, which we did not test, is that the answering model
+compensates for the smaller retrieval gap between B1f and B3; the sufficiency check above is
+inconclusive on this point.
 
 \textbf{Judge agreement and published evidence.} The Claude Opus score matched the first rater
 on 91.8\% of the 400 rows (367/400) and the second on 90.0\% (360/400). Published work on
@@ -1064,6 +1078,31 @@ real-task trial at HAFC beyond the short exploratory pilot already carried out (
 2026) is also still needed.
 
 % ============================================================
+\appendix
+\section{Main-run (2026-12-05) blind-grading table with confidence intervals}
+\label{app:0512table}
+
+Full version of the main run's table referenced as a footnote to Table~\ref{tab:tab6} in
+Section~6.7 (``Answer quality and two-rater blind grading''), kept here for completeness since
+the regenerated run of 2026-12-15 is now the primary table in the main text.
+
+\begin{table}[h]
+\centering
+\caption{Two-rater blind-grading mean score, main run (2026-12-05), 80 questions $\times$ 2
+raters per configuration, weighted $\kappa = 0.933$ (11 misassigned rows, see Section~8).}
+\begin{tabular}{@{}lrlr@{}}
+\toprule
+\textbf{Config} & \textbf{Mean score (0--2)} & \textbf{95\% CI} & \textbf{\% of max} \\
+\midrule
+B0  & 1.475 & [1.300, 1.631] & 73.8\% \\
+B1  & 1.563 & [1.413, 1.694] & 78.1\% \\
+B1f & 1.725 & [1.594, 1.838] & 86.3\% \\
+B2  & 1.331 & [1.156, 1.506] & 66.6\% \\
+B3  & 1.656 & [1.488, 1.806] & 82.8\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
 \bibliographystyle{plain}
 \bibliography{references}
 
