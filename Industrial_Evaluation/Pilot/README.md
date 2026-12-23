@@ -42,7 +42,8 @@ tên hàm/lớp đã công khai sẵn trong `Code/experiment/data/questions.json
 - **SHA-256:** `79f5dcaf1fde11800528142338e6233c0a5ec2ebcdad5658deebd884e82d9255`
 - Số liệu khớp 100% với biên bản đã ký (24 lượt, 87,5% đúng, 210 phút, median 25,1s, mã lượt
   bị đánh giá sai `32764fcb68c6`).
-- **Lưu ý còn lệch, chưa giải thích được:** trường `ts` trong tệp ghi 17/12 và 18/12/2026, trong
-  khi biên bản đã ký ghi ngày pilot là 16–17/12/2026 (mục 3). Không tự sửa `ts` vì đây là dữ liệu
-  thô; mọi mô tả ngày pilot ở nơi khác trong kho dùng theo biên bản đã ký (16–17/12). Xem
-  `Code/experiment/ERRATA.md`.
+- **Đính chính 23/12/2026 — ngày trong log sai, không phải ngày trên biên bản:** trường `ts`
+  trong tệp ghi 17/12 và 18/12/2026; nhóm xác nhận đây là **lỗi của log** (lệch 1 ngày so với
+  thực tế) — ngày pilot thật, đúng theo biên bản đã ký (mục 3), là **16–17/12/2026**. Không sửa
+  lại giá trị `ts` trong tệp log (giữ nguyên dữ liệu thô đã công khai với SHA-256 ở trên); mọi
+  mô tả ngày pilot ở nơi khác trong kho dùng 16–17/12/2026. Xem `Code/experiment/ERRATA.md` E15.

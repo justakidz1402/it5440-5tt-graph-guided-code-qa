@@ -302,7 +302,7 @@ Các mục E2, E7, E8 ghi "chờ chấm lại" là trạng thái ngày 15/12 và
 
 ---
 
-## E15. Công khai nhật ký pilot gốc (JSONL) + SHA-256; phát hiện ngày lệch chưa giải thích được giữa log và biên bản
+## E15. Công khai nhật ký pilot gốc (JSONL) + SHA-256; phát hiện và sửa ngày lệch giữa log và biên bản
 
 - **Ngày ghi:** 23/12/2026.
 - **Việc đã làm:** sao chép `docs/hafc/_chay-that/nhat-ky/pilot-chay-that.jsonl` (nội bộ, không
@@ -314,15 +314,15 @@ Các mục E2, E7, E8 ghi "chờ chấm lại" là trạng thái ngày 15/12 và
   SHA-256: `79f5dcaf1fde11800528142338e6233c0a5ec2ebcdad5658deebd884e82d9255`.
 - **Phát hiện khi đối chiếu:** biên bản hiệu quả đã ký (`bien-ban-hieu-qua.pdf`, mục 3) ghi "Thời
   gian pilot: 16/12/2026 đến 17/12/2026" (đọc trực tiếp, chữ viết tay rõ), nhưng trường `ts` bên
-  trong chính log này ghi mốc thời gian ngày 17/12 và 18/12/2026 — **lệch 1 ngày so với biên bản,
-  chưa giải thích được**. Nội dung số liệu (24 lượt, 87,5%, 210 phút, median 25,1s, mã lượt lỗi
-  `32764fcb68c6`) khớp 100% với biên bản; chỉ riêng nhãn ngày trong log/tài liệu nội bộ bị lệch.
-  Không tự sửa `ts` trong log vì đó là dữ liệu thô; mọi mô tả ngày pilot trong kho dùng theo biên
-  bản đã ký (16–17/12/2026) — xem `docs/hafc/_chay-that/README.md` (nội bộ) và
+  trong chính log này ghi mốc thời gian ngày 17/12 và 18/12/2026 — lệch 1 ngày so với biên bản.
+  Nội dung số liệu (24 lượt, 87,5%, 210 phút, median 25,1s, mã lượt lỗi `32764fcb68c6`) khớp 100%
+  với biên bản; chỉ riêng nhãn ngày trong log bị lệch.
+- **Nhóm xác nhận (23/12/2026): log sai, ngày thật là 16–17/12/2026** (theo biên bản đã ký). Có
+  thể là mốc thời gian còn sót lại từ lúc tệp này được dựng từ khung mô phỏng (`_mo-phong`),
+  chưa cập nhật theo ngày đo thật. Không sửa lại `ts` trong log gốc (giữ nguyên dữ liệu thô đã
+  công khai cùng SHA-256 ở trên); mọi mô tả ngày pilot trong kho dùng theo biên bản đã ký
+  (16–17/12/2026) — xem `docs/hafc/_chay-that/README.md` (nội bộ) và
   `Industrial_Evaluation/Pilot/README.md` (công khai).
-- **Việc còn lại:** hỏi người điều phối pilot xem vì sao log ghi 17–18/12 trong khi biên bản ghi
-  16–17/12 — có thể đồng hồ hệ thống lúc ghi log sai, hoặc log được dựng từ khung mô phỏng
-  (`_mo-phong`) và chưa cập nhật mốc thời gian theo ngày đo thật.
 
 ---
 
