@@ -108,7 +108,7 @@ cả buổi chỉ dùng nhánh cục bộ và ghi rõ vào phiếu.
 | run_id tham chiếu | `2026-12-05-80q-qwen3-claude` / ___ | lượt chính |
 | Embedding | `qwen3-embedding:0.6b` / ___ | `EXP_EMBED_MODEL` |
 | Graph hash | ___ (lượt chính: `fadf82debc9673d4`) | `python -c "import linkcheck, config as C; print(linkcheck.file_hash(C.GRAPH_PATH))"` |
-| Cấu hình | B3 | `--config` |
+| Cấu hình | B1f (pilot thật tại HAFC dùng cấu hình này, xem `Industrial_Evaluation/Pilot/README.md`; B3 chỉ là ví dụ mẫu) | `--config` |
 | Nhánh / mô hình trả lời | ☐ cục bộ: ___ ☐ Claude: ___ | `EXP_CHAT_MODEL` / `EXP_CLAUDE_MODEL` |
 | Văn bản đồng ý Claude (nếu dùng) | số/ngày: ___ | |
 

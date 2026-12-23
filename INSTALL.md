@@ -47,7 +47,7 @@ Biến môi trường chính (xem `Code/experiment/config.py` để biết đầ
 
 | Biến | Ý nghĩa | Mặc định |
 |---|---|---|
-| `EXP_CORPUS_DIR` | Thư mục mã nguồn cần truy hồi | `corpus/haft` (không có trong bản public — dùng `examples/oss-demo/corpus` để thử) |
+| `EXP_CORPUS_DIR` | Thư mục mã nguồn cần truy hồi | `corpus/code` (không có trong bản public — dùng `examples/oss-demo/corpus` để thử) |
 | `EXP_EMBED_MODEL` | Model embedding Ollama | `qwen3-embedding:0.6b` |
 | `EXP_CHAT_MODEL` | Model sinh câu trả lời cục bộ | `qwen2.5-coder:3b` |
 | `OLLAMA_HOST` | Địa chỉ Ollama server | `http://localhost:11434` |

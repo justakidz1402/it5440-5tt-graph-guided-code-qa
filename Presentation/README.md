@@ -6,9 +6,9 @@ hoàn thành (khảo sát 3 người tự điền, HAFC xác nhận 17/12/2026; 
 biên bản đã ký), theo `docs/report/GopY_Nhom5TT_GraphGuided_CodeQA.docx` mục 3.4. Các ô
 `{{khóa}}` đã được `fill_placeholders.py` điền từ trước trong bản v2 (slide 1 của chính file đã
 ghi rõ điều này) — không còn ô placeholder nào trong `v3.pptx`, đã kiểm bằng
-`scripts/slide_text.py` (không khớp `{{`, `TODO`, `XXXX`). **Chưa xuất được PDF của `v3`**: máy
-dùng để sửa không có LibreOffice/PowerPoint cài sẵn để chạy `soffice --convert-to pdf`; cần mở
-`v3.pptx` bằng PowerPoint thật và xuất lại `BaoCaoBaoVeCuoiKy_v3.pdf` trước khi nộp.
+`scripts/slide_text.py` (không khớp `{{`, `TODO`, `XXXX`). `BaoCaoBaoVeCuoiKy_v3.pdf` đã được xuất
+(bằng PowerPoint thật, máy sửa `.pptx` không có LibreOffice/PowerPoint để tự xuất) — vẫn nên mở
+lại và liếc qua slide 1, 16, 17, 19 một lần trước khi nộp để chắc không bị tràn chữ.
 
 `BaoCaoDot2.pdf`, `BaoCaoDot3.pdf`, `BaoCaoDot4.pdf` là slide đã trình bày tại
 các mốc tiến độ trước đó (giữ lại làm bằng chứng đã báo cáo). Số liệu trong đó
