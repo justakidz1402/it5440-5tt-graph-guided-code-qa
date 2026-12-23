@@ -6,8 +6,8 @@ Xác nhận phân công: `Paper/14-12-2026/Phieu_xac_nhan_phan_cong_5TT.pdf` (7/
 | Thành viên | Vai trò chính | Sản phẩm / mã nguồn liên quan |
 |---|---|---|
 | Nguyễn Xuân Hoàng | Xây dựng công cụ tính độ đồng thuận giữa hai người chấm (kappa); điều phối khảo sát hiện trạng | `Code/experiment/analysis.py` (kappa, bootstrap, kiểm định ghép cặp); `Industrial_Evaluation/Survey/` |
-| Trịnh Công Vinh | Thiết kế và lập kế hoạch phần phân tích dữ liệu từ người thật (user study) | `Code/experiment/analysis.py` (phần user study); `Industrial_Evaluation/Evaluation/` |
-| Nguyễn Đăng Anh Đức | Xây dựng công cụ phân tích khảo sát người dùng (RQ3) | dữ liệu và báo cáo RQ3 trong `Code/experiment/runs/2026-11-30-80q-mxbai-human-grading-final/` |
+| Trịnh Công Vinh | Thiết kế phương pháp đo (RQ3): kịch bản nhiệm vụ, tiêu chí đo thời gian/độ đúng cho buổi đo người dùng | `Industrial_Evaluation/Survey/` (As-Is), thiết kế phương pháp RQ3 trong `Paper/LaTeX/main.tex` §6.8 |
+| Nguyễn Đăng Anh Đức | Xây dựng công cụ phân tích khảo sát người dùng (RQ3): cặp đôi dữ liệu, tính thống kê | `Code/experiment/analysis.py` (hàm phân tích user study) |
 | Trần Đình Anh | Nối các phần của dự án thành một quy trình chạy được; đưa mã lên repo chung | `Code/experiment/run.py`, `Code/experiment/make_claude_report.py`; thiết lập repo GitHub |
 | Bùi Trung Hiếu | Dựng môi trường chạy, kiểm thử và kiểm tra chất lượng mã | `Code/experiment/tests/`, `Code/experiment/pytest.ini`, `Code/experiment/check_consistency.py` |
 | Tạ Đức Tiến | Soạn câu hỏi và đáp án phần backend (80-question dataset) | `Code/experiment/data/questions.json` (phần backend: auth, iam, eupfin, operations) |
@@ -25,6 +25,16 @@ Xác nhận phân công: `Paper/14-12-2026/Phieu_xac_nhan_phan_cong_5TT.pdf` (7/
 - **Khảo sát hiện trạng, pilot thật tại HAFC, xin xác nhận doanh nghiệp:** điều phối chung, chi
   tiết người thực hiện từng khâu ở `Industrial_Evaluation/Survey/khao-sat-hien-trang.md` (mục D,
   ghi tên người lập biên bản) và `Paper/17-12-2026/` (văn bản ký).
+- **Dữ liệu và phân tích RQ3 (buổi đo người dùng P1–P6):** `Code/experiment/runs/2026-11-30-80q-mxbai-human-grading-final/`
+  là công việc chung của Trịnh Công Vinh (thiết kế phương pháp đo) và Nguyễn Đăng Anh Đức (công
+  cụ phân tích), không tách riêng phần nào do hai người cùng làm trên cùng một bộ dữ liệu.
+- **`Code/experiment/claude_bridge.py`** (cầu nối gọi Claude CLI, ràng buộc hash ngữ cảnh/câu hỏi/
+  câu trả lời) và **công cụ pilot** (`Code/experiment/ask.py` và kịch bản chạy pilot tại HAFC):
+  công việc chung của nhóm, không gán riêng cho một thành viên.
+- **Hai người chấm mù (G1, G2) cho các lượt chấm tay** (xem `Code/experiment/ERRATA.md`,
+  `Industrial_Evaluation/Confirmation/`): là nhân sự thật của HAFC, ẩn danh theo yêu cầu bảo mật
+  của HAFC (không phải thành viên nhóm 5TT) — xem giải trình ẩn danh ở
+  `Industrial_Evaluation/Confirmation/README.md`.
 
 ## Nguồn chi tiết hơn (không công khai)
 
