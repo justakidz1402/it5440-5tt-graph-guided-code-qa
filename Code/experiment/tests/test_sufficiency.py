@@ -10,6 +10,7 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
+import config as C  # noqa: E402
 import sufficiency as S  # noqa: E402
 import units as U  # noqa: E402
 
@@ -87,6 +88,8 @@ def test_rule_label():
 @pytest.fixture
 def suff_run(tmp_path):
     """Two questions per type, B1f/B3 retrieval rows packing one real symbol unit."""
+    if not C.CORPUS_DIR.exists():
+        pytest.skip("HAFC corpus not present (proprietary, not shipped)")
     uid = U.symbol_units()[0].uid
     qs = _questions(2)
     (tmp_path / "questions.json").write_text(json.dumps({"questions": qs}), encoding="utf-8")

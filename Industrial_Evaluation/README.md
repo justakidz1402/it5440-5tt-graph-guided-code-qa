@@ -16,7 +16,7 @@ ký). Các văn bản gốc, bản quét có chữ ký và con dấu nằm ở `
 | [`Survey/`](Survey/) | Khảo sát hiện trạng (3 lập trình viên HAFC, tự điền phiếu, 14–17/12/2026) |
 | [`AS-IS/`](AS-IS/) | Quy trình hiện tại (trước khi dùng công cụ) |
 | [`TO-BE/`](TO-BE/) | Quy trình đề xuất sau khi ứng dụng công cụ (cùng tài liệu nguồn với AS-IS) |
-| [`Pilot/`](Pilot/) | Kế hoạch và giấy đồng ý pilot thật tại HAFC (17–18/12/2026) |
+| [`Pilot/`](Pilot/) | Kế hoạch và giấy đồng ý pilot thật tại HAFC (16–17/12/2026) |
 | [`Evaluation/`](Evaluation/) | Kết quả đo hiệu quả (biên bản đã ký + số liệu thực nghiệm liên quan) |
 | [`Confirmation/`](Confirmation/) | Văn bản xác nhận của HAFC (cho phép dùng mã nguồn, duyệt 80 câu hỏi, đính chính) |
 
@@ -25,10 +25,10 @@ ký). Các văn bản gốc, bản quét có chữ ký và con dấu nằm ở `
 - **Thử nghiệm trên mã nguồn của doanh nghiệp:** có — corpus HAFT-Trucking thật, 80 câu hỏi,
   5 cấu hình truy hồi (xem `Paper/Bao_cao_IT5440_5TT_...docx` và `Paper/LaTeX/main.tex`).
 - **Thực nghiệm có kịch bản trong môi trường doanh nghiệp:** có — buổi đo RQ3 (30/11/2026, 6
-  lập trình viên) và pilot thật (17–18/12/2026, 2 người dùng, 24 lượt).
+  lập trình viên) và pilot thật (16–17/12/2026, 2 người dùng, 24 lượt).
 - **Thử nghiệm có sự tham gia của người sử dụng thực tế:** có — xem `Pilot/` và `Evaluation/`.
 - **Triển khai tích hợp vào quy trình đang vận hành:** **chưa** — mới là pilot thăm dò ngắn
-  ngày (17–18/12/2026), chưa có một đợt dùng thử kéo dài trên công việc thật. Xem giới hạn ở
+  ngày (16–17/12/2026), chưa có một đợt dùng thử kéo dài trên công việc thật. Xem giới hạn ở
   `Paper/LaTeX/main.tex` (Section 8, Threats to Validity) và kết luận ở `Evaluation/README.md`.
 
 Kết luận về hiệu quả ứng dụng trong báo cáo và bài báo được viết tương ứng với mức độ triển khai

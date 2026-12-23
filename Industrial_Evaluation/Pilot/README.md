@@ -1,4 +1,4 @@
-# Pilot — Thử nghiệm thật tại HAFC (17–18/12/2026)
+# Pilot — Thử nghiệm thật tại HAFC (16–17/12/2026)
 
 Văn bản gốc (bản quét có chữ ký, giữ nguyên tại `Paper/17-12-2026/` để tránh hai bản lệch nhau):
 
@@ -10,11 +10,12 @@ Văn bản gốc (bản quét có chữ ký, giữ nguyên tại `Paper/17-12-20
 
 ## Thực hiện
 
-- **Thời gian dùng cho biên bản đã ký:** 17–18/12/2026 (phần kéo dài 21–23/12 mà kế hoạch cho
+- **Thời gian dùng cho biên bản đã ký:** 16–17/12/2026 (phần kéo dài 21–23/12 mà kế hoạch cho
   phép **không** được dùng cho biên bản đã ký, vì hạn nộp 19/12/2026 đến trước khi phần đó kịp
   hoàn tất).
-- **Quy mô:** 2 người dùng thật, khác nhau (U1 dùng Claude, U2 dùng cục bộ), 24 lượt hỏi–đáp,
-  cấu hình B1f.
+- **Quy mô:** 2 người dùng thật, khác nhau (U1, U2), cả hai đều trả lời bằng Claude trong thời
+  hạn HAFC cho phép (biên bản chỉ tick ô "Claude", không tick "cục bộ" cho người nào), 24 lượt
+  hỏi–đáp, cấu hình B1f.
 - Hai người dùng này cũng từng tham gia chấm mù hoặc buổi đo RQ3 — xem giới hạn mẫu ở
   `Paper/LaTeX/main.tex` (Threats to Validity) và ở văn bản thư đính chính trong
   [`../Confirmation/`](../Confirmation/).

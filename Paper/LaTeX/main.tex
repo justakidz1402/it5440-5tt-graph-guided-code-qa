@@ -11,6 +11,7 @@
 \usepackage{hyperref}
 \usepackage{enumitem}
 \usepackage{xcolor}
+\usepackage{natbib}
 
 \hypersetup{colorlinks=true, linkcolor=blue, citecolor=blue, urlcolor=blue}
 
@@ -19,7 +20,7 @@
 \title{\textbf{Evidence Granularity and Graph Proximity in Repository-Level Code QA: An Industrial Case Study}\\[4pt]
 \large A graph-guided retrieval study on an enterprise fleet-tracking codebase (HAFT-Trucking)}
 
-\author{Group 5TT \\ IT5440 course project, Hanoi University of Science and Technology \\ December 2026}
+\author{Nguyen Xuan Hoang, Trinh Cong Vinh, Nguyen Dang Anh Duc, Tran Dinh Anh, Bui Trung Hieu, Ta Duc Tien, Hoang Ngoc Hai \\ Group 5TT, IT5440 course project, Hanoi University of Science and Technology \\ December 2026}
 
 \date{}
 
@@ -180,7 +181,7 @@ C3 & 80-question dataset, grading rubric, and reproducible evaluation tooling & 
   overlap, kappa 0.615--0.632, too few rows to conclude on reliability) \\
 C4 & Adoption workflow and exploratory enterprise study & RQ3 &
   Partial: workflow proposed and exploratory data collected; as-is survey done
-  (self-administered, $n=3$, confirmed by HAFC 17 Dec 2026); on-site pilot done (17--18 Dec 2026,
+  (self-administered, $n=3$, confirmed by HAFC 17 Dec 2026); on-site pilot done (16--17 Dec 2026,
   signed effectiveness record) \\
 \bottomrule
 \end{longtable}
@@ -936,10 +937,12 @@ technical representative on 17 December 2026) rather than the structured intervi
 planned, because the team no longer had enough time to schedule in-person interviews with all
 three participants before the submission deadline; with $n=3$ and self-report data, RQ3 still
 has only a preliminary qualitative baseline, not a full interview study. An exploratory on-site
-pilot at HAFC was carried out 17--18 December 2026 (24 question-answering turns, 2 users,
-configuration B1f), with a signed effectiveness record dated 17 December 2026 (87.5\% rated
-correct, 210 minutes of self-reported time saved in total); this is a short exploratory pilot,
-not an extended trial on real work, so sustained effectiveness at HAFC is still not established.
+pilot at HAFC was carried out 16--17 December 2026 (24 question-answering turns, 2 users,
+configuration B1f), with a signed effectiveness record dated 17 December 2026 (87.5\% self-rated
+correct by the two participants, not yet cross-checked against the raw JSONL log; 210 minutes of
+self-reported time saved in total, a subjective estimate distinct from the measured median
+retrieval latency of about 25.1 s/turn); this is a short exploratory pilot, not an extended
+trial on real work, so sustained effectiveness at HAFC is still not established.
 
 \textbf{Pipeline defects in the main run.} Manual reading found 11 rows where the stored answer
 was written for a different question (misassigned; 8 for B3 and 3 for B0), 4 rows where the
@@ -1010,7 +1013,7 @@ the team's post-hoc model-name declaration (E1). Two items remain open: a sessio
 for the RQ3 user study (dates, task order, timing notes), still missing, and completing the
 as-is developer survey (currently self-administered, $n=3$) with a larger, structured-interview
 sample; both are reported as open items (Sections~6.8, 8), not filled in with estimates. An
-exploratory on-site pilot at HAFC was carried out 17--18 December 2026, with a signed
+exploratory on-site pilot at HAFC was carried out 16--17 December 2026, with a signed
 effectiveness record; a longer real-task trial has not yet been carried out.
 
 % ============================================================
@@ -1057,7 +1060,7 @@ without the risk of overfitting to this dataset; scale up and re-balance the use
 task under both conditions per participant, with SUS scores); expand the as-is survey into
 structured interviews with a larger sample, and obtain the still-missing session-by-session RQ3
 log; and replicate the study on a second, unrelated repository to test generalization. A longer,
-real-task trial at HAFC beyond the short exploratory pilot already carried out (17--18 December
+real-task trial at HAFC beyond the short exploratory pilot already carried out (16--17 December
 2026) is also still needed.
 
 % ============================================================

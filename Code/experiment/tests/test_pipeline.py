@@ -19,8 +19,13 @@ def _unit(file="a.py", start=1, end=10, text="x\n" * 10, kind="chunk", uid=None)
     return U.Unit(uid=uid or f"{file}#{start}", file=file, start=start, end=end, text=text, kind=kind)
 
 
+needs_corpus = pytest.mark.skipif(
+    not C.CORPUS_DIR.exists(), reason="HAFC corpus not present (proprietary, not shipped)")
+
+
 # ── units ────────────────────────────────────────────────────────────────────
 
+@needs_corpus
 def test_symbol_keys_are_unique_and_point_into_corpus():
     keys = U.symbol_keys()
     assert len(keys) == len(U.symbol_units()), "every symbol key must be unique"
@@ -30,16 +35,19 @@ def test_symbol_keys_are_unique_and_point_into_corpus():
         assert u.end - u.start < C.UNIT_MAX_LINES
 
 
+@needs_corpus
 def test_python_span_is_exact_for_known_function():
     u = U.symbol_keys()["src/gps_density/eupfin/windows.py::build_daily_windows"][0]
     assert u.text.lstrip().startswith("def build_daily_windows")
     assert "return tuple(windows)" in u.text
 
 
+@needs_corpus
 def test_nested_def_inside_if_block_is_qualified():
     assert "src/gps_density/auth/router.py::create_auth_router.activate_account" in U.symbol_keys()
 
 
+@needs_corpus
 def test_chunks_cover_whole_files_without_gaps():
     by_file = {}
     for c in U.chunk_units():
@@ -52,6 +60,7 @@ def test_chunks_cover_whole_files_without_gaps():
         assert cs[-1].end == len(U.file_lines(f))
 
 
+@needs_corpus
 def test_corpus_excludes_tests_and_graph_output():
     for p in U.iter_source_files():
         rel = p.relative_to(C.CORPUS_DIR).as_posix()
@@ -83,6 +92,7 @@ def test_pack_skips_oversized_unit_but_keeps_later_small_one():
 
 # ── metrics ──────────────────────────────────────────────────────────────────
 
+@needs_corpus
 def test_evidence_metrics_perfect_and_empty():
     gold = ["src/gps_density/eupfin/windows.py::build_daily_windows"]
     u = U.symbol_keys()[gold[0]][0]
@@ -93,6 +103,7 @@ def test_evidence_metrics_perfect_and_empty():
     assert empty["sym_recall"] == 0.0 and empty["mrr"] == 0.0 and empty["ctx_precision"] == 0.0
 
 
+@needs_corpus
 def test_chunk_covers_symbol_by_first_line():
     gold = ["src/gps_density/eupfin/windows.py::build_daily_windows"]
     g = U.symbol_keys()[gold[0]][0]
@@ -102,6 +113,7 @@ def test_chunk_covers_symbol_by_first_line():
     assert M.evidence_metrics([outside], [outside], gold)["sym_recall"] == 0.0
 
 
+@needs_corpus
 def test_mrr_uses_first_relevant_rank():
     gold = ["src/gps_density/eupfin/windows.py::build_daily_windows"]
     g = U.symbol_keys()[gold[0]][0]
@@ -133,6 +145,7 @@ def test_bootstrap_ci_brackets_mean():
 
 # ── dataset ──────────────────────────────────────────────────────────────────
 
+@needs_corpus
 def test_dataset_is_valid_json_with_resolvable_gold():
     data = json.loads(C.QUESTIONS_PATH.read_text(encoding="utf-8"))
     assert data["questions"]
@@ -156,12 +169,15 @@ def test_code_tokens_split_identifiers():
         assert t in toks
 
 
+@needs_corpus
 def test_bm25_finds_named_function():
     import retrievers as R
     ranked = R.b0_bm25("build_daily_windows")
     assert any(u.file.endswith("eupfin/windows.py") for u in ranked[:3])
 
 
+@pytest.mark.skipif(not C.CORPUS_DIR.exists() or not C.GRAPH_PATH.exists(),
+                     reason="HAFC corpus/graph not present (proprietary, not shipped)")
 def test_b2_graphify_finds_named_symbol():
     import retrievers as R
     ranked = R.b2_graphify("where is build_daily_windows defined")
@@ -718,6 +734,8 @@ def test_kappa_reads_returned_copy_and_keeps_blank_sheet(blind_run):
 @pytest.fixture
 def linked_run(tmp_path, monkeypatch):
     """A complete two-question run directory laid out like results/."""
+    if not C.CORPUS_DIR.exists() or not C.GRAPH_PATH.exists():
+        pytest.skip("HAFC corpus/graph not present (proprietary, not shipped)")
     import run
     uid = U.symbol_units()[0].uid
     qs = [{"id": q, "question": f"Question {q}?", "answer": "Reference", "gold_symbols": []}

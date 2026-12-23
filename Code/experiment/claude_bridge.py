@@ -642,7 +642,9 @@ def probe(model: str, out_dir: Path | None = None,
         argv = claude_cli.command(model)
         argv_source = "reconstructed (custom runner)"
     if argv:
-        argv[0] = Path(argv[0]).name                    # no local install path in the report
+        # Split on both separators (not just Path(...).name, which only understands "/" on a
+        # POSIX host even for a Windows-style exe path such as a fixture's "C:\...\claude.exe").
+        argv[0] = re.split(r"[\\/]", argv[0])[-1]        # no local install path in the report
     reply = claude_cli.parse(stdout)
     low = reply.text.lower()
     rep = {"model": model, "model_reported": reply.model_reported,

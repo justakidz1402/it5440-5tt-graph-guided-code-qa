@@ -36,14 +36,14 @@ Lượt sinh lại đã chạy ngày 15/12/2026 (`experiment/runs/2026-12-15-reg
 
 Năm tệp, tất cả đã ký/điền, bản quét trong thư mục này:
 
-- `ke-hoach-lich-pilot-17-18-12.pdf` — kế hoạch lịch pilot 17–18/12/2026 đã ký; chọn ô từng
+- `ke-hoach-lich-pilot-17-18-12.pdf` — kế hoạch lịch pilot 16–17/12/2026 đã ký; chọn ô từng
   dòng lịch, cấu hình mặc định B1f (B3 chỉ dùng khi nhóm bật bằng cờ và ghi vào nhật ký).
 - `giay-dong-y-tham-gia-pilot-2-nguoi.pdf` — giấy đồng ý tham gia pilot đã ký của hai người
   dùng thử U1 và U2; cả hai đồng ý dùng cả hai chế độ trả lời (cục bộ và Claude).
 - `phieu-khao-sat-hien-trang-3-nguoi.pdf` — phiếu khảo sát hiện trạng (as-is) đã có 3 người
   trả lời (mã S…), mục A/B/C do người trả lời điền.
 - `bien-ban-hieu-qua.pdf` — **biên bản hiệu quả đã ký 17/12/2026**, điền từ pilot thật
-  17–18/12/2026 (24 lượt, 2 người dùng, cấu hình B1f, 87,5% đúng, 210 phút tiết kiệm tổng,
+  16–17/12/2026 (24 lượt, 2 người dùng, cấu hình B1f, 87,5% đúng, 210 phút tiết kiệm tổng,
   median 25,1 s); số liệu khớp `docs/hafc/_chay-that/tom-tat-chay-that.json` và
   `nhat-ky/pilot-chay-that.jsonl`. Ô "Mô hình trả lời thực tế" ghi tay "Claude Sonnet 5"; ô
   "Tệp nhật ký / SHA-256" để trống trên bản ký (xem `docs/hafc/_chay-that/README.md` để biết

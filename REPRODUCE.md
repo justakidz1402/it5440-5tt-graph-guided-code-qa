@@ -9,7 +9,7 @@ Gói tái lập thực nghiệm. Xem [`INSTALL.md`](INSTALL.md) để cài đặ
 |---|---|
 | Dataset (câu hỏi, đáp án vàng) | `Code/experiment/data/questions.json` (corpus HAFC thật không công khai — xem Data Availability trong `Paper/LaTeX/main.tex` §9); ví dụ công khai ở `Code/experiment/examples/oss-demo/` |
 | Giao thức thực nghiệm (cấu hình, tham số) | `Code/experiment/README.md`, `Code/experiment/docs/giao-thuc-phan-tich.md` (nội bộ) |
-| Baselines (B0, B1, B2) | `Code/experiment/graphify_adapter.py`, `Code/experiment/retrieval.py` |
+| Baselines + B3 đề xuất (B0, B1, B1f, B2, B3) | `Code/experiment/graphify_adapter.py`, `Code/experiment/retrievers.py` |
 | Raw results (các lượt chạy) | `Code/experiment/runs/<run_id>/` (`retrieval.jsonl`, `answers.jsonl`, `judge.jsonl`, `manifest.json`) |
 | Evaluation scripts | `Code/experiment/analysis.py`, `Code/experiment/report.py` |
 | Statistical analysis | `Code/experiment/analysis.py` (Wilcoxon, bootstrap, Holm, Cohen's weighted kappa) |
