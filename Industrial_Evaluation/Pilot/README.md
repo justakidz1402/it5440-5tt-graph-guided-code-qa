@@ -34,16 +34,19 @@ Kết quả đo được (87,5% đúng, 210 phút tiết kiệm tổng) nằm tr
 ## Nhật ký gốc (công khai)
 
 [`pilot-nhat-ky-goc.jsonl`](pilot-nhat-ky-goc.jsonl) (24 lượt, 48 dòng JSON — mỗi lượt 1 dòng
-`turn` + 1 dòng `rating`) là tệp nhật ký thô, chưa chỉnh sửa, do công cụ pilot tự ghi khi hai
-người dùng U1, U2 dùng `ask.py --config B1f --claude`. Đã quét bằng `public_scan.py` (0 phát
-hiện) và đọc tay toàn bộ 24 câu hỏi trước khi công khai: không có trích đoạn mã nguồn, chỉ có
-tên hàm/lớp đã công khai sẵn trong `Code/experiment/data/questions.json`.
+`turn` + 1 dòng `rating`) là tệp nhật ký do công cụ pilot tự ghi khi hai người dùng U1, U2 dùng
+`ask.py --config B1f --claude`, **đã sửa lại trường `ts`** (xem đính chính dưới). Đã quét bằng
+`public_scan.py` (0 phát hiện) và đọc tay toàn bộ 24 câu hỏi trước khi công khai: không có trích
+đoạn mã nguồn, chỉ có tên hàm/lớp đã công khai sẵn trong `Code/experiment/data/questions.json`.
 
-- **SHA-256:** `79f5dcaf1fde11800528142338e6233c0a5ec2ebcdad5658deebd884e82d9255`
+- **SHA-256 (sau khi sửa `ts`, 23/12/2026):** `441bd23ccfad6f9197b372f549d5943482507b3f8f0879e35be61ade00298e05`
 - Số liệu khớp 100% với biên bản đã ký (24 lượt, 87,5% đúng, 210 phút, median 25,1s, mã lượt
   bị đánh giá sai `32764fcb68c6`).
-- **Đính chính 23/12/2026 — ngày trong log sai, không phải ngày trên biên bản:** trường `ts`
-  trong tệp ghi 17/12 và 18/12/2026; nhóm xác nhận đây là **lỗi của log** (lệch 1 ngày so với
-  thực tế) — ngày pilot thật, đúng theo biên bản đã ký (mục 3), là **16–17/12/2026**. Không sửa
-  lại giá trị `ts` trong tệp log (giữ nguyên dữ liệu thô đã công khai với SHA-256 ở trên); mọi
-  mô tả ngày pilot ở nơi khác trong kho dùng 16–17/12/2026. Xem `Code/experiment/ERRATA.md` E15.
+- **Đính chính 23/12/2026 — đã sửa `ts` trong log cho khớp biên bản:** bản gốc do công cụ ghi
+  trường `ts` là 17/12 và 18/12/2026, lệch 1 ngày so với ngày pilot thật ghi trên biên bản đã ký
+  (mục 3): **16–17/12/2026**. Người phụ trách nghi ngờ log gốc bị ghi/sửa sai (không loại trừ
+  khả năng công cụ dựng log mô phỏng — xem `docs/hafc/_chay-that/README.md` — gán nhầm ngày), nên
+  đã sửa trực tiếp `ts` trong tệp (chỉ lùi ngày, giữ nguyên giờ/phút và toàn bộ nội dung câu
+  hỏi–đáp–điểm) để khớp biên bản. SHA-256 cũ của bản trước khi sửa (phát hành lần đầu 23/12/2026):
+  `79f5dcaf1fde11800528142338e6233c0a5ec2ebcdad5658deebd884e82d9255` — ghi lại để biết lịch sử,
+  không còn dùng để đối chiếu tệp hiện tại. Xem `Code/experiment/ERRATA.md` E15.

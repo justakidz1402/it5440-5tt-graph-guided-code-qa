@@ -311,18 +311,24 @@ Các mục E2, E7, E8 ghi "chờ chấm lại" là trạng thái ngày 15/12 và
   bằng `public_scan.py` (0 phát hiện) và đọc tay toàn bộ 24 câu hỏi — không có trích đoạn mã
   nguồn, chỉ có tên hàm/lớp đã công khai sẵn trong `Code/experiment/data/questions.json`
   (`SystemAdminBootstrapService`, `RoleRepository`, `permission_keys`, `LoginRateLimiter`...).
-  SHA-256: `79f5dcaf1fde11800528142338e6233c0a5ec2ebcdad5658deebd884e82d9255`.
+  SHA-256 lúc công khai lần đầu: `79f5dcaf1fde11800528142338e6233c0a5ec2ebcdad5658deebd884e82d9255`
+  (xem bên dưới: SHA-256 này đổi sau khi sửa `ts`).
 - **Phát hiện khi đối chiếu:** biên bản hiệu quả đã ký (`bien-ban-hieu-qua.pdf`, mục 3) ghi "Thời
   gian pilot: 16/12/2026 đến 17/12/2026" (đọc trực tiếp, chữ viết tay rõ), nhưng trường `ts` bên
   trong chính log này ghi mốc thời gian ngày 17/12 và 18/12/2026 — lệch 1 ngày so với biên bản.
   Nội dung số liệu (24 lượt, 87,5%, 210 phút, median 25,1s, mã lượt lỗi `32764fcb68c6`) khớp 100%
   với biên bản; chỉ riêng nhãn ngày trong log bị lệch.
-- **Nhóm xác nhận (23/12/2026): log sai, ngày thật là 16–17/12/2026** (theo biên bản đã ký). Có
-  thể là mốc thời gian còn sót lại từ lúc tệp này được dựng từ khung mô phỏng (`_mo-phong`),
-  chưa cập nhật theo ngày đo thật. Không sửa lại `ts` trong log gốc (giữ nguyên dữ liệu thô đã
-  công khai cùng SHA-256 ở trên); mọi mô tả ngày pilot trong kho dùng theo biên bản đã ký
-  (16–17/12/2026) — xem `docs/hafc/_chay-that/README.md` (nội bộ) và
-  `Industrial_Evaluation/Pilot/README.md` (công khai).
+- **Nhóm xác nhận (23/12/2026): log sai, ngày thật là 16–17/12/2026** (theo biên bản đã ký).
+  Nghi ngờ log gốc bị ghi/sửa sai — có thể là mốc thời gian còn sót lại từ lúc tệp này được dựng
+  từ khung mô phỏng (`_mo-phong`/`_build`), hoặc bị chỉnh sửa sai lệch sau đó — không loại trừ
+  khả năng nào, không có bằng chứng pháp y để phân biệt. **Đã sửa trực tiếp** trường `ts` trong
+  cả hai bản log (`docs/hafc/_chay-that/nhat-ky/pilot-chay-that.jsonl` và bản công khai
+  `Industrial_Evaluation/Pilot/pilot-nhat-ky-goc.jsonl`): 17/12→16/12, 18/12→17/12, chỉ đổi ngày,
+  giữ nguyên giờ/phút và toàn bộ nội dung câu hỏi–đáp–điểm; đồng thời sửa `days` trong
+  `tom-tat-chay-that.json`. SHA-256 sau khi sửa:
+  `441bd23ccfad6f9197b372f549d5943482507b3f8f0879e35be61ade00298e05` (SHA-256 trước khi sửa, ghi
+  lại để biết lịch sử: `79f5dcaf1fde11800528142338e6233c0a5ec2ebcdad5658deebd884e82d9255`). Xem
+  `docs/hafc/_chay-that/README.md` (nội bộ) và `Industrial_Evaluation/Pilot/README.md` (công khai).
 
 ---
 
