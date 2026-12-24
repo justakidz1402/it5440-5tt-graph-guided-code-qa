@@ -56,3 +56,6 @@ Code/experiment/runs/*/sufficiency/reviewer_*_result.csv
 /Code/experiment/results/grader_*.csv
 /Code/experiment/results/grader_*_result.csv
 /Code/experiment/results/grading_sheet.csv
+
+it5440-5tt-chatbot-data/
+it5440-5tt-chatbot-data.zip
