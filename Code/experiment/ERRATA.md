@@ -371,9 +371,13 @@ Các mục E2, E7, E8 ghi "chờ chấm lại" là trạng thái ngày 15/12 và
   `Code/experiment/runs/*/work/judge_raw.jsonl.bak-*`,
   `Code/experiment/runs/*/work/judge_key.json` vào `.gitignore`; gỡ cả ba tệp khỏi tracking hiện
   tại (`git rm --cached`), commit và đã đẩy lên GitHub.
-- **Còn thiếu:** ba tệp này vẫn còn trong lịch sử Git (chỉ mới gỡ khỏi bản mới nhất, chưa xoá khỏi
-  lịch sử bằng `git filter-repo`) — lệnh xoá lịch sử bị trình phân loại chế độ tự động của công cụ
-  chặn (hành động "destructive/unwanted"), cần người dùng tự chạy hoặc duyệt lại lệnh này. Lệnh cụ
-  thể (đã kiểm tra chạy được, chỉ còn bị chặn quyền):
-  `python -m git_filter_repo --path Code/experiment/runs/2026-12-15-regen-isolated/work/judge_key.json --path Code/experiment/runs/2026-12-15-regen-isolated/work/judge_raw.jsonl --path Code/experiment/runs/2026-12-15-regen-isolated/work/judge_raw.jsonl.bak-20261215-185511 --invert-paths --force`,
-  sau đó `git push --force origin main`.
+- **Đã xoá khỏi lịch sử Git (24/12/2026):** người dùng xác nhận chạy lại lệnh
+  `git filter-repo --path .../work/judge_key.json --path .../work/judge_raw.jsonl --path
+  .../work/judge_raw.jsonl.bak-20261215-185511 --invert-paths --force`, rồi `git push --force
+  origin main`. Xác minh sau khi chạy: `git log --oneline --all -- .../work/judge_key.json
+  .../work/judge_raw.jsonl` trả về 0 dòng (không commit nào trong lịch sử còn chứa hai tệp này);
+  `git ls-files | grep -E "judge_key|judge_raw"` cũng rỗng. **Mọi hash commit của kho public đã
+  đổi** do viết lại lịch sử (ví dụ commit "Ignore it5440-5tt-chatbot-data.zip..." đổi từ `3794cb6`
+  thành `19e6f8e`); các hash commit được trích dẫn trong tài liệu của nhóm thuộc **kho riêng**
+  (`7ed615d`, `8ea835c`, `aa192a1`...), không phải kho public, nên không bị ảnh hưởng. Việc này
+  đóng mục E17.
